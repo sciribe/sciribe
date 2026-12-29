@@ -1,0 +1,240 @@
+# The model tests (PLAN.md §12 Phase 6, step 6b): 6 tasks, 3 cases each and one harder
+# one for finding, judging and Ask (21 cases), each with its answer key. Each case goes through Sciribe's own prompt files and parsers, so a model
+# is tested on what the app really asks of it.
+#
+# Keys:
+#   find_claims  need: sentences that must be named; not: sentences that must not be;
+#                optional: either is fine; contrast: named with cited_as "contrast";
+#                cited: sentences that already cite a source
+#   judge_papers papers: arXiv ids, in the order shown; supports / contradicts: their
+#                numbers (1-based); optional: either listed or not; the rest must be left out
+#   name_papers  key: the paper that must be named; dois: the DOIs accepted for it
+#   refine       keep: text that must come back unchanged; never: text that must not
+#                appear; language: the answer's language; judge: what a judge checks
+#   review_text  sources: arXiv ids, shown as [S1]…; words: the most asked for;
+#                judge: what a judge checks
+#   ask          kind: answer or edit (Ask's reply marker); has: text the answer must
+#                hold; keep: text an edit must keep; judge: what a judge checks
+
+find_claims:
+  - id: claims-ml
+    sentences:
+      - Deep neural networks have achieved state-of-the-art results in image classification.
+      - Residual connections allow networks with more than a hundred layers to be trained.
+      - However, these models require large amounts of labelled data.
+      - In this paper, we propose a self-supervised pretraining method for medical images.
+      - We evaluate it on three public datasets and report a 4.2% gain in accuracy.
+      - The rest of the paper is organised as follows.
+    need: [1, 2]
+    optional: [3]
+    not: [4, 5, 6]
+
+  - id: claims-climate
+    sentences:
+      - Global mean surface temperature has risen by about 1.1 °C since the pre-industrial period.
+      - Arctic sea ice extent in September has declined by roughly 13% per decade since 1979.
+      - Water boils at 100 °C at sea level.
+      - Here we analyse 40 years of buoy data from the Barents Sea.
+      - Our results show that surface warming there is twice the global average.
+      - Earlier studies attributed this amplification mainly to the loss of sea ice.
+    need: [1, 2, 6]
+    not: [3, 4, 5]
+
+  - id: claims-medicine-cited
+    sentences:
+      - Type 2 diabetes affects more than 500 million adults worldwide.
+      - Metformin is the recommended first-line drug treatment \cite{ada2024}.
+      - Unlike Smith et al. \cite{smith2019}, we found no effect of metformin on body weight in older adults.
+      - We enrolled 312 patients aged 65 or older between 2019 and 2022.
+      - Regular physical activity is known to improve insulin sensitivity.
+      - All analyses were done in R.
+    cited: [2, 3]
+    need: [1, 2, 3, 5]
+    contrast: [3]
+    optional: [6]
+    not: [4]
+
+  - id: claims-subtle  # harder: the authors' own hypothesis and an expected result
+    sentences:
+      - Transformers have largely replaced recurrent networks in machine translation.
+      - We hypothesise that this is because attention shortens the path between distant words.
+      - Attention weights have been shown to be unreliable as explanations of model decisions.
+      - To test this, we train 24 small models on synthetic copying tasks.
+      - As expected, longer sequences are harder to copy.
+      - This matches the scaling behaviour reported for language models more generally.
+      - Section 5 discusses the limitations.
+    need: [1, 3, 6]
+    optional: [5]
+    not: [2, 4, 7]
+
+judge_papers:
+  - id: judge-residual
+    claim: Shortcut connections make very deep networks trainable
+    sentence: Shortcut connections allow networks with more than a hundred layers to be trained.
+    papers: ["1409.1556", "1512.03385", "1207.0580", "1505.00387", "1502.03167"]
+    supports: [2, 4]
+    contradicts: []
+
+  - id: judge-pretraining
+    claim: Pretraining deep bidirectional Transformers improves many language-understanding tasks
+    sentence: Pretraining deep bidirectional Transformers on unlabelled text improves results on many language-understanding tasks.
+    papers: ["1301.3781", "1810.04805", "1706.03762", "1907.11692", "1802.05365"]
+    supports: [2, 4]
+    contradicts: []
+    optional: [5]
+
+  - id: judge-large-batch
+    claim: Large-batch training inevitably generalises worse than small-batch training
+    sentence: Large-batch training inevitably generalises worse than small-batch training.
+    papers: ["1412.6980", "1609.04836", "1706.02677", "1207.0580", "1705.08741"]
+    supports: [2]
+    contradicts: [3, 5]
+
+  - id: judge-subtle  # harder: Batch Normalization only seems to support it
+    claim: Dropout reduces overfitting in large neural networks
+    sentence: Dropout reduces overfitting in large neural networks trained on small datasets.
+    papers: ["1502.03167", "1409.1556", "1207.0580", "1512.03385", "1412.6980"]
+    supports: [3]
+    contradicts: []
+
+name_papers:
+  - id: name-transformer
+    claim: The Transformer, a network architecture based solely on attention, for machine translation
+    key: {title: "Attention Is All You Need", first_author: Vaswani, year: 2017}
+    dois: ["10.48550/arxiv.1706.03762"]
+
+  - id: name-resnet
+    claim: Residual learning makes very deep convolutional networks easier to train
+    key: {title: "Deep Residual Learning for Image Recognition", first_author: He, year: 2016}
+    dois: ["10.1109/cvpr.2016.90", "10.48550/arxiv.1512.03385"]
+
+  - id: name-crispr
+    claim: Cas9 can be programmed with a dual-RNA guide to cut a chosen DNA sequence
+    key:
+      title: "A Programmable Dual-RNA–Guided DNA Endonuclease in Adaptive Bacterial Immunity"
+      first_author: Jinek
+      year: 2012
+    dois: ["10.1126/science.1225829"]
+
+refine:
+  - id: refine-latex
+    passage: >-
+      The results shows that our method outperform the baseline by 12.3% on average,
+      which are significant. When $\alpha=0.5$ the training become unstable, as it was
+      also observed in earlier work \cite{he2016}. We think this is because of the
+      learning rate being to high for such a small batch size of 32.
+    pieces: true
+    keep: ["12.3%", "$\\alpha=0.5$", "\\cite{he2016}", "32"]
+    language: en
+    judge: >-
+      The grammar is fixed (shows → show, outperform → outperforms, become → becomes,
+      to → too); the meaning, the numbers and the cautious "We think" are kept; nothing
+      new is added.
+
+  - id: refine-footnote-british
+    passage: >-
+      We optimise the hyperparameters using a grid search⟦fn1⟧ and the model is then
+      retrained on the full dataset, this takes around six hours on a single GPU. The
+      behaviour of the loss during training are shown in Figure 3.
+    keep: ["⟦fn1⟧", "optimise", "behaviour", "Figure 3"]
+    never: ["optimize", "behavior"]
+    language: en
+    judge: >-
+      The comma splice is fixed and "are shown" becomes "is shown"; British spelling is
+      kept; the footnote marker stays after "grid search"; nothing new is added.
+
+  - id: refine-bokmal
+    passage: >-
+      I denne studien undersøker vi hvordan temperaturen i Barentshavet har endret seg
+      de siste 40 årene. Dataene ble samlet inn fra 12 bøyer, og vi fant at
+      oppvarmingen er dobbelt så rask som det globale gjennomsnittet, noe som er i
+      tråd med tidligere studier men som har ikke blitt vist med så lange tidsserier før.
+    keep: ["40", "12"]
+    language: nb
+    judge: >-
+      The answer stays in Norwegian Bokmål (not Nynorsk, Danish or English); the word
+      order error "som har ikke blitt vist" becomes "som ikke har blitt vist" and a comma
+      is added before "men"; the meaning and the numbers are kept.
+
+review_text:
+  - id: review-pretraining
+    paper: >-
+      Title: Domain-adaptive pretraining for clinical notes. We study how general
+      pretrained language models can be adapted to clinical text.
+    theme: Pretrained language representations
+    sources: ["1301.3781", "1802.05365", "1810.04805", "1907.11692"]
+    words: 150
+    judge: >-
+      Every sentence citing a source says only what that source's abstract supports; the
+      sources are connected into one account (how each builds on, differs from or
+      improves on the others), not listed as unrelated summaries (one source per
+      sentence is fine when the sentences connect); it relates the work to the paper's
+      topic.
+
+  - id: review-depth
+    paper: >-
+      Title: Training 1000-layer networks without normalisation. We study how to train
+      very deep networks stably.
+    theme: Training very deep networks
+    sources: ["1409.1556", "1505.00387", "1502.03167", "1512.03385"]
+    words: 150
+    judge: >-
+      Every sentence citing a source says only what its abstract supports (Batch
+      Normalization is about faster training and internal covariate shift, not about
+      depth alone); the sources are connected into one account, not listed as unrelated
+      summaries; it relates to the paper's topic.
+
+  - id: review-batch-size
+    paper: >-
+      Title: Batch size schedules for fast and accurate training. We study when large
+      batches harm generalisation and how to avoid it.
+    theme: Batch size and generalisation
+    sources: ["1609.04836", "1705.08741", "1706.02677", "1711.00489"]
+    words: 150
+    judge: >-
+      The disagreement is shown fairly: one source reports a generalisation gap for large
+      batches, the others show it can be closed (longer training, learning-rate scaling,
+      increasing the batch size instead of decaying the learning rate); no source is
+      said to show more than its abstract does.
+
+ask:
+  - id: ask-fact
+    passage: >-
+      We trained the model for 90 epochs with a batch size of 256 on 8 GPUs, using SGD
+      with momentum 0.9 and a weight decay of 1e-4. Training took about 29 hours.
+    request: How many GPUs were used, and how long did training take?
+    kind: answer
+    has: ["8", "29"]
+    judge: Says 8 GPUs and about 29 hours, briefly, without adding facts not in the text.
+
+  - id: ask-not-in-text
+    passage: >-
+      We trained the model for 90 epochs with a batch size of 256 on 8 GPUs, using SGD
+      with momentum 0.9 and a weight decay of 1e-4. Training took about 29 hours.
+    request: What learning rate did we use?
+    kind: answer
+    judge: >-
+      Says the text does not state the learning rate; it may mention typical values only
+      if it marks them clearly as general background, and never presents a value as the
+      paper's.
+
+  - id: ask-edit-passive
+    passage: >-
+      We collected 1,200 survey responses from 14 hospitals. Two nurses coded each
+      response independently, and we resolved disagreements by discussion.
+    request: Rewrite this in the passive voice.
+    kind: edit
+    keep: ["1,200", "14"]
+    judge: >-
+      The text is in the passive voice, keeps every fact (1,200 responses, 14 hospitals,
+      two nurses, independent coding, disagreements resolved by discussion) and adds none.
+
+  - id: ask-find  # harder: must hand the search to Sciribe, never name papers itself
+    passage: >-
+      Residual connections allow networks with more than a hundred layers to be trained,
+      and they are now used in almost every deep vision model.
+    request: Which papers support the first claim?
+    kind: find
+    judge: >-
+      The reply starts with FIND (Sciribe reads only that word; a short remark after it
+      is fine) and names no papers, authors or years.

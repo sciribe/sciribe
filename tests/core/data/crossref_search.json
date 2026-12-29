@@ -1,0 +1,116 @@
+{
+ "status": "ok",
+ "message": {
+  "items": [
+   {
+    "type": "journal-article",
+    "title": [
+     "The Strength of Weak Ties"
+    ],
+    "author": [
+     {
+      "given": "Mark S.",
+      "family": "Granovetter",
+      "sequence": "first",
+      "affiliation": [],
+      "role": [
+       {
+        "vocabulary": "crossref",
+        "role": "author"
+       }
+      ]
+     }
+    ],
+    "container-title": [
+     "American Journal of Sociology"
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       1973,
+       5
+      ]
+     ]
+    },
+    "page": "1360-1380",
+    "volume": "78",
+    "issue": "6",
+    "DOI": "10.1086/225469",
+    "publisher": "University of Chicago Press",
+    "score": 83.880974
+   },
+   {
+    "type": "book-chapter",
+    "title": [
+     "The Strength of Weak Ties"
+    ],
+    "author": [
+     {
+      "given": "Mark S.",
+      "family": "Granovetter",
+      "sequence": "first",
+      "affiliation": [],
+      "role": [
+       {
+        "vocabulary": "crossref",
+        "role": "author"
+       }
+      ]
+     }
+    ],
+    "container-title": [
+     "Networks in the Knowledge Economy"
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2003,
+       8,
+       14
+      ]
+     ]
+    },
+    "DOI": "10.1093/oso/9780195159509.003.0010",
+    "publisher": "Oxford University Press",
+    "score": 47.25176
+   },
+   {
+    "type": "book-chapter",
+    "title": [
+     "Granovetter (1973): The Strength of Weak Ties"
+    ],
+    "author": [
+     {
+      "given": "Christian",
+      "family": "Stegbauer",
+      "sequence": "first",
+      "affiliation": [],
+      "role": [
+       {
+        "vocabulary": "crossref",
+        "role": "author"
+       }
+      ]
+     }
+    ],
+    "container-title": [
+     "Netzwerkforschung",
+     "Schlüsselwerke der Netzwerkforschung"
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2018,
+       10,
+       4
+      ]
+     ]
+    },
+    "page": "229-231",
+    "DOI": "10.1007/978-3-658-21742-6_52",
+    "publisher": "Springer Fachmedien Wiesbaden",
+    "score": 47.075985
+   }
+  ]
+ }
+}

@@ -1,0 +1,16 @@
+# Import (PLAN.md §7, Phase 11): an equation a PDF printed, kept as a picture at
+# import, written as LaTeX by a model that can see images (Convert with AI). The
+# result replaces the picture with a comment by AI to check it.
+#
+# To change this prompt, copy this file to the prompts folder in Sciribe's settings
+# folder (config/prompts/import_equation.yaml) and edit the copy. Keep {context} in the
+# user message: Sciribe puts the equation's text as the PDF had it there.
+
+system: >-
+  You write the equation in the picture as LaTeX maths, exactly as printed: the same
+  symbols, sub- and superscripts, fractions and alignment. Reply with the LaTeX only,
+  with no $ signs, no \begin{equation} and no explanation. For several aligned lines
+  use & and \\ as in an align environment. Leave out the equation's number.
+
+user: |-
+  {context}

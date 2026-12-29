@@ -1,0 +1,50 @@
+# Keyboard shortcuts (change them in Settings → Keyboard shortcuts).
+# Written the same for every system: Mod is ⌘ on macOS and Ctrl on Windows and
+# Linux; Alt is ⌥ on macOS. Examples: Mod+S, Mod+Shift+S, Mod+Enter, Mod+/.
+# An empty value ("") means no shortcut. Cut, Copy, Paste, Select all, Undo and
+# Redo keep the system's keys and are not listed here.
+version: 1
+keys:
+  file.new: Mod+N
+  file.open: Mod+O
+  file.save: Mod+S
+  file.save_as: Mod+Shift+S
+  file.close: ""   # File → Close window, no shortcut (the user, P2)
+  file.export: Mod+E
+  app.settings: Mod+,
+  edit.paste_plain: Mod+Shift+V   # as in Google Docs
+  edit.find: Mod+F
+  edit.replace: Mod+Shift+H    # as in Google Docs (⌥⌘F would be AltGr on Windows)
+  edit.find_next: Mod+G
+  edit.find_previous: Mod+Shift+G
+  format.normal: Mod+Alt+0     # as in Word and Google Docs
+  format.heading_1: Mod+Alt+1
+  format.heading_2: Mod+Alt+2
+  format.heading_3: Mod+Alt+3
+  format.bold: Mod+B
+  format.italic: Mod+I
+  format.underline: Mod+U
+  format.strike: Mod+Shift+X   # as in Word for Mac
+  format.subscript: Mod+=      # as in Word
+  format.superscript: Mod+Shift+=
+  format.quotation: Mod+Shift+B     # block quotation (TipTap's own key for it)
+  format.bullet_list: Mod+Shift+8    # as in Google Docs
+  format.numbered_list: Mod+Shift+7
+  insert.image: Mod+Shift+I
+  insert.cross_reference: Mod+Shift+K   # beside Link (Mod+K)
+  insert.page_break: Mod+Enter
+  insert.column_break: Mod+Shift+Enter   # as in Word
+  insert.link: Mod+K
+  insert.citation: Mod+Shift+C
+  insert.footnote: Mod+Shift+F   # ⌥⌘F (Word's) would be AltGr on Windows
+  view.switch: Mod+/
+  view.outline: Mod+Shift+O
+  view.show_in_pdf: Mod+Shift+J   # the cursor's place in the preview (Mod+J is Ask)
+  review.track_changes: Mod+Shift+E   # as in Word
+  review.previous_change: Mod+Alt+Up
+  review.next_change: Mod+Alt+Down
+  review.accept_change: Mod+Alt+Enter      # the change at the cursor, then the next one
+  review.reject_change: Mod+Alt+Backspace
+  review.new_comment: Mod+Shift+M
+  ai.ask: Mod+J
+  help.palette: Mod+Shift+P

@@ -1,0 +1,191 @@
+# The installers (PLAN.md Phase 12), built on a clean machine and checked there: the
+# tests, the installed app's self-test (exports, import, offline preview), its UI in a
+# browser, its window started once, and no keys or personal names in what is shipped.
+# The Mac disk images are usually built on a Mac with packaging/mac/build.sh; this
+# workflow builds them too when asked (Mac runners cost ten times the minutes).
+name: release
+
+on:
+  push:
+    tags: ["build-*"]  # a tag starts a build of the tagged code (Windows)
+  workflow_dispatch:
+    inputs:
+      systems:
+        description: "windows, mac or all"
+        default: windows
+
+env:
+  TECTONIC: "0.17.0"
+  PYTHONUTF8: "1"
+
+jobs:
+  systems:  # which builds: Windows unless asked (Mac runners cost ten times the minutes)
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.pick.outputs.matrix }}
+    steps:
+      - id: pick
+        run: |
+          win='{"os":"windows-latest","system":"windows","name":"windows","tectonic":"x86_64-pc-windows-msvc.zip"}'
+          arm='{"os":"macos-15","system":"mac","name":"mac-apple-silicon","tectonic":"aarch64-apple-darwin.tar.gz"}'
+          intel='{"os":"macos-15-intel","system":"mac","name":"mac-intel","tectonic":"x86_64-apple-darwin.tar.gz"}'
+          case "${{ inputs.systems || 'windows' }}" in
+            all) list="$win,$arm,$intel" ;; mac) list="$arm,$intel" ;; *) list="$win" ;;
+          esac
+          echo "matrix={\"include\":[$list]}" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: systems
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.systems.outputs.matrix) }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Python packages
+        run: uv sync --frozen
+
+      - name: The JavaScript components
+        working-directory: sciribe/ui/components
+        run: npm ci && npm run build
+
+      - name: Tectonic
+        run: |
+          mkdir -p build/tectonic build/dl
+          url="https://github.com/tectonic-typesetting/tectonic/releases/download/tectonic%40${TECTONIC}/tectonic-${TECTONIC}-${{ matrix.tectonic }}"
+          curl -sSfL -o "build/dl/t" "$url"
+          if [[ "${{ matrix.tectonic }}" == *.zip ]]; then
+            uv run --no-project python -m zipfile -e build/dl/t build/tectonic
+          else
+            tar xzf build/dl/t -C build/tectonic
+          fi
+          ls -la build/tectonic
+          if command -v cygpath > /dev/null; then cygpath -w "$PWD/build/tectonic"; else echo "$PWD/build/tectonic"; fi >> "$GITHUB_PATH"
+
+      - name: What Tectonic needs (Windows)
+        if: matrix.system == 'windows'
+        shell: pwsh
+        run: |
+          $dumpbin = Get-ChildItem "C:\Program Files\Microsoft Visual Studio" -Recurse -Filter dumpbin.exe -ErrorAction SilentlyContinue | Where-Object { $_.FullName -match "Hostx64\\x64" } | Select-Object -First 1
+          & $dumpbin.FullName /dependents build\tectonic\tectonic.exe
+
+      - name: What Tectonic needs (Mac)
+        if: matrix.system == 'mac'
+        run: |
+          otool -L build/tectonic/tectonic
+          ! otool -L build/tectonic/tectonic | tail -n +2 | grep -v -E "^\s+(/System/|/usr/lib/)"
+
+      - name: Tests
+        continue-on-error: true
+        run: uv run pytest -q -p no:cacheprovider 2>&1 | tee build/pytest.txt
+
+      - name: The TeX files for the built-in templates
+        run: |
+          t=build/tectonic/tectonic; [ -f "$t.exe" ] && t="$t.exe"
+          uv run python packaging/seed_tectonic_cache.py "$t" build/tectonic-cache
+
+      - name: The app (PyInstaller)
+        run: uv run --with pyinstaller==6.22.3 pyinstaller --noconfirm --distpath build/dist --workpath build/work packaging/sciribe.spec
+
+      - name: Self-test of the app, offline, in a folder with ø
+        run: |
+          if [ "${{ matrix.system }}" = windows ]; then exe=build/dist/Sciribe/Sciribe.exe; else exe=build/dist/Sciribe.app/Contents/MacOS/Sciribe; fi
+          export SCIRIBE_HOME="$RUNNER_TEMP/høme ø" PYTHON_KEYRING_BACKEND=keyring.backends.null.Keyring
+          export HTTPS_PROXY=http://127.0.0.1:9 HTTP_PROXY=http://127.0.0.1:9 https_proxy=http://127.0.0.1:9 http_proxy=http://127.0.0.1:9
+          set +e; "$exe" --self-test "$RUNNER_TEMP/self test ø"; code=$?; set -e
+          cat "$RUNNER_TEMP/self test ø/self-test.txt"; exit $code
+
+      - name: The app's window in a browser
+        run: |
+          if [ "${{ matrix.system }}" = windows ]; then exe=build/dist/Sciribe/Sciribe.exe; else exe=build/dist/Sciribe.app/Contents/MacOS/Sciribe; fi
+          uv run --with playwright python -m playwright install chromium
+          uv run --with playwright python packaging/smoke_ui.py "$exe" "$RUNNER_TEMP/smoke ø"
+
+      - name: No keys and no personal names in what is shipped
+        run: uv run python packaging/scan_release.py build/dist
+
+      - name: The installer (Windows)
+        if: matrix.system == 'windows'
+        shell: pwsh
+        run: |
+          Invoke-WebRequest -Uri "https://go.microsoft.com/fwlink/p/?LinkId=2124703" -OutFile build\MicrosoftEdgeWebview2Setup.exe
+          if (-not (Get-Command iscc -ErrorAction SilentlyContinue)) { choco install innosetup -y --no-progress }
+          $iscc = (Get-Command iscc -ErrorAction SilentlyContinue).Source
+          if (-not $iscc) { $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" }
+          & $iscc packaging\windows\sciribe.iss
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          Get-ChildItem build\release
+
+      - name: Installed, self-tested, its window opened (Windows)
+        if: matrix.system == 'windows'
+        shell: pwsh
+        run: |
+          $setup = Get-ChildItem build\release\*.exe | Select-Object -First 1
+          $p = Start-Process $setup.FullName -ArgumentList "/VERYSILENT","/SUPPRESSMSGBOXES","/NORESTART","/CURRENTUSER" -Wait -PassThru
+          if ($p.ExitCode) { throw "installer exit $($p.ExitCode)" }
+          $app = "$env:LOCALAPPDATA\Programs\Sciribe\Sciribe.exe"
+          if (-not (Test-Path $app)) { throw "not installed at $app" }
+          $env:SCIRIBE_HOME = "$env:RUNNER_TEMP\installed ø"
+          $env:PYTHON_KEYRING_BACKEND = "keyring.backends.null.Keyring"
+          $t = Start-Process $app -ArgumentList "--self-test","`"$env:RUNNER_TEMP\installed test`"" -Wait -PassThru
+          Get-Content "$env:RUNNER_TEMP\installed test\self-test.txt"
+          if ($t.ExitCode) { throw "self-test exit $($t.ExitCode)" }
+          # A recent paper whose path has \Users\x1 …\usability (v0.1.0 stopped at \U)
+          $paper = "$env:SCIRIBE_HOME\Users\x1 Notes\usability.sciribe"
+          New-Item -ItemType Directory -Force (Split-Path $paper) | Out-Null
+          Set-Content -Path $paper -Value "{}"
+          New-Item -ItemType Directory -Force "$env:SCIRIBE_HOME\state" | Out-Null
+          @{ version = 1; files = @(@{ path = $paper; title = "A paper" }) } | ConvertTo-Json -Depth 4 | Set-Content -Encoding utf8 "$env:SCIRIBE_HOME\state\recent.json"
+          $w = Start-Process $app -PassThru
+          Start-Sleep -Seconds 45
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+          $bmp = New-Object System.Drawing.Bitmap $b.Width, $b.Height
+          [System.Drawing.Graphics]::FromImage($bmp).CopyFromScreen($b.Location, [System.Drawing.Point]::Empty, $b.Size)
+          $bmp.Save("build\release-window.png")
+          $procs = Get-CimInstance Win32_Process -Filter "Name = 'Sciribe.exe'"
+          $procs | ForEach-Object { $_.CommandLine }
+          $host_ = $procs | Where-Object { $_.CommandLine -match "--window-host" }
+          Get-ChildItem "$env:SCIRIBE_HOME\logs" -ErrorAction SilentlyContinue | ForEach-Object { Get-Content $_.FullName }
+          $procs | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
+          if (-not $host_) { throw "the window process isn't running" }
+          $log = Get-ChildItem "$env:SCIRIBE_HOME\logs" -ErrorAction SilentlyContinue | Get-Content -Raw
+          if ($log -match "Traceback") { throw "a traceback in the log" }
+          $u = Start-Process "$env:LOCALAPPDATA\Programs\Sciribe\unins000.exe" -ArgumentList "/VERYSILENT","/SUPPRESSMSGBOXES" -Wait -PassThru
+          if ($u.ExitCode) { throw "uninstaller exit $($u.ExitCode)" }
+
+      - name: The disk image, its window opened (Mac)
+        if: matrix.system == 'mac'
+        run: |
+          version=$(sed -n 's/^version = "\(.*\)"/\1/p' pyproject.toml)
+          packaging/mac/make_dmg.sh build/dist "build/release/Sciribe-$version-${{ matrix.name }}.dmg"
+          export SCIRIBE_HOME="$RUNNER_TEMP/window" PYTHON_KEYRING_BACKEND=keyring.backends.null.Keyring
+          build/dist/Sciribe.app/Contents/MacOS/Sciribe & pid=$!
+          sleep 45
+          screencapture -x build/release-window.png || true
+          ps ax | grep -v grep | grep -- "--window-host" || { kill $pid; cat "$SCIRIBE_HOME"/logs/*.log; exit 1; }
+          kill $pid || true; sleep 2; pkill -f "Sciribe.app" || true
+          cat "$SCIRIBE_HOME"/logs/*.log
+          ! grep -q Traceback "$SCIRIBE_HOME"/logs/*.log
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sciribe-${{ matrix.name }}
+          path: |
+            build/release/*
+            build/release-window.png
+            build/pytest.txt
+          if-no-files-found: warn
+          retention-days: 14

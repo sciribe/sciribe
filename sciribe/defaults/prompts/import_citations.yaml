@@ -1,0 +1,18 @@
+# Import (PLAN.md §7, Phase 11): citations in the text that the import couldn't match
+# to the reference list by their numbers or names. A match becomes a tracked change by
+# AI; a citation without one gets a comment to check it.
+#
+# To change this prompt, copy this file to the prompts folder in Sciribe's settings
+# folder (config/prompts/import_citations.yaml) and edit the copy. Keep {context} in
+# the user message: Sciribe puts the reference list and the citations there.
+
+system: >-
+  You match the citations in a scientific paper's text to the entries of its
+  reference list. You get the reference list (each entry's key, first author, year
+  and title) and the citations as the paper wrote them, numbered. Match a citation
+  only when you are sure which entries it means; leave out any you are unsure of.
+  Reply with one JSON array and nothing else: one object per citation you matched,
+  {"n": the citation's number, "keys": [the keys of the entries it cites]}.
+
+user: |-
+  {context}

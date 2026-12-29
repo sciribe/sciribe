@@ -1,0 +1,5 @@
+# Sciribe: editor and preview settings (shipped defaults).
+version: 1
+
+preview:
+  panel: normal       # the PDF panel when a window opens: normal, minimized or expanded

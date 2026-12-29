@@ -1,0 +1,91 @@
+# Words for the parts of a paper, per document language (PLAN.md §8.5). Ask uses them
+# to find the part a request names ("the methods section", "Abschnitt 3", "第3節").
+# English is always checked as well, since many papers in other languages use English
+# headings. The keys are language codes without the region (en, de, fr, nb, nn, ja).
+#   part:     words that name a part of the paper (section, chapter…)
+#   abstract: the abstract's names
+#   short:    short forms and their full heading word
+#   roles:    heading names that give a section its role (PLAN.md §2.4, section roles):
+#             introduction, related_work, methods, results, discussion, conclusion.
+#             A heading takes the first role, in that order, one of whose names it
+#             contains as whole words, each with a short ending allowed ("Results
+#             and Discussion" is results, "Related Works" related work). The first
+#             related_work name (as written, its first letter capitalised) names a section Literature review adds
+#             to a paper in that language (English: the template's name).
+#             review_candidate: names that make a heading a candidate for Literature
+#             review's button only, never a detected role (step 9: Background is a
+#             primer as often as a review).
+version: 1
+languages:
+  en:
+    part: [section, sections, sec, part, chapter, subsection, paragraph]
+    abstract: [abstract]
+    short: {intro: introduction, conclusions: conclusion, lit: literature}
+    roles:
+      introduction: [introduction, intro]
+      related_work: [related work, literature review, state of the art, state-of-the-art, prior work, previous work, related research, related literature, related studies, literature, theoretical background, theoretical foundation, conceptual background, theoretical framework]
+      review_candidate: [background]
+      methods: [methods, method, methodology, materials and methods, approach, experimental setup]
+      results: [results, findings, evaluation, experiments]
+      discussion: [discussion]
+      conclusion: [conclusion, conclusions, concluding remarks]
+  de:
+    part: [abschnitt, abschnitts, kapitel, teil, unterabschnitt, absatz]
+    abstract: [zusammenfassung, kurzfassung, abstract]
+    short: {intro: einleitung}
+    roles:
+      introduction: [einleitung, einführung]
+      related_work: [Verwandte Arbeiten, stand der forschung, stand der technik, literaturüberblick, forschungsstand, verwandte forschung, literatur, theoretischer hintergrund, theoretische grundlagen, theoretischer rahmen]
+      review_candidate: [hintergrund]
+      methods: [methoden, methode, methodik, material und methoden, vorgehen]
+      results: [ergebnisse, evaluation, auswertung]
+      discussion: [diskussion]
+      conclusion: [fazit, schluss, schlussfolgerung, schlussfolgerungen, zusammenfassung und ausblick]
+  fr:
+    part: [section, partie, chapitre, paragraphe, sous-section]
+    abstract: [résumé, abstract]
+    short: {intro: introduction}
+    roles:
+      introduction: [introduction]
+      related_work: [travaux connexes, état de l'art, revue de la littérature, travaux antérieurs, état de la recherche, travaux liés, littérature, cadre théorique, fondements théoriques, contexte théorique]
+      review_candidate: [contexte]
+      methods: [méthodes, méthode, méthodologie, matériel et méthodes]
+      results: [résultats, évaluation]
+      discussion: [discussion]
+      conclusion: [conclusion, conclusions]
+  nb:
+    part: [avsnitt, avsnittet, del, delen, kapittel, kapitlet, delkapittel]
+    abstract: [sammendrag, sammendraget, abstract]
+    short: {intro: innledning}
+    roles:
+      introduction: [innledning, introduksjon]
+      related_work: [relatert arbeid, tidligere forskning, litteraturgjennomgang, kunnskapsstatus, litteratur, teoretisk bakgrunn, teoretisk rammeverk, teoretisk grunnlag]
+      review_candidate: [bakgrunn]
+      methods: [metode, metoder, metodikk, materiale og metode]
+      results: [resultater, resultat]
+      discussion: [diskusjon, drøfting]
+      conclusion: [konklusjon, avslutning]
+  nn:
+    part: [avsnitt, avsnittet, del, delen, kapittel, kapitlet]
+    abstract: [samandrag, samandraget, abstract]
+    short: {intro: innleiing}
+    roles:
+      introduction: [innleiing, introduksjon]
+      related_work: [relatert arbeid, tidlegare forsking, litteraturgjennomgang, kunnskapsstatus, litteratur, teoretisk bakgrunn, teoretisk rammeverk, teoretisk grunnlag]
+      review_candidate: [bakgrunn]
+      methods: [metode, metodar]
+      results: [resultat]
+      discussion: [diskusjon, drøfting]
+      conclusion: [konklusjon, avslutning]
+  ja:
+    part: [節, 章, 項, セクション]
+    abstract: [要旨, 概要, アブストラクト]
+    short: {}
+    roles:
+      introduction: [はじめに, 序論, 緒言, 序章]
+      related_work: [関連研究, 先行研究, 従来研究, 関連文献, 理論的背景, 理論的枠組み]
+      review_candidate: [背景]
+      methods: [提案手法, 手法, 方法]
+      results: [実験結果, 結果, 評価]
+      discussion: [考察, 議論]
+      conclusion: [結論, おわりに, まとめ]

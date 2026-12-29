@@ -1,0 +1,21 @@
+name: Feature request
+description: An idea that would make Sciribe better.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What do you want to do?
+      description: Describe the task, not only the solution.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: How could Sciribe help with it?
+  - type: textarea
+    id: now
+    attributes:
+      label: What do you do now?
+      description: Other tools or workarounds you use.

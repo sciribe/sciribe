@@ -1,0 +1,767 @@
+/* The paper fonts the templates name that computers often lack (Windows has no Latin
+   Modern, Libertine or Charter): shipped with the app, so the Word view looks the same
+   everywhere (sciribe/assets/fonts; GUST, OFL and Bitstream Charter licences). */
+@font-face { font-family: "Latin Modern Roman"; src: url("/sciribe-assets/fonts/lmroman10-regular.otf") format("opentype"); font-style: normal; font-weight: 400; font-display: swap; }
+@font-face { font-family: "Latin Modern Roman"; src: url("/sciribe-assets/fonts/lmroman10-bold.otf") format("opentype"); font-style: normal; font-weight: 700; font-display: swap; }
+@font-face { font-family: "Latin Modern Roman"; src: url("/sciribe-assets/fonts/lmroman10-italic.otf") format("opentype"); font-style: italic; font-weight: 400; font-display: swap; }
+@font-face { font-family: "Latin Modern Roman"; src: url("/sciribe-assets/fonts/lmroman10-bolditalic.otf") format("opentype"); font-style: italic; font-weight: 700; font-display: swap; }
+@font-face { font-family: "Libertinus Serif"; src: url("/sciribe-assets/fonts/LibertinusSerif-Regular.otf") format("opentype"); font-style: normal; font-weight: 400; font-display: swap; }
+@font-face { font-family: "Libertinus Serif"; src: url("/sciribe-assets/fonts/LibertinusSerif-Bold.otf") format("opentype"); font-style: normal; font-weight: 700; font-display: swap; }
+@font-face { font-family: "Libertinus Serif"; src: url("/sciribe-assets/fonts/LibertinusSerif-Italic.otf") format("opentype"); font-style: italic; font-weight: 400; font-display: swap; }
+@font-face { font-family: "Libertinus Serif"; src: url("/sciribe-assets/fonts/LibertinusSerif-BoldItalic.otf") format("opentype"); font-style: italic; font-weight: 700; font-display: swap; }
+@font-face { font-family: "XCharter"; src: url("/sciribe-assets/fonts/XCharter-Roman.otf") format("opentype"); font-style: normal; font-weight: 400; font-display: swap; }
+@font-face { font-family: "XCharter"; src: url("/sciribe-assets/fonts/XCharter-Bold.otf") format("opentype"); font-style: normal; font-weight: 700; font-display: swap; }
+@font-face { font-family: "XCharter"; src: url("/sciribe-assets/fonts/XCharter-Italic.otf") format("opentype"); font-style: italic; font-weight: 400; font-display: swap; }
+@font-face { font-family: "XCharter"; src: url("/sciribe-assets/fonts/XCharter-BoldItalic.otf") format("opentype"); font-style: italic; font-weight: 700; font-display: swap; }
+
+/* Look and feel from mockup/Main.dc.html. */
+:root {
+  --sc-accent: #2453c4; --sc-ink: #1d2433; --sc-muted: #5b6475; --sc-line: #dde2ea;
+  /* Fluent 2 tokens (PLAN.md §2.11); more move here with the toolbar revision */
+  --sc-stroke: #d1d1d1; --sc-stroke-hover: #c7c7c7;
+  --sc-stroke-accessible: #616161; --sc-stroke-accessible-hover: #575757;
+  --sc-radius: 4px;
+  --sc-stroke-divider: #e0e0e0; --sc-subtle-hover: #f5f5f5; --sc-subtle-pressed: #e0e0e0;
+  --sc-selected: #ebebeb; --sc-disabled: #bdbdbd; --sc-danger: #c50f1f;
+}
+body, .q-field, .q-menu, .q-tooltip, .q-notification, .q-dialog {
+  font-family: Inter, system-ui, sans-serif; color: var(--sc-ink);
+}
+body { background: #e9ecf1; overflow: hidden; }
+.nicegui-content { padding: 0 !important; gap: 0 !important; }
+
+/* Buttons (mockup .tb, .btn, .pri) */
+.tb {
+  background: transparent; border: 1px solid transparent; border-radius: 6px; padding: 6px 9px;
+  min-height: 32px; white-space: nowrap; font: 13px Inter, system-ui, sans-serif; color: var(--sc-ink);
+  cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
+}
+.tb:hover { background: #e6eaf2; border-color: #d3d9e4; }
+.tb.boxed { border-color: #d3d9e4; background: #fff; }
+.tb.soon { color: #a7aebb; cursor: default; }
+.tb.soon:hover { background: transparent; border-color: transparent; }
+.tb.glyph { font-size: 16px; min-width: 32px; justify-content: center; }
+.tb.icon { padding: 6px 7px; min-width: 32px; justify-content: center; }
+.tb.icon.on { background: #e6eaf2; border-color: #d3d9e4; color: var(--sc-accent); }
+.tb.link { color: var(--sc-accent); font-weight: 600; padding: 4px 8px; min-height: 28px; }
+.tb.link:disabled { color: var(--sc-muted); background: none; cursor: default; }
+.btn {
+  border: 1px solid #c9d1de; background: #fff; border-radius: 6px; padding: 7px 12px; min-height: 34px;
+  font: 13px Inter, system-ui, sans-serif; color: var(--sc-ink); cursor: pointer;
+}
+.btn:hover { background: #f3f5f9; }
+.pri {
+  border: 1px solid var(--sc-accent); background: var(--sc-accent); color: #fff; border-radius: 6px;
+  padding: 7px 14px; min-height: 34px; font: 13px Inter, system-ui, sans-serif; cursor: pointer;
+}
+.pri:hover { background: #1a3d94; }
+.vsep { width: 1px; height: 22px; background: #d3d9e4; margin: 0 4px; }
+
+/* Bars */
+.sc-titlebar {
+  display: flex; align-items: center; gap: 4px; padding: 6px 12px; background: #fff;
+  border-bottom: 1px solid var(--sc-line); flex-wrap: nowrap;
+}
+/* Toolbar (PLAN.md §2.2), Fluent 2: white, square 32 px buttons, 20 px icons */
+.sc-toolbar {
+  display: flex; align-items: center; gap: 0; padding: 4px 10px; background: #fff;
+  border-bottom: 1px solid var(--sc-stroke-divider); flex-wrap: nowrap; overflow: hidden;
+}
+/* One row on any window (toolbar_fit.js): step 1 the AI button shows only its icon,
+   step 2 Track changes and Preview lose their labels, steps 3-5 move the inserts, the
+   paragraph group and x₂ x² into the "⋯" menu; narrower still, the toolbar wraps. */
+.sc-tbg { display: contents; }
+/* Buttons keep their size, so a toolbar too wide really overflows and is fitted */
+.sc-toolbar > *, .sc-toolbar .sc-tbg > *, .sc-toolbar .sc-word-tools > * { flex-shrink: 0; }
+.sc-toolbar > .grow { flex-shrink: 1; min-width: 8px; }
+body.sc-tb-wrap .sc-toolbar { flex-wrap: wrap; }
+body.sc-tb-fit-1 .sc-toolbar .sc-ai-model .sc-tb-label,
+body.sc-tb-fit-2 .sc-toolbar .sc-tb-label { display: none; }
+/* The buttons themselves are hidden: WebKit ignores display:none on a group nested in
+   another display:contents element (the Word tools). */
+body.sc-tb-fit-3 .sc-tbg-inserts > *, body.sc-tb-fit-4 .sc-tbg-paragraph > *,
+body.sc-tb-fit-5 .sc-tbg-script > * { display: none; }
+.sc-toolbar .tb.sc-tb-more { display: none; }
+body.sc-tb-fit-3 .sc-toolbar .tb.sc-tb-more { display: inline-flex; }
+.sc-more { display: none; }
+body.sc-tb-fit-3 .sc-more-inserts, body.sc-tb-fit-4 .sc-more-paragraph,
+body.sc-tb-fit-5 .sc-more-script { display: block; }
+/* A separator only between sections that are shown */
+.sc-more-paragraph > .sc-menu-sep, .sc-more-inserts > .sc-menu-sep { display: none; }
+body.sc-tb-fit-5 .sc-more-paragraph > .sc-menu-sep,
+body.sc-tb-fit-4 .sc-more-inserts > .sc-menu-sep { display: block; }
+/* Text colour and Highlight: split buttons; the accent layer shows the colour */
+.sc-split { display: inline-flex; align-items: center; }
+.sc-toolbar .tb.sc-split-arrow { padding: 0 2px; min-width: 0; }
+.sc-colour-icon { position: relative; display: flex; }
+.sc-colour-accent { position: absolute; inset: 0; }
+.sc-toolbar .tb {
+  min-height: 32px; padding: 0 6px; border: 1px solid transparent; border-radius: var(--sc-radius);
+}
+.sc-toolbar .tb:hover { background: var(--sc-subtle-hover); border-color: transparent; }
+.sc-toolbar .tb:active { background: var(--sc-subtle-pressed); }
+.sc-toolbar .tb.icon { width: 32px; min-width: 32px; padding: 0; justify-content: center; }
+.sc-toolbar .tb.on { background: var(--sc-selected); color: var(--sc-accent); border-color: transparent; }
+.sc-toolbar .tb.soon, .sc-toolbar .tb.soon:hover { color: var(--sc-disabled); background: transparent; }
+.sc-toolbar .vsep { height: 20px; background: var(--sc-stroke-divider); margin: 0 3px; }
+.sc-tb-icon { display: flex; flex: none; }
+.sc-tb-chevron { display: flex; flex: none; color: var(--sc-stroke-accessible); margin-left: -2px; }
+.sc-toolbar .tb.on .sc-tb-chevron { color: inherit; }
+/* Save: a dot while there are unsaved changes; red after a failed save */
+/* The save status in the status bar (P2). */
+.sc-statusbar .sc-save { min-height: 22px; padding: 0 8px; color: var(--sc-muted); }
+.sc-statusbar .sc-save.unsaved { color: var(--sc-ink); }
+.sc-statusbar .sc-save.error { color: var(--sc-danger); }
+.sc-toolbar .sc-ai-model { gap: 6px; padding: 0 8px; max-width: 200px; }
+.sc-ai-model span { overflow: hidden; text-overflow: ellipsis; }
+.sc-template-label {
+  display: flex; align-items: center; gap: 10px; padding: 8px 16px; background: #f2f4f8;
+  border-bottom: 1px solid var(--sc-line); font-size: 13px; flex-wrap: wrap;
+}
+.sc-statusbar {
+  display: flex; gap: 18px; align-items: center; padding: 5px 14px; background: #fff;
+  border-top: 1px solid var(--sc-line); font-size: 12px; color: var(--sc-muted); flex-wrap: nowrap;
+  white-space: nowrap; overflow: hidden;
+}
+.sc-statusbar .stat-strong { color: var(--sc-ink); }
+
+/* Drop-down box (Fluent 2 Dropdown): Citation style. Its list is one of our menus, not
+   the system's. */
+.sc-dropdown {
+  height: 32px; display: inline-flex; align-items: center; justify-content: space-between; gap: 6px;
+  padding: 0 6px 0 10px; background: #fff; color: var(--sc-ink); cursor: pointer;
+  font: 13px Inter, system-ui, sans-serif; border: 1px solid var(--sc-stroke);
+  border-bottom-color: var(--sc-stroke-accessible); border-radius: var(--sc-radius);
+}
+.sc-dropdown:hover { border-color: var(--sc-stroke-hover); border-bottom-color: var(--sc-stroke-accessible-hover); }
+.sc-dropdown[aria-expanded="true"], .sc-dropdown:focus-visible {
+  outline: none; border-bottom-color: var(--sc-accent); box-shadow: inset 0 -1px 0 var(--sc-accent);
+}
+.sc-dropdown-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sc-dropdown-chevron { display: flex; flex: none; color: var(--sc-stroke-accessible); }
+
+/* Word / LaTeX switch */
+/* Word / LaTeX: one sliding switch, the labels either side (P2). */
+.sc-viewswitch { display: flex; align-items: center; gap: 6px; margin: 0 6px; }
+.sc-viewswitch .sc-vs-label {
+  border: 0; padding: 0 2px; min-height: 30px; background: none; color: var(--sc-muted);
+  font: 13px Inter, system-ui, sans-serif; cursor: pointer;
+}
+.sc-viewswitch .sc-vs-label.on { color: var(--sc-ink); font-weight: 600; }
+.sc-viewswitch .sc-vs-track {
+  position: relative; width: 34px; height: 18px; border-radius: 9px; border: 0; padding: 0;
+  background: var(--sc-accent); cursor: pointer; flex: none;
+}
+.sc-viewswitch .sc-vs-knob {
+  position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%;
+  background: #fff; transition: left 0.15s;
+}
+.sc-viewswitch .sc-vs-track.latex .sc-vs-knob { left: 18px; }
+
+/* Menus (Quasar q-menu restyled like the mockup's) */
+.q-menu.sc-menu {
+  border: 1px solid #d3d9e4; border-radius: 10px; box-shadow: 0 12px 32px rgba(20, 30, 60, 0.16);
+  padding: 6px; min-width: 250px;
+}
+.sc-menu .q-item { border-radius: 6px; padding: 8px 12px; min-height: 0; font-size: 13px; }
+.sc-menu .q-item:hover { background: #eef2fb; }
+/* File → Open recent: long names cut with … (the whole path in the tooltip). */
+.sc-menu .q-item.sc-recent { padding: 6px 12px; }
+.sc-recent-text { max-width: 340px; min-width: 0; }
+.sc-recent-name, .sc-recent-folder {
+  display: block; max-width: 340px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.sc-recent-folder { font-size: 11px; color: var(--sc-muted); }
+.sc-menu-keys { color: var(--sc-muted); font-size: 12px; letter-spacing: 0.04em; }
+.sc-menu-keys:empty { display: none; }
+.sc-menu .q-item.disabled { opacity: 1 !important; color: #a7aebb; }
+.sc-menu .sc-menu-note { padding: 6px 12px 2px; font-size: 11px; color: var(--sc-muted); font-weight: 600; }
+.sc-menu .sc-menu-sep { height: 1px; background: #e3e7ee; margin: 6px 4px; }
+
+/* Right-hand panel */
+.sc-panel { background: #f7f8fa; border-left: 1px solid var(--sc-line); }
+.sc-panel-tabs { display: flex; align-items: center; gap: 2px; padding: 6px 8px; border-bottom: 1px solid var(--sc-line); background: #fff; }
+.sc-panel-tabs .tab {
+  border: 0; background: none; padding: 8px 10px; min-height: 34px; font: 13px Inter, system-ui, sans-serif;
+  color: var(--sc-muted); cursor: pointer; white-space: nowrap;
+}
+.sc-panel-tabs .tab.on { font-weight: 600; color: var(--sc-ink); box-shadow: inset 0 -2px 0 var(--sc-accent); }
+.sc-panel-tabs .tab.soon { color: #a7aebb; cursor: default; }
+.sc-strip {
+  border-left: 1px solid var(--sc-line); background: #f7f8fa; display: flex; flex-direction: column;
+  align-items: stretch; gap: 2px; padding: 8px 0; height: 100%; width: 100%;
+}
+.sc-strip .strip-tab {
+  border: 0; background: transparent; display: flex; flex-direction: column; align-items: center; gap: 8px;
+  padding: 10px 0; cursor: pointer; border-radius: var(--sc-radius); margin: 0 3px; color: var(--sc-ink);
+}
+.sc-strip .strip-tab:hover { background: var(--sc-subtle-hover); }
+.sc-strip .strip-tab.soon { color: var(--sc-disabled); cursor: default; }
+.sc-strip .strip-tab.soon:hover { background: transparent; }
+/* Labels read top to bottom; the Preview tab, which the strip opens, is bold */
+.sc-strip .vertical { writing-mode: vertical-rl; font-size: 12px; white-space: nowrap; line-height: 1; }
+.sc-strip .strip-tab:first-child .vertical { font-weight: 600; }
+/* The outline panel at the left (step 11): the same panel and strip, mirrored */
+.sc-outline-panel { flex: none; min-width: 0; }
+.sc-panel.left { border-left: 0; border-right: 1px solid var(--sc-line); }
+.sc-strip.left { border-left: 0; border-right: 1px solid var(--sc-line); }
+.sc-panel-tabs > span.tab { cursor: default; }
+/* The outline panel at the left (step 11): the same panel and strip, mirrored */
+.sc-outline-panel { flex: none; min-width: 0; transition: width .2s, flex-basis .2s; }
+.sc-panel.left { border-left: 0; border-right: 1px solid var(--sc-line); }
+.sc-strip.left { border-left: 0; border-right: 1px solid var(--sc-line); }
+.sc-panel-tabs > span.tab { cursor: default; }
+
+/* LaTeX view card (mockup) */
+.sc-latex-note { max-width: 860px; margin: 14px auto -16px; padding: 6px 12px; font-size: 13px; color: #8a5a00; background: #fff6e5; border: 1px solid #ecd9a8; border-radius: 4px; }
+.sc-latex-card { max-width: 860px; margin: 28px auto 60px; background: #fbfbfc; border: 1px solid var(--sc-line); border-radius: 4px; }
+.sc-latex-card .cm-editor { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 13px; line-height: 1.7; background: #fbfbfc; }
+.sc-latex-card .cm-gutters { background: #fbfbfc; border-right: 0; color: #8a93a3; }
+
+/* Splitter */
+/* The divider between the editor and the panel: a line with a grip in the middle;
+   both turn the accent colour on hover and while dragging (PLAN.md §2.3). */
+.q-splitter__separator { background: var(--sc-line); transition: background .1s; }
+.q-splitter--workable > .q-splitter__separator:hover,
+.q-splitter--active > .q-splitter__separator { background: var(--sc-accent); box-shadow: 0 0 0 1px var(--sc-accent); }
+.sc-split-grip {
+  width: 8px; height: 40px; border-radius: 4px; box-sizing: border-box;
+  background: #fff; border: 1px solid var(--sc-stroke); color: var(--sc-stroke-accessible);
+  display: flex; align-items: center; justify-content: center; transition: border-color .1s, color .1s;
+}
+.sc-split-grip::before { /* three dots */
+  content: ""; width: 2px; height: 18px;
+  background: radial-gradient(circle, currentColor 1px, transparent 1.3px) 0 0 / 2px 6px repeat-y;
+}
+.q-splitter--workable > .q-splitter__separator:hover .sc-split-grip,
+.q-splitter--active .sc-split-grip { border-color: var(--sc-accent); color: var(--sc-accent); }
+.q-splitter--disabled .sc-split-grip { display: none; }
+
+/* Toasts like the mockup's */
+.q-notification { border-radius: 8px; font-size: 13px; }
+
+/* Colour palettes in the toolbar menus (PLAN.md §2.2.1) */
+.sc-swatches { display: flex; gap: 6px; padding: 8px 12px 10px; }
+.sc-swatch {
+  width: 26px; height: 26px; border-radius: 5px; border: 1px solid #c9d1de; cursor: pointer;
+  font: 600 14px Inter, sans-serif; display: flex; align-items: center; justify-content: center; background: #fff;
+}
+.sc-swatch:hover { outline: 2px solid var(--sc-accent); outline-offset: 1px; }
+
+/* Template bar: the right-hand text follows the preview panel */
+.sc-template-label { gap: 3px; padding-left: 12px; padding-right: 12px; font-size: 12.5px; }
+.sc-template-label .bar-label { color: var(--sc-muted); }
+.sc-template-label .template-name { font-weight: 600; color: var(--sc-ink); margin-left: 2px; }
+.sc-align-row { display: flex; gap: 4px; padding: 8px 12px 6px; }
+.sc-template-label .sc-dropdown { height: 28px; min-width: 96px; }
+.sc-template-label .vsep { margin: 0 4px; }
+.sc-template-label .tb.link { padding: 4px 4px; font-size: 12.5px; }
+.sc-template-label .sc-dropdown { font-size: 12.5px; }
+
+/* Status bar language button */
+.sc-statusbar .tb { min-height: 22px; padding: 0 6px; font-size: 12px; color: var(--sc-muted); }
+.sc-statusbar .tb:hover { color: var(--sc-ink); }
+
+/* Template facts in the template dialog */
+.sc-facts { display: grid; grid-template-columns: minmax(170px, max-content) 1fr; gap: 6px 18px; font-size: 14px; }
+.sc-facts dt { color: var(--sc-muted); }
+.sc-facts dd { margin: 0; color: var(--sc-ink); }
+.sc-facts.soon dd { color: #a7aebb; } /* settings that arrive in a later phase */
+
+/* Word-view controls: laid out as part of the toolbar; greyed out in the LaTeX view. */
+.sc-word-tools { display: contents; }
+.sc-word-tools.off :is(button, .vsep) { opacity: .4; }
+
+/* Settings window (PLAN.md §10) */
+.sc-settings { align-items: stretch; width: 880px; max-width: 94vw; height: 600px; max-height: 90vh; padding: 0; display: flex; flex-direction: row; flex-wrap: nowrap; overflow: hidden; gap: 0; }
+.sc-settings-nav { width: 210px; flex: none; background: #f7f8fa; border-right: 1px solid var(--sc-line); padding: 18px 10px; display: flex; flex-direction: column; gap: 2px; overflow-y: auto; }
+.sc-settings-nav h2 { margin: 0 8px 12px; font-size: 17px; font-weight: 600; }
+.sc-nav-item { text-align: left; border: 0; background: transparent; border-radius: 6px; padding: 7px 10px; font: 13px Inter, system-ui, sans-serif; color: var(--sc-ink); cursor: pointer; }
+.sc-nav-item:hover { background: #eef2fb; }
+.sc-nav-item.on { background: #e3e9f7; font-weight: 600; }
+.sc-nav-item.later { color: #8a93a3; }
+.sc-settings-main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.sc-settings-head { display: flex; align-items: center; justify-content: space-between; padding: 14px 20px 10px; border-bottom: 1px solid var(--sc-line); }
+.sc-settings-head h3 { margin: 0; font-size: 16px; font-weight: 600; }
+.sc-settings-body { flex: 1; overflow-y: auto; padding: 8px 24px 24px; }
+.sc-set-group { font-size: 11px; font-weight: 600; color: var(--sc-muted); text-transform: uppercase; letter-spacing: .04em; margin: 14px 0 2px; }
+.sc-set-banner { margin: 12px 0 4px; padding: 8px 12px; border-radius: 6px; background: #f2f4f8; color: var(--sc-muted); font-size: 13px; }
+.sc-set-row { display: flex; gap: 24px; align-items: flex-start; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid #eef0f4; }
+.sc-set-row.later .sc-set-title, .sc-set-row.later .sc-set-help { color: #a7aebb; }
+/* The OpenAlex key under its source's row (step 8c-2c): the full width, below the switch. */
+.sc-set-row:has(.sc-openalex) { flex-wrap: wrap; row-gap: 6px; }
+.sc-openalex { flex: 1 0 100%; }
+.sc-openalex .sc-api-key { width: auto; max-width: 460px; justify-content: flex-start; }
+.sc-openalex .sc-guide-steps { margin: 4px 0; }
+.sc-openalex .sc-set-note { text-align: left; }
+.sc-openalex-need { color: #a35a00; }
+.sc-openalex-stop { margin-top: 6px; }
+.sc-openalex-stop .q-toggle { margin-left: -8px; }
+.sc-openalex-stop .sc-set-help { margin-top: 0; }
+.sc-link-note { background: none; border: 0; padding: 0; color: #2453c4; cursor: pointer; text-align: left; font: inherit; }
+.sc-link-note:hover { text-decoration: underline; }
+.sc-set-text { flex: 1; min-width: 0; }
+.sc-set-title { font-size: 14px; color: var(--sc-ink); }
+.sc-set-help { font-size: 12.5px; color: var(--sc-muted); margin-top: 3px; line-height: 1.4; }
+.sc-set-control { flex: none; width: 300px; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+.sc-set-note { font-size: 12px; color: var(--sc-muted); text-align: right; max-width: 300px; }
+.sc-set-input { width: 300px; }
+.sc-set-prose { font-size: 14px; line-height: 1.5; padding-top: 10px; }
+.sc-set-prose p { margin: 0 0 8px; }
+.sc-set-group { margin: 18px 0 2px; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--sc-muted); }
+.sc-key { min-width: 92px; padding: 3px 10px; border: 1px solid #c9cfdb; border-radius: 6px; background: #fff;
+  font: 13px/1.4 inherit; letter-spacing: 0.04em; text-align: center; color: var(--sc-ink); }
+button.sc-key:hover { border-color: #8aa2d8; background: #f5f8ff; }
+.sc-key.recording { border-color: #2f5bd3; box-shadow: 0 0 0 2px #d6e0fb; color: #2f5bd3; }
+.sc-key.sc-key-system { border-style: dashed; color: var(--sc-muted); }
+.sc-install { margin: 4px 0 10px; padding: 14px 16px; border: 1px solid var(--sc-line); border-radius: 10px; background: #f7f8fa; font-size: 13.5px; }
+.sc-install-title { font-weight: 600; margin-bottom: 6px; }
+.sc-install ol { margin: 0 0 10px; padding-left: 20px; line-height: 1.6; list-style: decimal; }
+.sc-install-command { display: flex; gap: 8px; align-items: center; margin: 0 0 10px; }
+.sc-install-command code { flex: 1; padding: 6px 10px; border-radius: 6px; background: #fff; border: 1px solid var(--sc-line); font: 12.5px "JetBrains Mono", ui-monospace, monospace; }
+.sc-install-actions { display: flex; gap: 12px; align-items: center; margin-bottom: 6px; }
+.sc-download { width: 300px; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; justify-content: flex-end; }
+.sc-download-bar { flex: 1 0 100%; }
+.sc-api-key { width: 300px; display: flex; gap: 8px; align-items: center; justify-content: flex-end; }
+.sc-api-saved { flex: 1; font-size: 13px; color: #1e6b3f; font-family: "JetBrains Mono", ui-monospace, monospace; }
+.sc-set-note.error { color: #a3281d; text-align: left; }
+.sc-set-row.later .q-checkbox, .sc-set-row.later .q-toggle { opacity: .45; }
+
+/* Saving (PLAN.md §2.6) */
+.sc-statusbar .sc-autosave { min-height: 22px; padding: 0 8px; color: var(--sc-muted); }
+.sc-statusbar .sc-autosave.on { color: #1e6b3f; }
+/* An AI action running: spinner, what it does, Cancel. */
+.sc-statusbar .sc-ai-working {
+  display: flex; align-items: center; gap: 6px; padding: 0 2px 0 8px; border-radius: 11px;
+  background: #e8eefb; color: var(--sc-accent); font-weight: 600;
+}
+/* Long texts end in … (the whole text in the tooltip); Cancel always shows. */
+.sc-statusbar .sc-ai-working { min-width: 0; flex: 0 1 auto; }
+.sc-statusbar .sc-ai-working button { flex: none; }
+.sc-statusbar .sc-ai-model-line { display: flex; align-items: center; gap: 4px; min-width: 0; flex: 0 1 auto; }
+.sc-statusbar .sc-ai-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sc-ai-spinner {
+  width: 12px; height: 12px; flex: none; border-radius: 50%;
+  border: 2px solid #b9c9ee; border-top-color: var(--sc-accent);
+  animation: sc-spin 0.8s linear infinite;
+}
+@keyframes sc-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .sc-ai-spinner { animation-duration: 2.4s; } }
+.sc-recovery-list { display: flex; flex-direction: column; gap: 8px; }
+.sc-version-list { width: 100%; flex: 1; min-height: 0; overflow: auto; display: flex; flex-direction: column; gap: 4px; }
+.sc-version-row { padding: 7px 10px; border: 1px solid var(--sc-line); border-radius: 6px; cursor: pointer; }
+.sc-version-row:hover { background: #f4f6fa; }
+.sc-version-row.on { border-color: #c4d1f0; background: #eef2fb; }
+.sc-version-text { flex: 1; min-width: 0; width: 100%; box-sizing: border-box; overflow: auto; padding: 10px 14px; border: 1px solid var(--sc-line); border-radius: 6px; font-family: var(--sc-serif, Georgia, serif); font-size: 14px; line-height: 1.5; }
+.sc-version-h { font-weight: 700; margin: 10px 0 4px; }
+.sc-version-p { margin: 0 0 8px; }
+.sc-recovery-row { display: flex; align-items: center; gap: 12px; padding: 8px 10px; border: 1px solid var(--sc-line); border-radius: 6px; }
+
+/* Find and replace (PLAN.md §2.5.2): over the top right of the editor. */
+.sc-find-host { position: absolute; top: 46px; right: 28px; z-index: 20; }
+.sc-find {
+  display: flex; flex-direction: column; gap: 6px; padding: 8px 10px; background: #fff;
+  border: 1px solid var(--sc-line); border-radius: 10px; box-shadow: 0 6px 24px rgba(20, 30, 50, .14);
+  font-size: 13px;
+}
+.sc-find[hidden], .sc-find-row[hidden], .sc-find-btn[hidden] { display: none; }
+.sc-find-row { display: flex; align-items: center; gap: 4px; }
+.sc-find-input {
+  width: 220px; height: 28px; padding: 0 8px; border: 1px solid var(--sc-line); border-radius: 6px;
+  font: inherit; color: var(--sc-ink); background: #fff; outline: none;
+}
+.sc-find-input:focus { border-color: #2f5bd3; box-shadow: 0 0 0 2px rgba(47, 91, 211, .15); }
+.sc-find.sc-find-invalid .sc-find-row:first-child .sc-find-input { border-color: #c0392b; }
+.sc-find-count { min-width: 76px; padding: 0 6px; color: var(--sc-muted); font-size: 12px; white-space: nowrap; }
+.sc-find-count.none, .sc-find.sc-find-invalid .sc-find-count { color: #a3281d; }
+.sc-find-btn {
+  min-width: 28px; height: 28px; padding: 0 6px; border: 1px solid transparent; border-radius: 6px;
+  background: transparent; color: var(--sc-ink); font: inherit; cursor: pointer;
+}
+.sc-find-btn:hover:not(:disabled) { background: #eef2fb; }
+.sc-find-btn:disabled { color: #a7aebb; cursor: default; }
+.sc-find-toggle { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 12px; }
+.sc-find-toggle.on { background: #e3ebfd; border-color: #9db5ee; color: #1d47b8; }
+.sc-find-expand { min-width: 22px; padding: 0; color: var(--sc-muted); }
+.sc-find-spacer { width: 22px; flex: none; }
+.sc-find-action { border-color: var(--sc-line); padding: 0 10px; }
+.sc-find-match { background: rgba(250, 204, 21, .40); border-radius: 2px; }
+.sc-ignored { text-decoration: line-through; text-decoration-color: #8a8f98; opacity: .7; }
+.sc-find-current { background: rgba(249, 115, 22, .55); box-shadow: 0 0 0 1px rgba(194, 65, 12, .6); }
+
+/* Help → FAQ: one question per row, opened on its own. */
+.sc-faq { border: 1px solid var(--sc-line); border-radius: 8px; }
+.sc-faq .q-item { font-weight: 600; font-size: 14px; }
+.sc-faq .q-expansion-item__content { padding: 4px 16px 16px; font-size: 14px; }
+
+/* Menu icons (PLAN.md §2.11): a 16 px column before the label; greyed with the item. */
+.sc-menu-icon { width: 16px; height: 16px; flex: none; margin-right: 10px; display: flex; color: #4a5263; }
+.sc-menu .q-item.disabled .sc-menu-icon { color: inherit; }
+.sc-menu-check { width: 16px; height: 16px; flex: none; display: flex; margin-right: -14px; color: var(--sc-accent); }
+
+/* Toolbar tooltips (components/src/tooltips.js): Fluent 2's tooltip. */
+.sc-tooltip {
+  position: fixed; z-index: 9000; max-width: 260px; pointer-events: none;
+  padding: 4px 11px 6px; border-radius: var(--sc-radius);
+  background: #fff; color: #242424; font-size: 12px; line-height: 16px;
+  box-shadow: 0 0 2px rgba(0,0,0,.12), 0 8px 16px rgba(0,0,0,.14);
+}
+.sc-tooltip[hidden] { display: none; }
+
+/* The author form (PLAN.md §2.2.2, mockup/OpeningFields.html) */
+.sc-author-form { width: 520px; max-width: 94vw; padding: 20px 22px; gap: 10px; }
+.sc-author-form h2 { margin: 0; font-size: 18px; font-weight: 600; }
+.sc-author-form-note { color: var(--sc-muted); font-size: 12px; }
+.sc-author-form-body { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+.sc-author-row { display: grid; grid-template-columns: 140px 1fr 32px; align-items: center; gap: 6px; }
+.sc-author-row > .q-field { width: 100%; }
+.sc-author-row > :first-child, .sc-author-places-head > :first-child { color: var(--sc-muted); font-size: 13px; }
+.sc-author-x { min-width: 28px; min-height: 28px; padding: 2px 6px; justify-content: center; color: var(--sc-muted); }
+.sc-author-x:hover { color: var(--sc-danger); }
+.sc-author-places { display: flex; flex-direction: column; gap: 6px; }
+.sc-author-places-head { display: flex; align-items: center; justify-content: space-between; }
+.sc-author-form-place {
+  display: grid; grid-template-columns: 1fr 32px; gap: 6px; align-items: start;
+  padding: 8px; border: 1px solid var(--sc-line); border-radius: 6px;
+}
+.sc-author-form-parts { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.sc-author-shared { grid-column: 1 / -1; font-size: 12px; color: var(--sc-muted); }
+.sc-author-form-error { color: var(--sc-danger); font-size: 12px; }
+.sc-author-form-bar { display: flex; gap: 8px; width: 100%; border-top: 1px solid var(--sc-line); padding-top: 12px; }
+.sc-author-form-bar .grow { flex: 1; }
+.sc-danger { color: var(--sc-danger); }
+
+/* The one-time note about the template's layout, above the preview (PLAN.md §2.3) */
+.sc-layout-note {
+  margin: 6px 16px 4px; padding: 12px 14px; border-radius: 8px; background: #eef3fc;
+  border: 1px solid #c4d3f2; display: flex; flex-direction: column; gap: 10px; font-size: 13px;
+}
+.sc-layout-note-text { color: var(--sc-ink); line-height: 1.45; }
+.sc-layout-note-bar { display: flex; align-items: center; gap: 8px; }
+.sc-layout-note-bar .grow { flex: 1; }
+.sc-layout-note .tb.sc-note-never { font-weight: 400; color: var(--sc-muted); padding-left: 0; }
+
+/* Model ratings (PLAN.md §8.4): Good green, Fair amber, Weak red; Not rated and Too large
+   grey, as they say nothing about the model's quality. Model menu and Settings list. */
+.sc-tier .sc-menu-keys, .sc-rating { font-size: 11px; font-weight: 600; }
+.sc-tier-good .sc-menu-keys, .sc-rating.sc-tier-good { color: #1e6b3f; }
+.sc-tier-fair .sc-menu-keys, .sc-rating.sc-tier-fair { color: #8a5a00; }
+.sc-tier-weak .sc-menu-keys, .sc-rating.sc-tier-weak { color: #a3281d; }
+/* Tested by Sciribe (Phase 6 step 6e-2): stars and $ or speed, *Recommended* */
+.sc-tier-verified .sc-menu-keys, .sc-rating.sc-tier-verified { color: #2453c4; letter-spacing: .5px; }
+.sc-tier-none .sc-menu-keys, .sc-rating.sc-tier-none,
+.sc-tier-large .sc-menu-keys, .sc-rating.sc-tier-large { color: var(--sc-muted); font-weight: 400; }
+.sc-menu-more { color: #2453c4; font-size: 13px; min-height: 30px; }
+/* The hardware check's verdict (PLAN.md §8.2) */
+.sc-hw-verdict { margin: 10px 0 4px; font-size: 13px; font-weight: 500; color: var(--sc-ink); }
+.sc-hw-verdict.below { color: #a3281d; }
+/* The AI setup guide (PLAN.md §8.2) */
+.sc-guide { align-items: stretch; width: 720px; max-width: 94vw; max-height: 90vh; padding: 0; display: flex; flex-direction: column; gap: 0; overflow: hidden; }
+.sc-guide-head { display: flex; align-items: center; justify-content: space-between; padding: 18px 24px 12px; border-bottom: 1px solid var(--sc-line); }
+.sc-guide-head h3 { margin: 0; font-size: 17px; font-weight: 600; }
+.sc-guide-body { flex: 1; overflow-y: auto; padding: 8px 24px 16px; }
+.sc-guide-foot { display: flex; align-items: center; gap: 8px; padding: 12px 24px; border-top: 1px solid var(--sc-line); background: #f7f8fa; }
+.sc-guide-text { font-size: 14px; line-height: 1.5; margin: 10px 0; }
+.sc-guide-reason { margin: 10px 0 4px; padding: 8px 12px; border-radius: 6px; background: #fdf3e1; color: #8a5a00; font-size: 13px; }
+.sc-guide-ok { margin: 8px 0; font-size: 14px; color: #1e6b3f; font-weight: 500; }
+.sc-guide-gap { margin-top: 14px; }
+.sc-guide-notes { list-style: disc; margin: 12px 0 8px; padding-left: 18px; font-size: 13px; line-height: 1.5; }
+.sc-guide-steps { list-style: decimal; margin: 8px 0; padding-left: 20px; font-size: 13px; line-height: 1.5; }
+.sc-guide-steps li { margin: 6px 0; }
+.sc-guide-steps li > span { margin-right: 6px; }
+.sc-guide-steps .sc-api-key { margin-top: 6px; max-width: 460px; }
+.sc-guide-cost { margin-top: 14px; font-size: 13px; color: var(--sc-muted); display: flex; align-items: center; gap: 6px; }
+.sc-compare { display: grid; grid-template-columns: 90px 1fr 1fr; border: 1px solid var(--sc-line); border-radius: 8px; overflow: hidden; font-size: 13px; }
+.sc-compare-cell { padding: 7px 10px; border-top: 1px solid var(--sc-line); }
+.sc-compare-cell.head { border-top: 0; background: #f7f8fa; font-weight: 600; }
+.sc-compare-cell.label { color: var(--sc-muted); }
+/* AI usage (PLAN.md §8.2) */
+.sc-usage { width: 640px; }
+.sc-usage-months { display: flex; align-items: center; gap: 6px; margin-left: auto; margin-right: 12px; font-size: 13px; }
+.sc-usage-months span { min-width: 110px; text-align: center; font-weight: 500; }
+.sc-usage-provider { margin: 16px 0 4px; }
+.sc-usage-name { font-size: 14px; font-weight: 600; }
+.sc-usage-model { margin: 8px 0 4px; font-size: 13px; font-family: "JetBrains Mono", ui-monospace, monospace; }
+.sc-usage-table { display: grid; grid-template-columns: 1fr 90px 110px 110px; border: 1px solid var(--sc-line); border-radius: 8px; overflow: hidden; font-size: 13px; }
+.sc-usage-cell { padding: 6px 10px; border-top: 1px solid var(--sc-line); text-align: right; font-variant-numeric: tabular-nums; }
+.sc-usage-cell.label { text-align: left; }
+.sc-usage-cell.head { border-top: 0; background: #f7f8fa; font-weight: 600; }
+.sc-usage-cell.total { font-weight: 600; }
+/* Offline (PLAN.md §2.8) */
+.sc-offline { font-weight: 600; color: #8a5a00; }
+/* The side panel's AI tab (PLAN.md §2.4) */
+.sc-ai-panel { min-height: 0; overflow-y: auto; background: #f7f8fa; }
+.sc-ai-empty { padding: 40px 24px; text-align: center; font-size: 13px; color: var(--sc-muted); }
+/* The History tab (PLAN.md §2.4): one row per AI action. */
+.sc-history-list { display: flex; flex-direction: column; gap: 8px; padding: 12px; flex: 1 0 auto; align-self: stretch; }
+.sc-history-save { align-self: stretch; }
+.sc-history-row { background: #fff; border: 1px solid var(--sc-line); border-radius: 10px; padding: 8px 12px; display: flex; flex-direction: column; gap: 3px; font-size: 13px; }
+.sc-history-head, .sc-history-foot { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.sc-history-name { font-weight: 600; color: var(--sc-ink); }
+.sc-history-who, .sc-history-meta { color: var(--sc-muted); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sc-history-quote { color: #3d4657; font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sc-history-foot .tb.link { min-height: 24px; padding: 2px 6px; }
+.sc-refs-bar { display: flex; gap: 8px; padding: 12px 12px 0; align-self: stretch; }
+.sc-ref-key { font: 11.5px "JetBrains Mono", ui-monospace, monospace; color: var(--sc-muted); white-space: nowrap; }
+.sc-ref-title { color: var(--sc-ink); font-size: 13px; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sc-ref-note { color: var(--sc-muted); font-size: 12.5px; }
+.sc-ref-choice {
+  display: flex; gap: 10px; align-items: flex-start; padding: 8px 10px; cursor: pointer;
+  border: 1px solid var(--sc-line, #dde2ea); border-radius: 6px;
+  width: 100%; min-width: 0; box-sizing: border-box; /* long titles end in … */
+}
+.sc-ref-choice:hover { background: #f7f8fa; }
+.sc-ref-have { font-size: 11px; color: var(--sc-muted); white-space: nowrap; }
+.sc-ref-own { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
+.sc-ref-fill { font-size: 12px; color: var(--sc-accent); margin-top: 2px; }
+/* Step 7a: the matches found, with what the search knows about each. */
+.sc-ref-choices { display: flex; flex-direction: column; gap: 8px; width: 100%; min-width: 0; max-height: 420px; overflow-y: auto; overflow-x: hidden; }
+.sc-ref-tick-space { flex: none; width: 27px; }
+.sc-ref-abstract { margin-top: 2px; color: var(--sc-muted); font-size: 12px; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.sc-ref-tags { display: flex; gap: 6px; margin-top: 4px; }
+.sc-ref-tag { font-size: 11px; line-height: 1; padding: 3px 6px; border-radius: 3px; background: #eef2fb; color: #2b4a8b; }
+.sc-ref-tag.bad { background: #fde8e8; color: #a11d1d; font-weight: 600; }
+.sc-sources-off { font-size: 12.5px; color: var(--sc-muted); }
+.sc-ref-row { transition: background 0.4s; }
+.sc-ref-row .sc-ref-cited { margin-left: -6px; } /* in line with the text above */
+.sc-ref-meta .sc-ref-link { background: none; border: 0; padding: 0; font: inherit; color: var(--sc-accent); cursor: pointer; }
+.sc-ref-meta .sc-ref-link:hover { text-decoration: underline; }
+.sc-tidy { display: flex; flex-direction: column; max-height: 60vh; overflow: auto; }
+.sc-tidy-head { font-weight: 600; margin: 12px 0 4px; }
+.sc-tidy-head:first-child { margin-top: 4px; }
+.sc-tidy-row { display: flex; align-items: center; gap: 12px; min-height: 30px; }
+.sc-tidy-text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--sc-muted); font-size: 13.5px; }
+.sc-tidy-row .tb.link { flex: none; min-height: 26px; padding: 2px 6px; }
+.sc-tidy-none { color: var(--sc-muted); padding: 8px 0; }
+.sc-tidy-match { display: flex; flex-direction: column; gap: 2px; padding: 8px 0; width: 100%; border-top: 1px solid var(--sc-line, #e5e8ee); }
+.sc-tidy-match .tb.link { align-self: flex-start; margin-left: -6px; }
+.sc-import-notes { display: flex; flex-direction: column; gap: 2px; max-height: 50vh; overflow: auto; }
+.sc-import-head { font-weight: 600; margin-top: 8px; }
+.sc-import-line { color: var(--sc-muted); font-size: 13px; overflow-wrap: anywhere; }
+.sc-ref-row.sc-ref-flash { background: #eef2fb; }
+.sc-history-status { flex: none; font-size: 11.5px; font-weight: 600; padding: 1px 8px; border-radius: 10px; background: #eef0f4; color: #5b6475; }
+.sc-history-status.pending { background: #fff3c4; color: #7a5a00; }
+.sc-history-status.done { background: #dff1e5; color: #1e6b3f; }
+.sc-history-status.answer { background: #eef2fb; color: #2453c4; }
+.sc-history-status.error { background: #fbeceb; color: #a3281d; }
+.sc-history-save { position: sticky; bottom: 0; display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-top: 1px solid var(--sc-line); background: #fff; font-size: 13px; color: var(--sc-ink); cursor: pointer; }
+.sc-answer-list { display: flex; flex-direction: column; gap: 10px; padding: 12px; }
+.sc-answer { background: #fff; border: 1px solid var(--sc-line); border-radius: 10px; padding: 10px 12px; }
+.sc-answer-head { display: flex; align-items: center; gap: 6px; }
+.sc-answer-name { font-size: 13px; font-weight: 600; color: var(--sc-accent); }
+.sc-answer-quote { margin: 4px 0 8px; padding-left: 8px; border-left: 3px solid var(--sc-line); font-size: 12px; color: var(--sc-muted); font-family: "Times New Roman", serif; }
+.sc-answer-text { font-size: 13.5px; line-height: 1.55; color: var(--sc-ink); overflow-x: auto; }
+.sc-answer-text p { margin: 0 0 8px; }
+.sc-answer-text ul, .sc-answer-text ol { margin: 0 0 8px; padding-left: 20px; }
+.sc-answer-text ul { list-style: disc; }
+.sc-answer-text ol { list-style: decimal; }
+.sc-answer-text code { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 12px; background: #f1f3f7; padding: 1px 4px; border-radius: 4px; }
+.sc-answer-text pre { background: #f1f3f7; padding: 8px; border-radius: 6px; overflow-x: auto; }
+.sc-answer-text h1, .sc-answer-text h2, .sc-answer-text h3 { font-size: 14px; font-weight: 600; margin: 8px 0 4px; }
+.sc-answer-math { margin: 6px 0 10px; overflow-x: auto; }
+.sc-answer-foot { display: flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 12px; color: var(--sc-muted); }
+.sc-answer-context { margin: -4px 0 8px; font-size: 12px; color: var(--sc-muted); }
+.sc-answer-note { margin-top: 6px; font-size: 12px; color: #8a5a00; }
+
+/* A refused AI result in the LaTeX view (PLAN.md §2.4, step 10b): why, with ↻. */
+.sc-refusal {
+  position: fixed; left: 50%; bottom: 44px; transform: translateX(-50%); z-index: 6000;
+  display: flex; align-items: center; gap: 12px; max-width: min(720px, 92vw);
+  padding: 10px 12px 10px 16px; border-radius: 8px; background: #2b2f36; color: #fff;
+  font-size: 13px; box-shadow: 0 6px 20px rgba(20, 30, 60, 0.25);
+}
+.sc-refusal-text { flex: 1; }
+.sc-refusal-retry, .sc-refusal-close {
+  background: none; border: 0; color: #9fc0ff; font: inherit; font-weight: 600; cursor: pointer; padding: 4px 6px;
+}
+.sc-refusal-close { color: #c8ccd4; font-weight: 400; }
+.sc-refusal-retry:hover, .sc-refusal-close:hover { text-decoration: underline; }
+
+/* Plugins' lines at the bottom of the References tab, and their state in Settings (step 5c) */
+.sc-plugin-lines { position: sticky; bottom: 0; align-self: stretch; border-top: 1px solid var(--sc-line, #e5e8ee); background: #f7f8fa; }
+.sc-plugin-line { display: flex; align-items: center; gap: 6px; padding: 6px 8px 6px 14px; font-size: 12.5px; color: var(--sc-muted); }
+.sc-plugin-text { flex: 1; min-width: 0; }
+.sc-plugin-line .sc-plugin-text { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.sc-plugin-name { color: var(--sc-accent, #2558c4); font-weight: 500; }
+.sc-plugin-status { display: inline-flex; align-items: center; gap: 5px; padding: 2px 4px; margin: 0 -2px; border: 0; border-radius: 4px; background: none; font: inherit; color: inherit; cursor: pointer; }
+.sc-plugin-status:hover { background: #eef2fb; }
+.sc-plugin-status:focus-visible { outline: 2px solid var(--sc-accent, #2558c4); outline-offset: 1px; }
+.sc-set-row.sc-set-flash { background: #eef2fb; transition: background .3s; }
+.sc-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #a7aebb; }
+.sc-dot.green { background: #2e9d5b; }
+.sc-dot.orange { background: #e08a16; }
+.sc-dot.red { background: #d13438; }
+.sc-plugin-line .tb.link, .sc-plugin-state .tb.link { padding: 2px 6px; white-space: nowrap; }
+.sc-plugin-state { display: flex; align-items: center; gap: 4px; margin-top: 4px; font-size: 12.5px; color: var(--sc-muted); min-height: 22px; }
+.sc-plugin-state .tb.link { margin-left: -2px; }
+.sc-plugin-state .sc-plugin-text { flex: none; }
+
+/* Citation style (step 6a): a style other than the template's is marked in the
+   template bar's dropdown and highlighted in the template dialog. */
+.sc-dropdown.sc-changed .sc-dropdown-text::after { content: ""; display: inline-block; width: 6px; height: 6px; margin: 0 0 1px 6px; border-radius: 50%; background: #e08a16; vertical-align: middle; }
+.sc-facts dt.sc-fact-head { grid-column: 1 / -1; color: var(--sc-ink); font-weight: 600; margin-top: 4px; }
+.sc-facts .sc-fact-changed { background: #fff4e0; }
+.sc-facts dt.sc-fact-changed { box-shadow: -8px 0 0 #fff4e0; }
+.sc-facts dd.sc-fact-changed { box-shadow: 8px 0 0 #fff4e0; }
+.sc-fact-note { margin-top: 4px; color: var(--sc-muted); font-size: 12.5px; }
+
+/* More styles… (step 6b-1): the matching styles, one per row, clickable. */
+.sc-style-results { display: flex; flex-direction: column; max-height: 360px; min-height: 60px; overflow-y: auto; margin: 0 -8px; }
+.sc-style-row { display: flex; align-items: baseline; gap: 12px; padding: 6px 8px; border: 0; border-radius: 4px; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.sc-style-row:hover:not([disabled]) { background: #eef2fb; }
+.sc-style-row:focus-visible { outline: 2px solid var(--sc-accent, #2558c4); outline-offset: -2px; }
+.sc-style-row[disabled] { cursor: default; opacity: 0.55; }
+.sc-style-name { flex: 1; }
+.sc-style-kind { flex: none; color: var(--sc-muted); font-size: 12.5px; }
+/* Verification marks (step 7b-1) */
+.sc-ref-ok { color: #1f7a3d; font-weight: 700; font-size: 13px; margin-left: 4px; cursor: default; }
+.sc-ref-tag.warn { background: #fff4d6; color: #7a5300; font-weight: 600; }
+button.sc-ref-tag { border: none; cursor: pointer; font-family: inherit; }
+button.sc-ref-tag:hover { text-decoration: underline; }
+.sc-differs { display: grid; grid-template-columns: 90px 1fr; gap: 4px 12px; font-size: 13px; }
+.sc-differs-what { grid-column: 1 / -1; font-weight: 600; margin-top: 6px; }
+.sc-differs-who { color: var(--sc-muted); }
+/* Find citations' comment (step 8a): each claim with its papers */
+.sc-cmt-cites { display: flex; flex-direction: column; gap: 6px; margin: 4px 0; }
+.sc-cmt-claim { font-size: 12px; font-style: italic; color: var(--sc-muted); margin-top: 4px; }
+.sc-cmt-part { font-size: 10.5px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--sc-muted); }
+.sc-cmt-quiet-line { border-left-color: transparent; }
+.sc-cmt-cite { border-left: 2px solid var(--sc-line); padding-left: 8px; display: flex; flex-direction: column; gap: 2px; }
+.sc-cmt-cite-paper { font-size: 12.5px; font-weight: 600; color: var(--sc-ink); }
+.sc-cmt-cite-why { font-size: 12.5px; color: var(--sc-ink); }
+.sc-cmt-cite-meta { font-size: 11.5px; color: var(--sc-muted); }
+.sc-cmt-cite-actions { display: flex; gap: 4px; align-items: center; }
+.sc-cmt-cite-all { display: flex; gap: 4px; justify-content: flex-end; border-top: 1px solid #edf0f4; padding-top: 4px; }
+.sc-cmt-cite-done { font-size: 11.5px; color: var(--sc-muted); }
+.sc-cmt-tags { display: flex; gap: 4px; }
+.sc-cmt-tag { font-size: 10.5px; line-height: 1; padding: 3px 5px; border-radius: 3px; background: #fff4d6; color: #7a5300; font-weight: 600; }
+.sc-cmt-tag.bad { background: #fde8e8; color: #a11d1d; }
+.sc-cmt-doi { font-size: 11.5px; padding: 0; min-height: 0; align-self: flex-start; }
+
+/* Literature review's dialog (step 9a-1): label / value rows, then the buttons. */
+.sc-review { width: 620px; }
+.sc-review-rows { display: grid; grid-template-columns: 110px 1fr; gap: 12px 14px; align-items: baseline; margin: 12px 0 6px; font-size: 14px; line-height: 1.45; }
+.sc-review-label { color: #5b6475; font-size: 13px; }
+.sc-review-value { min-width: 0; }
+.sc-review-off { color: #8a5a00; font-weight: 500; }
+.sc-review-need { display: flex; align-items: center; gap: 10px; margin-top: 4px; }
+.sc-review-suggest { color: #2453c4; font-weight: 600; }
+.sc-review-modes { display: flex; flex-direction: column; gap: 4px; }
+.sc-review-mode { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.sc-review-foot { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin: 16px 0 4px; }
+.sc-review-why { margin-right: auto; color: #8a5a00; font-size: 13px; }
+.sc-review-note { margin: 4px 0 0; color: #5b6475; font-size: 13px; line-height: 1.45; }
+.sc-review-focus { width: 100%; }
+.sc-review-hint { display: block; margin-top: 4px; color: #5b6475; font-size: 12.5px; line-height: 1.4; }
+.sc-review-filters { display: flex; gap: 8px; flex-wrap: wrap; }
+.sc-review-filters .sc-review-select { flex: 1 1 0; min-width: 130px; }
+.sc-review-sources { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+.sc-review-sources .sc-review-hint { margin: 0; }
+.sc-review-step { margin: 10px 0 6px; font-weight: 600; font-size: 14px; }
+.sc-review-themes { display: flex; flex-direction: column; gap: 4px; border: 1px solid #dde2ea; border-radius: 6px; padding: 6px 8px; margin-bottom: 8px; min-height: 44px; }
+.sc-review-theme { display: flex; align-items: center; gap: 4px; border-bottom: 1px solid #eef0f4; }
+.sc-review-theme:last-of-type { border-bottom: 0; }
+.sc-review-add { align-self: flex-start; margin-top: 2px; }
+/* The Literature review tab (step 9b) */
+.sc-review-panel { display: flex; flex-direction: column; gap: 10px; padding: 12px; min-height: 100%; width: 100%; box-sizing: border-box; }
+.sc-lr-head { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+.sc-lr-section { font-weight: 600; font-size: 14px; color: var(--sc-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sc-lr-meta { color: var(--sc-muted); font-size: 12px; }
+.sc-lr-note { background: #fff8e1; border: 1px solid #f1dfa6; color: #6b5200; border-radius: 8px; padding: 6px 10px; font-size: 12.5px; }
+.sc-lr-progress { height: 4px; background: #e6e9ef; border-radius: 2px; overflow: hidden; }
+.sc-lr-bar { height: 100%; background: #2453c4; transition: width .3s; }
+.sc-lr-theme-now { color: #3d4657; font-size: 13px; }
+.sc-lr-group { display: flex; flex-direction: column; gap: 6px; }
+.sc-lr-group-head { display: flex; align-items: center; gap: 6px; cursor: pointer; user-select: none; margin-top: 4px; padding: 2px 0; }
+.sc-lr-group-head:hover .sc-lr-group-name { color: var(--sc-ink); }
+.sc-lr-fold { flex: none; color: #5b6475; font-size: 18px; margin-left: -3px; }
+.sc-lr-picked { flex: none; margin-left: auto; font-size: 11.5px; color: var(--sc-muted); }
+.sc-lr-picked.on, .sc-lr-count.on { color: #2453c4; font-weight: 600; }
+.sc-lr-picked.low, .sc-lr-count.low { color: #a35f00; font-weight: 600; }
+.sc-lr-count { font-size: 12px; color: var(--sc-muted); }
+.sc-lr-views { display: inline-flex; flex: none; align-self: flex-start; border: 1px solid var(--sc-line); border-radius: 8px; overflow: hidden; }
+.sc-lr-view { background: #fff; border: 0; padding: 3px 10px; font: inherit; font-size: 12px; color: #3d4657; cursor: pointer; }
+.sc-lr-view + .sc-lr-view { border-left: 1px solid var(--sc-line); }
+.sc-lr-view.on { background: #eef2fb; color: #2453c4; font-weight: 600; }
+.sc-lr-bar-row { display: flex; align-items: center; gap: 12px; flex: none; }
+.sc-lr-only { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: #3d4657; cursor: pointer; user-select: none; }
+.sc-lr-note-head { display: flex; align-items: center; gap: 2px; margin-top: 2px; font-size: 12px; color: #2453c4; cursor: pointer; user-select: none; }
+.sc-lr-note-head .sc-lr-fold { color: #2453c4; }
+.sc-lr-note-body { display: flex; flex-direction: column; gap: 3px; margin: 2px 0 0 16px; padding: 6px 8px; background: #f6f8fe; border-radius: 6px; font-size: 12px; line-height: 1.45; color: #3d4657; cursor: default; }
+.sc-lr-note-body b { font-weight: 600; color: var(--sc-ink); }
+.sc-lr-reason { color: #3d4657; font-size: 12px; line-height: 1.4; }
+.sc-lr-reason.weak { color: var(--sc-muted); }
+.sc-lr-theme { align-self: flex-start; margin-top: 2px; font-size: 11px; color: #5b6475; background: #eef0f4; border-radius: 10px; padding: 1px 8px; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sc-lr-over { font-size: 12px; color: #a35f00; }
+.sc-lr-foot-row { display: flex; align-items: center; gap: 8px; width: 100%; }
+.sc-lr-group-name { font-size: 12px; font-weight: 600; color: #5b6475; text-transform: uppercase; letter-spacing: .03em; flex: 1; min-width: 0; }
+.sc-lr-card { display: flex; gap: 10px; align-items: flex-start; background: #fff; border: 1px solid var(--sc-line); border-radius: 10px; padding: 8px 10px; cursor: pointer; font-size: 13px; }
+.sc-lr-card.on { border-color: #9fb5ea; background: #f6f8fe; }
+.sc-lr-card input { margin-top: 3px; flex: none; }
+.sc-lr-card-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+.sc-lr-title { font-weight: 600; color: var(--sc-ink); line-height: 1.35; }
+.sc-lr-why { display: flex; gap: 8px; align-items: baseline; }
+.sc-lr-dots { flex: none; color: #2453c4; font-size: 11px; letter-spacing: 1px; }
+.sc-lr-tags { color: #1e6b3f; font-size: 12px; }
+.sc-lr-card-body .sc-lr-meta { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.sc-lr-foot { position: sticky; bottom: 0; display: flex; flex-direction: column; align-items: stretch; gap: 4px; padding: 10px 0 0; margin-top: auto; background: #f7f8fa; border-top: 1px solid var(--sc-line); }
+/* A link in a row that doesn't apply yet (a provider for the next version): grey, inert. */
+.sc-set-row.later .tb.link.soon { color: #a7aebb; pointer-events: none; }
+
+/* The template dialog (Phase 7 step 7a) */
+.sc-template-dialog .sc-template-section { margin: 6px 0 0; font-size: 12px; font-weight: 600; letter-spacing: .6px; text-transform: uppercase; color: var(--sc-muted); }
+.sc-template-dialog .sc-reset { padding: 2px 6px; font-size: 15px; line-height: 1; color: var(--sc-muted); }
+.sc-template-dialog .sc-reset:hover { color: var(--sc-ink); }
+.sc-template-dialog .sc-fact-warn { color: #9a5b00; }
+.sc-template-dialog .sc-template-group { border-top: 1px solid #e3e6eb; }
+.sc-template-dialog .sc-template-group .q-item { padding: 6px 0; min-height: 36px; font-size: 14px; }
+.sc-template-dialog .sc-template-group .q-expansion-item__content { padding: 2px 0 10px; }
+.btn.soon, .btn.soon:hover { color: var(--sc-disabled, #a7aebb); background: transparent; cursor: default; }
+
+/* The page count over the template's limit (Phase 7 step 7f). */
+.sc-over-limit { color: #d13438; font-weight: 600; }
+/* Your templates (step 7g). */
+.sc-your-templates .sc-fact-warn { color: #9a5b00; }
+.sc-your-problem:empty { display: none; }
+/* Values guessed from a file (step 7i), until confirmed. */
+.sc-guessed { color: #8a5cd0; font-weight: 600; }
+.sc-guessed-note { background: #f6f1fd; border-radius: 6px; padding: 4px 8px; }
+
+/* The licence terms (Phase 12): headings sized for a dialog. */
+.sc-licence-text h1 { font-size: 16px; font-weight: 600; margin: 12px 0 6px; line-height: 1.3; }
+.sc-licence-text h2 { font-size: 14px; font-weight: 600; margin: 12px 0 4px; line-height: 1.3; }
+.sc-licence-text h3 { font-size: 13px; font-weight: 600; margin: 10px 0 4px; }
+.sc-licence-text p, .sc-licence-text li { font-size: 13px; line-height: 1.5; }
+
+/* Help → Command palette (P3): a search box at the top, the commands under it. */
+.sc-palette { width: 560px; max-width: 92vw; padding: 8px; border-radius: 10px; margin-top: 64px; }
+.sc-palette-input .q-field__control { font-size: 15px; padding: 0 8px; }
+.sc-palette-rows { display: flex; flex-direction: column; gap: 1px; margin-top: 4px; }
+.sc-palette-row {
+  display: flex; align-items: center; gap: 12px; padding: 7px 10px; border-radius: 6px;
+  font-size: 13px; cursor: pointer;
+}
+.sc-palette-row.on { background: #eef2fb; }
+.sc-palette-row.off { color: var(--sc-disabled); cursor: default; }
+.sc-palette-label { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sc-palette-where { flex: 1 1 auto; min-width: 0; color: var(--sc-muted); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sc-palette-keys { flex: none; color: var(--sc-muted); font-size: 12px; }
+.sc-palette-none { padding: 10px; color: var(--sc-muted); font-size: 13px; }
+
+/* Support Sciribe (P4) */
+.sc-support-heart { color: #d1495b; display: flex; }
+.sc-ug h1 { font-size: 22px; font-weight: 600; margin: 0 0 6px; }
+.sc-ug h3 { font-size: 16px; font-weight: 600; margin: 18px 0 2px; scroll-margin-top: 12px; }
+.sc-ug .sc-licence-text { padding: 0; font-size: 14px; }
+.sc-ug-link { justify-content: flex-start; text-align: left; width: 100%; white-space: normal; height: auto; min-height: 30px; padding: 4px 8px; }
+.sc-ug-link.on { background: var(--sc-selected); color: var(--sc-accent); font-weight: 600; }
+.sc-ug .sc-licence-text { max-width: 100%; overflow-wrap: anywhere; }
+.sc-ug-card { width: 1000px; max-width: 94vw !important; height: min(86vh, 780px); overflow: hidden; }
+.sc-ug-win { display: grid; grid-template-columns: 260px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; width: 100%; height: 100%; }
+.sc-ug-nav { grid-row: 1 / span 2; display: flex; flex-direction: column; gap: 8px; min-height: 0; padding: 16px; border-right: 1px solid var(--sc-line); }
+.sc-ug-list { flex: 1 1 0; min-height: 0; overflow-y: auto; overflow-x: hidden; }
+.sc-ug-page { min-height: 0; min-width: 0; overflow-y: auto; overflow-x: hidden; padding: 20px 28px; }
+.sc-ug-foot { display: flex; justify-content: flex-end; padding: 12px 16px; border-top: 1px solid var(--sc-line); }
+.sc-ug { min-width: 0; }
+.sc-ug .sc-licence-text { max-width: 100%; overflow-wrap: anywhere; }
+@media (max-width: 760px) { .sc-ug-win { grid-template-columns: 180px minmax(0, 1fr); } .sc-ug-page { padding: 16px; } }

@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions (FAQ)
+    url: https://sciribe.org/faq
+    about: Many questions have an answer here.
+  - name: User guide
+    url: https://sciribe.org/guide/
+    about: How to use each feature.
+  - name: Security problem
+    url: https://github.com/sciribe/sciribe/blob/main/SECURITY.md
+    about: Don't open a public issue. Send us an e-mail.

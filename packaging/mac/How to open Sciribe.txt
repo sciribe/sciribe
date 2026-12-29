@@ -1,0 +1,15 @@
+How to install and open Sciribe
+===============================
+
+1. Drag Sciribe into the Applications folder (in this window).
+2. Open Applications and double-click Sciribe.
+3. The first time, macOS says it can't check Sciribe for malicious software
+   (this test version isn't signed with an Apple certificate yet). Click Done.
+4. Open System Settings > Privacy & Security, scroll down to
+   "Sciribe was blocked ..." and click "Open Anyway". Confirm with your password.
+5. Sciribe opens. From then on it opens normally.
+
+Sciribe keeps your settings in ~/Library/Application Support/Sciribe.
+To remove Sciribe, move it from Applications to the Bin.
+
+Questions: hello@sciribe.org

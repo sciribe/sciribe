@@ -1,0 +1,4 @@
+# Sciribe: typesetting and export settings (shipped defaults).
+version: 1
+
+tectonic: ""          # path to the tectonic program; empty uses the bundled or installed one

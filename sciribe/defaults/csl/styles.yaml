@@ -1,0 +1,30 @@
+# The citation styles offered in the template bar's dropdown (PLAN.md §3, step 6a),
+# in this order within each kind (author-date, numbered, footnote; read from each
+# style's file). Each is a CSL file here, from the Citation Style Language project
+# (CC BY-SA 3.0). More styles (searched and downloaded) come in step 6b.
+styles:
+  apa: APA 7
+  harvard-cite-them-right: Harvard (Cite Them Right)
+  chicago-author-date: Chicago author-date
+  modern-language-association: MLA 9
+  american-sociological-association: ASA
+  elsevier-harvard: Elsevier author-date
+  springer-basic-author-date: Springer author-date
+  ieee: IEEE
+  nlm-citation-sequence: Vancouver
+  nlm-citation-sequence-superscript: Vancouver, superscript
+  american-medical-association: AMA
+  nature: Nature
+  science: Science
+  cell: Cell
+  plos: PLOS
+  american-chemical-society: ACS
+  american-physics-society: APS
+  american-institute-of-physics: AIP
+  association-for-computing-machinery: ACM
+  elsevier-with-titles: Elsevier numbered
+  springer-basic-brackets: Springer numbered
+  springer-lecture-notes-in-computer-science: Springer LNCS
+  multidisciplinary-digital-publishing-institute: MDPI
+  chicago-notes-bibliography: Chicago notes
+  oscola: OSCOLA

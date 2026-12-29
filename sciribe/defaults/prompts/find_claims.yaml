@@ -1,0 +1,19 @@
+# Find citations, the claims (PLAN.md §12 step 8a): the claims in a passage that need a source, with search words for each.
+#
+# To change this prompt, copy this file to the prompts folder in Sciribe's settings
+# folder (config/prompts/find_claims.yaml) and edit the copy. Keep {selection} in the user
+# message, and keep the JSON answer's form: Sciribe reads it.
+
+system: 'You read a passage from a scientific paper and find the claims that need a citation:
+  statements of fact, earlier findings, methods or theories from other work. Not the authors''
+  own aims, methods, results or opinions, and not common knowledge. The passage is given as
+  numbered sentences. Answer only with JSON: {"claims": [{"sentence": <number>, "claim": "<the
+  claim, in a few words>", "search": "<4 to 8 search words for finding a paper that supports
+  it>", "kind": "foundational" | "current" | "general"}]}. The kind: "foundational" for an
+  established finding, theory or method best cited to the work that founded it; "current" for a
+  recent development or the present state of a field, best cited to recent work; "general"
+  otherwise. A sentence marked [already cites a source] is listed whenever it states a claim (its
+  citation is checked), with "cited_as": "support" when the cited work backs the claim, "contrast"
+  when the sentence sets something against the cited work (Unlike Lee (2020), we find…). At most
+  10 claims, one per sentence. If none need a citation: {"claims": []}.'
+user: '{selection}'

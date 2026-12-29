@@ -1,0 +1,2695 @@
+# Sciribe's interface text (Phase 8d): every word the user reads, by area.
+# Code asks for a text by its dotted key (tx("menu.file.import")). {name} is filled in
+# by the code; a text with one: and other: is a count, chosen by how many.
+# Edit wording here only; keep the {placeholders} as they are.
+
+# The commands that can have a keyboard shortcut: the menus, the command palette and
+# Settings → Shortcuts name them the same way.
+command:
+  file:
+    new: New
+    open: Open
+    save: Save
+    save_as: Save As
+    close: Close window
+    export: Export
+  app:
+    settings: Settings
+  edit:
+    undo: Undo
+    redo: Redo
+    cut: Cut
+    copy: Copy
+    paste: Paste
+    select_all: Select all
+    paste_plain: Paste as plain text
+    find: Find
+    replace: Find and replace
+    find_next: Find next
+    find_previous: Find previous
+  format:
+    normal: Normal text
+    heading_1: Heading 1
+    heading_2: Heading 2
+    heading_3: Heading 3
+    bold: Bold
+    italic: Italic
+    underline: Underline
+    strike: Strikethrough
+    subscript: Subscript
+    superscript: Superscript
+    quotation: Quotation
+    bullet_list: Bulleted list
+    numbered_list: Numbered list
+  insert:
+    image: Image
+    cross_reference: Cross-reference
+    page_break: Page break
+    column_break: Column break
+    link: Link
+    citation: Citation
+    footnote: Footnote
+  view:
+    switch: Word ⇄ LaTeX
+    outline: Toggle outline
+    show_in_pdf: Show in PDF
+  review:
+    track_changes: Track changes
+    previous_change: Previous change
+    next_change: Next change
+    accept_change: Accept change
+    reject_change: Reject change
+    new_comment: New comment
+  ai:
+    ask: Ask
+  help:
+    palette: Command palette
+
+# The menu bar.
+menu:
+  file:
+    title: File
+    open_recent: Open recent
+    clear_recent: Clear recent
+    reveal_mac: Show in Finder
+    reveal_windows: Show in File Explorer
+    reveal_other: Show in folder
+    versions: Version history
+    no_versions: No version history for this paper yet
+    import: Import (LaTeX, Word)
+    export: Export (PDF, .docx, LaTeX .zip)
+    template: Template
+  edit:
+    title: Edit
+  insert:
+    title: Insert
+    table: Table
+    chart: Chart from data
+    equation: Equation
+    algorithm: Algorithm (pseudocode)
+    statement: Theorem/proof
+    one_column: "{template} has one column"
+  format:
+    title: Format
+    text_colour: Text colour
+    automatic: Automatic
+    highlight: Highlight
+    no_highlight: No highlight
+    alignment: Alignment
+    follow_template: Follow the template
+  view:
+    title: View
+    outline: Toggle outline
+    preview_panel: Toggle preview
+    popout: Preview in its own window
+  references:
+    title: References
+    manage: Manage references
+    add: Add reference
+    import: Import references
+    tidy: Tidy up references
+    citation_style: Citation style
+  review:
+    title: Review
+    accept_all: Accept all changes
+    reject_all: Reject all changes
+    show_comments: Show comments
+    show_resolved: Show resolved comments
+  ai:
+    title: AI
+    active_model: "Active model: "
+    change_model: Change model
+    explain: Explain
+    find_citations: Find citations
+    elaborate: Elaborate
+    refine: Refine
+    refine_cite: Refine & cite
+    review: Literature review
+    suggest_title: Suggest title
+    suggest_abstract: Suggest abstract
+    suggest_keywords: Suggest keywords
+    history: AI history
+    usage: Usage this month
+    model_local: "{model} · Local ({provider})"
+    model_cloud: "{model} · Cloud ({provider})"
+    no_model: none
+  help:
+    title: Help
+    tour: Take the tour
+    guide: User guide
+    faq: FAQ
+    shortcuts: Keyboard shortcuts
+    licence: Licence
+    about: About Sciribe
+    support: Support Sciribe
+    register: Register
+  soon: Phase 8
+
+# The panels on the right; the View menu opens each.
+panel:
+  preview: Preview
+  ai: AI
+  references: References
+  assets: Assets
+  history: History
+  lit_review: Lit review
+
+# The text colours and highlights (Format, the toolbar's palettes).
+colour:
+  text:
+    blue: Blue
+    red: Red
+    green: Dark green
+    orange: Orange
+    purple: Purple
+    grey: Grey
+  highlight:
+    yellow: Yellow
+    blue: Light blue
+    pink: Pink
+    grey: Grey
+
+align:
+  left: Left
+  center: Centre
+  right: Right
+  justify: Justify
+
+# The status bar at the bottom of the window.
+status:
+  not_saved: Not saved
+  edited: Edited
+  saving: Saving
+  saved: Saved
+  tip_not_saved: Save to keep this document. Until you save, Sciribe keeps a recovery copy.
+  tip_empty: AutoSave doesn't save an empty document. Save to keep it empty.
+  tip_saved_at: "{path} · saved at {time}"
+  save_label: Save ({keys})
+  save_tip: "{label} · {status}: {tip}"
+  save_aria: Save. {status}
+  autosave_on: AutoSave On
+  autosave_off: AutoSave Off
+  autosave_tip_unsaved_on: Starts when you save the paper. Click to turn off.
+  autosave_tip_unsaved_off: Click to save automatically after you save the paper.
+  autosave_tip_on: Saved soon after you stop typing. Click to turn off.
+  autosave_tip_off: Click to save automatically again.
+  language_tip: Language of this document
+  no_spellcheck_suffix: " · no spellcheck"
+  language_heading: LANGUAGE OF THIS DOCUMENT
+  language_no_dictionary: "{language}  (no spellcheck)"
+  no_spellcheck: No spellcheck
+  default_language: "Default for new documents: {language}"
+  default_language_system: "Default for new documents: {language} (from your computer)"
+  change_default: Change the default in Settings
+  hand_preamble: You edited the preamble by hand. Hyphenation still follows its babel line.
+  words:
+    one: "{count} word"
+    other: "{count} words"
+  words_selected: "{selected} of {count} words"
+  characters: "{count} characters ({bare} without spaces)"
+  characters_selected: "{selected} of {count} characters ({selected_bare} of {bare} without spaces)"
+  pages:
+    one: "{count} page"
+    other: "{count} pages"
+  pages_unknown: – pages
+  pages_tip: Pages in the latest preview
+  pages_tip_unknown: Counted once the preview is ready
+  pages_over: " ({over} over the limit of {limit})"
+  pages_tip_limit: The template allows {limit} pages
+  pending_changes:
+    one: "{count} pending change"
+    other: "{count} pending changes"
+  comments:
+    one: "{count} comment"
+    other: "{count} comments"
+  cancel: Cancel
+  offline: Offline
+  offline_tip: No internet connection. Writing, the preview and local AI still work.
+  model_local: "{model} · your text stays on this computer"
+  model_cloud: '{model} · Sciribe sends your text to {provider}'
+  model_tip_local: "Local: {provider} · {model} · your text stays on this computer"
+  model_tip_cloud: 'Cloud: {provider} · {model} · Sciribe sends your text to {provider}'
+  ai_not_set_up: "AI not set up: {why}"
+
+# The toolbar under the menus.
+toolbar:
+  ai_model_title: 'AI model: {model}, {where}. Click to change the model.'
+  ai_not_set_up_title: 'AI is not set up: {why} Click to set it up.'
+  tracked_title: Sciribe tracks your edits as changes by {name}. Click to stop tracking{keys}.
+  track_title: Track your own edits as changes, for co-authors to review{keys}
+  track_changes_on: "Track changes: On"
+  more: More
+  ai_model: AI model
+  word_or_latex: Word or LaTeX
+  word: Word
+  latex: LaTeX
+  colour_options: "{label} options"
+  colour_choose: "{label}: choose a colour"
+  colour_tip: "{label}: {colour}"
+  alignment: Alignment
+  align_group: Align
+  align_item: "Align: {name}"
+  align_tip_latex: Align the paragraphs at the cursor
+  align_tip_heading: Headings, quotations and the opening fields follow the template's alignment
+  align_tip_yours: "Alignment: {name} (set by you)"
+  align_tip_template: "Alignment: {name} (from the template)"
+  align_follow: Follow the template ({name})
+  align_note: Align applies to paragraphs and lists. Headings and quotations follow the template.
+
+# The command palette (Help → Command palette).
+palette:
+  not_available: Not available now
+  placeholder: Type a command
+  aria: Command
+  none: No command matches.
+
+# Words used on buttons everywhere.
+common:
+  cancel: Cancel
+  copied: Copied
+  could_not_copy: Could not copy
+  save: Save
+  close: Close
+  remove: Remove
+  delete: Delete
+  change: Change
+  test: Test
+  clear: Clear
+  ok: OK
+  done: Done
+  back: Back
+  next: Next
+  add: Add
+  insert: Insert
+  replace: Replace
+  open: Open
+  'yes': "Yes"
+  retry: Try again
+  checking: Checking
+
+settings:
+  section:
+    general: General
+    saving: Saving
+    editor: Editor & preview
+    ai: AI
+    ollama: Ollama
+    references: Reference search
+    plugins: Plugins
+    shortcuts: Keyboard shortcuts
+    privacy: Privacy
+  source:
+    openalex: A free catalogue of 250 million papers. Sciribe uses it to find papers and show their abstracts and citation counts. Its key is free.
+    arxiv: "Preprints: physics, mathematics, computer science and more."
+    pubmed: Medicine and the life sciences.
+    semantic_scholar: A backup, skipped while it is busy.
+    openlibrary: Books by ISBN, when Crossref doesn't have them.
+  close_aria: Close settings
+  close_tip: Close (Esc)
+  follow_computer: Follow this computer ({language})
+  your_full_name: Your full name
+  every_seconds: Every {n} seconds
+  every_minutes: Every {n} min
+  checking_searches: Checking today's searches
+  searches_left: "{per_day} searches a day, {left} left today."
+  shortcuts_help: Click a shortcut, then press the new keys. Esc cancels. ⌫ removes the shortcut.
+  shortcuts_mac: On Windows and Linux, ⌘ is Ctrl.
+  shortcuts_other: On macOS, Ctrl is ⌘.
+  arrives_in: Arrives in {phase}
+  arrives_later: Arrives later
+  press_keys: Press keys
+  no_shortcut: None
+  key_aria: "{action}: {keys}. Click to change."
+  the_openalex_key_is_saved: Sciribe saved the OpenAlex key in the keychain.
+  thinking_can_make_local_models: Thinking can make local models much slower, depending on your computer, often without better answers. Use it anyway?
+  openalex_no_longer_accepts_this: OpenAlex no longer accepts this key. Change it, or remove it.
+  paste_the_key_first: Paste the key first.
+  openalex_didn_t_accept_this: OpenAlex didn't accept this key. Check that you copied all of it.
+  openalex_can_t_be_reached: Sciribe can't reach OpenAlex now, so it didn't check or save the key. Try again in a moment.
+  it_is_deleted_from_this: Sciribe deletes it from this computer's keychain. Find citations, Refine & cite and Literature review will ask for a key again. The key still works until you revoke it at OpenAlex.
+  every_shortcut_goes_back_to: Every shortcut goes back to the one Sciribe comes with.
+  no_usage_data_is_sent: Sciribe sends no usage data unless you turn on statistics.
+  api_keys_for_cloud_models: Sciribe keeps API keys for cloud models in the system's keychain.
+  read: Read
+  settings: Settings
+  new_documents: New documents
+  reviewing: Reviewing
+  keep_off: Keep Off
+  use_thinking: Use thinking
+  api_keys: API keys
+  kept_in_this_computer_s: Kept in this computer's keychain, never in a file. Paying for the API is separate from any chat subscription.
+  this_computer: This computer
+  running_ollama: Running Ollama
+  reference_libraries: Reference libraries
+  finding_references: Finding references
+  today_s_searches_can_t: Sciribe can't check today's searches now.
+  reset_all_shortcuts: Reset all shortcuts
+  every_shortcut_needs_except_the: Every shortcut needs {mod}, except the function keys.
+  reset_all: Reset all
+  swap_them_then_gets: Swap them? {other_label} then gets {old}.
+  use_it_for_then_has: Use it for {label}? {other_label} then has no shortcut.
+  ai_requests_go_to_ollama: AI requests go to Ollama on this computer. Your text stays here.
+  ai_requests_go_to_ollama_2: AI requests go to Ollama at {host}. Sciribe sends your text there.
+  show_what_is_sent: Show what Sciribe sends
+  use_thinking_2: Use thinking?
+  create_a_free_openalex_account: Create a free OpenAlex account and open its API key page.
+  copy_your_api_key: Copy your API key.
+  paste_it_here_and_choose: Paste it here and choose Save.
+  kept_in_this_computer_s_2: Kept in this computer's keychain and sent only to OpenAlex. Sciribe never sends your email anywhere.
+  remove_the_openalex_key: Remove the OpenAlex key?
+  reset_all_shortcuts_2: Reset all shortcuts?
+  is_used_for: '{other_label} already uses {text}'
+  what_is_sent: What Sciribe sends
+  at_most_once_a_day: At most once a day, when statistics are on.
+  these_are_the_settings_it: '{soon}. These are the settings it will have.'
+  get_a_key: Get a key
+  free_key_needed_for_find: Free key needed for Find citations, Refine & cite and Literature review.
+  key_saved: Key saved ✓ · {key}
+  find_citations_refine_cite_and: Find citations, Refine & cite, Literature review and look-ups that can't find the paper without OpenAlex stop and tell you. Turned on again by itself when searches are back.
+  open_openalex: Open OpenAlex
+  saved: Saved · {key}
+  paste_the_key: Paste the key
+  doesn_t_think_this_has: '{model} doesn''t think: this has no effect.'
+  language: Language
+  sets_spellcheck_hyphenation_and_the: Sets spellcheck, hyphenation and the language of AI help. Each document keeps its own language. Change it in the status bar.
+  check_spelling: Check spelling
+  open_in: Open in
+  word_view: Word view
+  latex_view: LaTeX view
+  your_name: Your name
+  written_into_your_tracked_changes: Written into your tracked changes, so co-authors see whose they are. Kept on this computer only. Without a name, Track changes turns off.
+  autosave: AutoSave
+  saves_soon_after_you_stop: Saves soon after you stop typing, once a document has a name. Each window can switch it off in the status bar.
+  save_after_you_stop_typing: Save after you stop typing for
+  turn_on_autosave_to_choose: Turn on AutoSave to choose.
+  folder_for_new_documents: Folder for new documents
+  suggested_on_a_document_s: 'Suggested on a document''s first save. Empty: Sciribe in your Documents folder ({default_save_folder}).'
+  recovery_copy: Recovery copy
+  while_there_are_unsaved_changes: While you have unsaved changes, Sciribe keeps a copy apart from the document. After a crash, it offers you that copy.
+  preview_when_a_window_opens: Preview when a window opens
+  beside_the_text: Beside the text
+  minimized_to_a_strip: Minimized to a strip
+  expanded: Expanded
+  provider: Provider
+  where_the_ai_runs_a: Where the AI runs. A cloud provider needs its API key, below.
+  wait_for_an_answer: Wait for an answer
+  how_long_an_ai_action: The longest time an AI action can run. Then Sciribe stops it.
+  text_the_model_reads_at: Text the model reads at once
+  in_tokens_about_of_a: In tokens (about ¾ of a word each). More needs more memory.
+  only_for_a_model_on: Only for a model on this computer
+  use_ai_to_read_templates: Use AI to read templates
+  when_a_template_is_made: 'When you make a template from a file or a paper, the AI reads the rules in its text (page limit, abstract words, keywords). Sciribe marks them ✦ until you confirm them. On: each upload asks until you say Yes. Off: Sciribe never asks and forgets your Yes. If you turn it on again, it asks again.'
+  thinking: Thinking
+  whether_a_model_that_can: 'Lets a model that can think work things out before it answers. This is slower and seldom better. Auto: Off for models on this computer. For cloud models, Off except when the AI writes text (Refine, Elaborate, Refine & cite, the literature review). There the model decides.'
+  not_yet_for_this_provider: Not yet for this provider
+  auto: Auto
+  'off': 'Off'
+  'on': 'On'
+  apply_ai_edits_directly: Apply AI edits directly
+  without_tracked_changes_to_accept: Without tracked changes to accept or reject. While Track changes is on, Sciribe tracks AI edits too.
+  always_thinks_off_has_no: '{model} always thinks: Off has no effect.'
+  can_think: '{model} can think.'
+  status: Status
+  ollama_runs_the_models_on: Ollama runs the models on this computer.
+  address: Address
+  where_ollama_runs_another_computer: Where Ollama runs. Another computer works too, for example a GPU server in the lab.
+  testing: Testing
+  start_ollama_when_needed: Start Ollama when needed
+  if_it_is_installed_on: If Ollama is on this computer but not running.
+  always_leave_ollama_running: Always leave Ollama running
+  otherwise_when_you_quit_sciribe: Otherwise, when you quit, Sciribe stops the Ollama it started.
+  always_used: Always used
+  doi_org_crossref_and_ncbi: 'doi.org, Crossref and NCBI: Sciribe needs them to add references by DOI, title or PubMed ID.'
+  privacy_notice: Privacy notice
+  settings_files: Settings files
+  anonymous_statistics: Anonymous statistics
+  which_features_you_use_never: Which features you use. Never your text, files or name.
+  writing_days: Writing days
+  kept_on_this_computer_for: '{days}. Kept on this computer, for timing the Support Sciribe question.'
+  connected_ollama: 'Connected: Ollama {version}.'
+  swap: Swap
+  use_it: Use it
+  kept_as_the_system_has: Kept as the system has it.
+  there_is_no_template: there is no template '{value}'
+  keeps_the_system_s_keys: '{label} keeps the system''s keys'
+  that_isn_t_a_key: That isn't a key Sciribe can use.
+  these_keys_are_already_used: These keys are already used for {label}.
+
+ai_parts:
+  testing_about_30_seconds: Testing about 30 seconds.
+  starting: Starting
+  it_comes_from_the_ollama: It comes from the Ollama library ({size}). Sciribe uses it when the download is done. You can continue to work meanwhile.
+  connected_to_models_available: 'Connected to {company}: {models} models available.'
+  the_key_is_saved_in: Sciribe saved the {name} key in the keychain.
+  is_not_installed_yet: '{current} is not installed yet.'
+  not_available: Not available.
+  running_ollama: 'Running: Ollama {version}.{whose}'
+  download: Download
+  model: Model
+  the_model_used_for_ai: The {name} model used for AI actions.
+  save_an_api_key_for: Save an API key for {name} first, under API keys below.
+  it_is_deleted_from_this: Sciribe deletes it from this computer's keychain. The key still works until you revoke it at {company}.
+  starting_ollama: Starting Ollama
+  is_not_installed_download_it: '{current} is not installed. Download it below.'
+  is_not_offered_with_this: '{current} is not offered with this key.'
+  sciribe_started_ollama_it_stops: Sciribe started Ollama. It stops it again when you quit.
+  installed_not_running: Installed, not running.
+  ollama_did_not_start_its: Ollama did not start. Its log is in Sciribe's state folder (ollama.log).
+  download_2: Download {name}?
+  not_changed: 'Not changed: {exc}'
+  type_the_model_s_name: '{exc} Type the model''s name instead.'
+  download_it: Download it
+  another_model: Another model
+  choose_a_tested_model_in: Choose a tested model in the list above, or any model from the Ollama library by its name.
+  browse_models: Browse models
+  not_installed_on_this_computer: Not installed on this computer.
+  reset: Reset
+  back_to_the_default: 'Back to the default: {empty}'
+  looking_for_installed_models: Looking for installed models
+  remove_the_key: Remove the {name} key?
+  download_a_model: Download a model
+  start: Start
+  install_ollama: Install Ollama
+  download_ollama: Download Ollama
+  ollama_for_linux: Ollama for Linux
+  test_this_model: Test this model
+  you_are_offline_downloading_a: You are offline. To download a model, you need the internet.
+  set_by_for_this_session: Set by {env} for this session.
+  show_models_not_verified: Show models not verified
+  downloaded: Downloaded.
+  copy: Copy
+  for_example_llama3_2_3b: For example llama3.2:3b
+  about_30_seconds_speed_following: 'About 30 seconds: speed, following instructions, citations'
+  testing: Testing {name}
+  tested: 'Tested {date}: {summary}'
+  its_size_depends_on_the: its size depends on the model
+  on_this_computer: On this computer
+  cloud: Cloud
+  too_large: Too large
+  not_listed_type_its_name: ' Not listed? Type its name.'
+  sciribe_started_it_and_stops: ' Sciribe started it and stops it when you quit.'
+  download_ollama_for_macos_and: Download Ollama for macOS and open the downloaded file.
+  drag_ollama_to_applications_then: Drag Ollama to Applications, then open it once.
+  with_homebrew_instead_brew_install: 'With Homebrew instead: brew install ollama'
+  download_the_ollama_installer_for: Download the Ollama installer for Windows and run it.
+  open_a_terminal_and_run: Open a terminal and run the command below. It asks for your password, because it installs for the whole computer.
+
+ai_setup:
+  you_can_set_up_ai: You can set up AI at any time in AI → Change model.
+  use_a_cloud_model: Use a cloud model
+  use_this_computer: Use this computer
+  ollama_did_not_start_its: Ollama did not start. Its log is in Sciribe's state folder (ollama.log).
+  provider: Provider
+  each_needs_an_account_with: Each needs an account with it and an API key.
+  connected_to: Connected to {company}.
+  start_writing: Start writing
+  sciribe_s_ai_explains_rewrites: Sciribe's AI explains, rewrites and finds citations for your text. It can run with a cloud provider or on this computer. You can switch at any time in Settings → AI.
+  set_up_ai_later: Set up AI later
+  this_computer: This computer
+  ollama: Ollama
+  ollama_s_installer_may_set: Ollama's installer can make Ollama start when you log in. Sciribe doesn't change that. Sciribe starts Ollama when it needs it. When you quit, it stops the Ollama it started (Settings → Ollama).
+  you_pay_per_use_separately: You pay {company} per use, separately from any chat subscription.
+  what_you_ll_need: What you'll need
+  an_account_at_credit_or: An account at {company}, credit or a payment method, and an API key.
+  sign_in_at_and_add: Sign in at {company} and add credit or a payment method.
+  create_an_api_key_and: Create an API key and copy it.
+  paste_it_here_it_is: Paste it here. Sciribe keeps it in this computer's keychain.
+  copy_it_again_and_paste: '{why} Copy it again and paste it here.'
+  the_key_is_saved_but: 'Sciribe saved the key but can''t test it: {exc}'
+  select_text_in_your_paper: Select text in your paper to see what the AI can do. To change the model at any time, use AI → Change model.
+  looking_for_ollama: Looking for Ollama
+  use_a_cloud_model_instead: Use a cloud model instead
+  you_are_offline_a_cloud: You are offline. A cloud provider needs the internet.
+  api_key: API key
+  kept_in_this_computer_s: Kept in this computer's keychain.
+  save_and_test: Save and test
+  set_up_ai_first: 'Set up AI first: {reason}'
+  starting_ollama: Starting Ollama
+  ollama_is_running: ✓ Ollama{version} is running.
+  start_ollama: Start Ollama
+  model: Model
+  prices: Prices
+  open_billing: Open billing
+  create_a_key: Create a key
+  saved: ✓ Saved · {key}
+  ollama_is_installed_but_not: Ollama is installed but not running.
+  paste_the_key: Paste the key
+  set_up_ai_in_the: Set up AI in the cloud or on this computer?
+  ai_on_this_computer: AI on this computer
+  ai_in_the_cloud: AI in the cloud
+  ai_is_set_up: AI is set up
+  cloud: Cloud
+  on_this_computer_ollama: On this computer (Ollama)
+  quality: Quality
+  the_best_models: The best models
+  lower_depends_on_this_computer: Lower. It depends on this computer.
+  speed: Speed
+  fast: Fast
+  slower_especially_on_a_laptop: Slower, especially on a laptop
+  privacy: Privacy
+  your_text_is_sent_to: Sciribe sends your text to the provider
+  your_text_stays_on_this: Your text stays on this computer
+  cost: Cost
+  you_pay_the_provider_per: You pay the provider per use
+  free: Free
+  internet: Internet
+  needed: Needed
+  not_needed_for_writing_help: Not needed for writing help
+  setup: Setup
+  an_account_credit_and_an: An account, credit and an API key
+  install_ollama_download_a_model: Install Ollama, download a model
+  sciribe_works_best_online_citations: Sciribe works best online. Citations and literature search need the internet. Writing, the preview and local AI work offline.
+  for_unpublished_or_sensitive_research: For unpublished or sensitive research, check your institution's policy first.
+  citations_are_always_checked_against: Citations are always checked against the bibliographic databases, whichever model you use.
+  ai_can_be_wrong_check: AI can be wrong. Check all its suggestions before you submit or publish. A checked citation exists, but that doesn't prove it supports the claim.
+  close_esc: Close (Esc)
+  choose_a_provider: Choose a provider
+  testing_the_key_with: Testing the key with {company}
+  local_your_text_stays_on: 'Local: {name} · {model} · your text stays on this computer'
+  cloud_your_text_is_sent: 'Cloud: {name} · {model} · Sciribe sends your text to {company}'
+
+register:
+  e_mail_me_when_a: E-mail me when a new version is out
+  send_anonymous_usage_statistics: Send anonymous usage statistics
+  also_in_settings_privacy: Also in Settings → Privacy.
+  registering: Registering
+  changes_saved: Changes saved.
+  you_re_registered: You're registered.
+  privacy: Privacy
+  not_now: Not now
+  register: Register
+  we_sent_a_link_to: We sent a link to {email}. Open it to remove your registration.
+  you_re_removed: You're removed.
+  optional_sciribe_works_the_same: Optional. Sciribe works the same without it.
+  couldn_t_reach_sciribe_org: Couldn't reach sciribe.org. Try again later.
+  registered: Registered
+  e_mail: E-mail
+  name_optional: Name (optional)
+  from_settings: From Settings → General
+  field_of_work_optional: Field of work (optional)
+  e_g_biology_history: e.g. biology, history
+  country_optional: Country (optional)
+  check_the_e_mail_address: Check the e-mail address.
+  link_sent_recently: We sent a link to this address less than an hour ago. Open it, or try again later.
+  confirm_news: Check your e-mail to confirm e-mails about new versions.
+  check_your_e_mail: Check your e-mail
+  open_the_link: This e-mail is already registered. To add this computer, open the link that we sent to {email}. The link works for 7 days.
+  not_yet: Not added yet. Open the link in the e-mail first.
+  computer_added: This computer is added to your registration.
+  link_expired: The link expired. Register again to get a new one.
+  cancel_request: Cancel request
+  check_again: Check again
+
+support:
+  buy_us_a_coffee: Buy us a coffee
+  i_already_support_sciribe: I already support Sciribe
+  not_now: Not now
+  support_sciribe: Support Sciribe
+  sciribe_is_free_with_no: Sciribe is free, with no ads and no tracking. If it helps your writing, you can buy us a coffee. It pays for the development, testing, integration of AI models, and the time to keep making Sciribe better.
+  you_can_support_sciribe_any: You can support Sciribe any time from Help → Support Sciribe.
+
+usage:
+  ai_usage: AI usage
+  as_each_provider_reports_it: As each provider reports it with its answers. Sciribe doesn't count a request that you cancel before its answer. The provider can still bill it.
+  no_ai_requests_in: No AI requests in {month}.
+  s_own_usage_page_is: '{company} bills you from its own usage page.'
+  total: Total
+  free_on_this_computer: Free, on this computer
+  cloud_billed_per_token: 'Cloud: billed per token'
+  prices: Prices
+  billing: Billing
+  model_test: Model test
+  earlier_month: Earlier month
+  later_month: Later month
+  close_esc: Close (Esc)
+  requests: Requests
+  tokens_in: Tokens in
+  tokens_out: Tokens out
+
+licence:
+  accept: Accept
+  licence: Licence
+  welcome_to_sciribe: Welcome to Sciribe
+  decline: Decline
+  free_to_use_this_is: Free to use. This is an alpha version. Keep copies of important work. Check what the AI writes. Sciribe comes as is, without warranty or liability.
+  close_sciribe: Close Sciribe
+
+more_styles:
+  styles_type_a_name: '{count} styles. Type a journal or style name.'
+  no_style_by_that_name: No style by that name.
+  adding: Adding {name}
+  more_citation_styles: More citation styles
+  getting_the_list_of_styles: Getting the list of styles
+  the_style_couldn_t_be: Sciribe can't download the style. Check the internet connection.
+  the_list_of_styles_couldn: Sciribe can't download the list of styles. Check the internet connection.
+  journal_or_style_name: Journal or style name
+  author_date: Author–date
+  numbered: Numbered
+  footnotes_not_yet: Footnotes · not yet
+  built_in: built in
+
+authors:
+  add_author: Add author
+  edit_author: Edit author
+  type_the_author_s_name: Type the author's name, or cancel.
+  remove_author: Remove author
+  name: Name
+  add_detail: + Add detail
+  affiliations: Affiliations
+  add_affiliation: + Add affiliation
+  new_affiliation: New affiliation
+  full_name: Full name
+  shared_with_changes_apply_to: Shared with {names}. Changes apply to them too.
+  email: Email
+  orcid: ORCID
+  membership: Membership
+  corresponding_author: Corresponding author
+  equal_contribution: Equal contribution
+  funding_note: Funding note
+  member_ieee: Member, IEEE
+  supported_by: Supported by
+  department: Department
+  organisation: Organisation
+  city: City
+  country: Country
+  prints_the_name: '{name} prints the name'
+  keep_only_the_details_you: . Keep only the details you want.
+  it_has_no_place_for: ' It has no place for {missing}.'
+  another_author: another author
+  remove_for_this_author: Remove {label} for this author
+  remove_affiliations_for_this_author: Remove affiliations for this author
+  remove_this_affiliation_for_this: Remove this affiliation for this author
+  and: ' and {names}'
+
+literature_review:
+  written_search_again: 'Sciribe wrote the review from these papers. To change the choice, search again.'
+  adding: Adding
+  suggesting: Suggesting
+  continue: Continue
+  back: ← Back
+  suggest_again: ↻ Suggest again
+  search: Search
+  literature_review: Literature review
+  this_paper_has_no_section: This paper has no section for its literature review.
+  add: Add “{section_name}” {where}
+  search_themes: Search themes
+  add_a_theme: + Add a theme
+  section: Section
+  works_from: Works from
+  words: '{name} · {words} words'
+  at_least_words_it_has: ' (at least {intro_min_words} words. It has {words}.)'
+  keywords: Keywords
+  what_to_do: What to do
+  focus: Focus
+  starting_the_review_makes_your: When you start the review, “{heading}” becomes your paper's literature review. You can still edit its text. To make it an ordinary section again, click Reset role next to its heading.
+  write_the_introduction_first: Write the introduction first.
+  optional_what_this_review_should: 'Optional: what this review must cover. Sciribe proposes the search themes from it, the introduction and the keywords.'
+  proposing_themes: Proposing themes
+  replace_your_themes_with_new: Replace your themes with new suggestions?
+  write_the_introduction_first_2: Write the introduction first
+  this_paper_has_no_keywords: This paper has no keywords field. Add it with its + button.
+  the_section_has_about_words: The section has about {has} words, more than the template's {budget}. Extend adds one short paragraph from papers that it doesn't cite yet.
+  sources: Sources
+  no_themes_were_proposed_add: The AI proposed no themes. Add your own, or click Suggest again.
+  at_most_themes_for_this: At most {most_themes} themes for this template's length.
+  suggest_keywords: ✦ Suggest keywords
+  for_example_how_platforms_handle: 'For example: how platforms handle moderation and trust'
+  of_the_needed: '{keywords} of the {need} needed'
+  write_the_section: Write the section
+  extend_what_s_there: Extend what's there
+  build_on_the_selected_text: Build on the selected text
+  last_5_years: Last 5 years
+  last_10_years: Last 10 years
+  last_20_years: Last 20 years
+  any_year: Any year
+  about_10: About 10
+  about_20: About 20
+  about_30: About 30
+  about_50: About 50
+  any: Any
+  peer_reviewed_only: Peer-reviewed only
+  high_impact_only: High-impact only
+  openalex: OpenAlex
+  pubmed: PubMed
+  zotero: Zotero
+  add_the_keywords_field_first: Add the keywords field first (its + button above the text).
+  add_at_least_keywords_first: Add at least {need} keywords first.
+  tick_at_least_one_source: Tick at least one source.
+  close_esc: Close (Esc)
+  remove_this_theme: Remove this theme
+  about_papers: about {papers} papers
+  after: after “{heading}”
+  after_the_introduction: after the introduction
+  the_introduction: The introduction
+  extend_adds_about_words_from: Extend adds about {left} words from papers the section doesn't cite yet.
+  extend_adds_paragraphs_from_papers: Extend adds paragraphs from papers the section doesn't cite yet.
+  years: Years
+  papers: Papers
+  venues: Venues
+  new_or_changed_themes_are: Sciribe searches new or changed themes (all themes when none changed). It adds the papers it finds to those in the tab.
+  each_theme_is_searched_separately: Sciribe searches each theme separately.
+  add_at_least_one_theme: Add at least one theme.
+
+window:
+  took_with: '{name} took {seconds} s, with {found}. {review}'
+  took_review: '{name} took {seconds} s. Review {review}.'
+  review_wrote: 'Literature review: wrote {paragraphs} citing {papers} in {seconds} s. Review the tracked change.'
+  paragraphs:
+    one: '{n} paragraph'
+    other: '{n} paragraphs'
+  papers:
+    one: '{n} paper'
+    other: '{n} papers'
+  ask_took: 'Ask took {seconds} s. Review the tracked change.'
+  start_writing_select_text_for: Start writing. Select text for AI help.
+  title_of_the_paper: Title of the paper
+  a_short_summary_of_the: A short summary of the paper
+  type_a_term_press_enter: Type a term, press Enter after each
+  images_png_jpg_jpeg_pdf: Images (*.png;*.jpg;*.jpeg;*.pdf)
+  a_grid_lines_around_every: 'A grid: lines around every cell'
+  three_rules_booktabs: Three rules (booktabs)
+  three_rules: Three rules
+  above: Above
+  below: Below
+  the_caption_on_the_next: '{name} {number}, the caption on the next line'
+  no_text_the_selection_is: (No text. The selection has only the blocks above.)
+  find_citations_works_on_text: Find citations works on text. Select text, not only a figure, table or equation.
+  ask_can_explain_a_figure: Ask can explain a figure, table or equation, not change it. To write text about it, place the cursor where the text goes.
+  wait_for_the_ai_to: Wait for the AI to finish, or Cancel it.
+  drag_to_resize_the_preview: Drag to resize the preview
+  some_settings_could_not_be: "Sciribe can't use some settings:\n{problems}"
+  set_up_ai: Set up AI
+  advanced_at_your_own_risk: ADVANCED (AT YOUR OWN RISK)
+  too_large: Too large
+  advanced_not_verified: 'Advanced: not verified ({rest})'
+  set_by: Set by {locked}
+  set_up_models: Set up models
+  downloading_it_is_used_when: Downloading {name}. Sciribe uses it when the download is done. See the progress in Settings → AI.
+  not_changed: 'Not changed: {exc}'
+  template: 'Template:'
+  template_settings: Template settings
+  citation_style: Citation style
+  the_latex_view_could_not: Sciribe can't read the LaTeX view. Try again.
+  a_comment_goes_on_text: A comment goes on text, not only on LaTeX commands.
+  could_not_be_read: Sciribe can't read {name}.
+  keep_the_template_s_style: '{listed} keep the template''s style.'
+  use_the_form_again: Use the form again?
+  the_authors_you_wrote_in: Sciribe replaces the authors in the LaTeX view with the authors in the form. Undo brings the LaTeX back.
+  use_the_form: Use the form
+  paste_with_v_ctrl_v: Paste with ⌘V (Ctrl+V). This window can't always read the clipboard itself.
+  select_some_text_first: Select some text first.
+  no_changes_suggested: '{name}: no changes suggested.'
+  the_selected_text_was_deleted: You deleted the selected text while the AI worked.
+  select_some_text_or_place: Select some text, or place the cursor in a sentence.
+  that_sentence_has_changed_cite: That sentence changed. Cite {key} there by hand.
+  that_sentence_has_changed_remove: That sentence changed. Remove {key} there by hand.
+  that_sentence_has_changed_replace: That sentence changed. Replace {old} with {key} there by hand.
+  the_latex_view_could_not_2: Sciribe can't read the LaTeX view. It made no changes.
+  gave_no_themes_add_your: '{model} gave no themes. Add your own, or suggest again.'
+  a_literature_review_search_is: A literature review search is running. Cancel it first.
+  literature_review_cancelled: 'Literature review: cancelled.'
+  the_literature_review_is_busy: The literature review is busy. Wait for it or cancel it first.
+  accept_or_reject_the_literature: Accept or reject the literature review's text first.
+  to_extend_the_section_tick: To extend the section, tick papers it doesn't cite yet.
+  literature_review: 'Literature review: {said}'
+  the_section_changed_while_the: The section changed while the AI wrote. Sciribe made no changes.
+  ask_is_writing_the_change: 'Ask: {model} is writing the change'
+  ask_looking_for_papers: 'Ask: looking for papers'
+  checking_that_the_latex_compiles: Checking that the LaTeX compiles
+  nothing_was_applied: ' Sciribe made no changes ({problems}).'
+  try_again: ↻ Try again
+  track_changes_is_on: Track changes is on.
+  track_changes_is_off: Track changes is off.
+  it_is_kept_on_this: '{why} Sciribe keeps it on this computer. Change this in Settings → General.'
+  your_full_name: Your full name
+  the_ai_history_is_saved: Sciribe saves the AI history with this paper.
+  the_ai_history_is_no: The AI history is no longer saved with this paper.
+  switch_to_the_word_view: Switch to the Word view to see it in the text.
+  it_is_no_longer_in: It is no longer in the text.
+  its_changes_have_already_been: You already accepted or rejected its changes.
+  switch_to_the_word_view_2: Switch to the Word view to add the comment.
+  the_text_this_answer_is: The text this answer is about is gone.
+  'on': 'On'
+  there_are_no_tracked_changes: There are no tracked changes.
+  the_cursor_isn_t_in: The cursor isn't in a tracked change.
+  frequently_asked_questions: Frequently asked questions
+  search_the_questions: Search the questions
+  search_the_guide: Search the guide
+  no_task_matches: No task matches. Try other words.
+  no_question_matches: No question matches. Try other words.
+  didn_t_find_your_question: Didn't find your question? Write to
+  from_the_template: '{bst} (from the template)'
+  template_2: '{template_style_name} (template)'
+  added: ADDED
+  not_yet: not yet
+  more_styles: More styles
+  needs_internet: needs internet
+  the_preamble_was_edited_by: You edited the preamble by hand, so the PDF keeps its figure name.
+  yours: '{name} (yours)'
+  general: General
+  scientific: Scientific
+  magazine: Magazine
+  from_a_template: From a template
+  from_an_existing_paper: From an existing paper
+  your_templates: Your templates
+  reading: Reading {name}
+  can_t_be_used: 'Sciribe can''t use {name}: {exc}'
+  is_reading_the_template: '{model} is reading the template'
+  the_ai_couldn_t_read: 'The AI couldn''t read it: {exc}'
+  name: Name
+  save_and_switch: Save and switch
+  saved_as_under: Saved as “{name}” under {category}.
+  you_have_no_templates_of: You have no templates of your own.
+  renamed_moved_or_deleted_here: Rename, move or delete your templates here. Papers that use one keep their copy.
+  renamed: Renamed “{typed}”.
+  moved_to: Moved to {value}.
+  save_your_changes_as_a: Save your changes as a template?
+  overwrite: Overwrite {name}
+  is_built_in_save_under: '{name} is built in. Save it under a new name.'
+  type_a_name: Type a name.
+  is_a_built_in_template: '“{taken}” is a built-in template: choose another.'
+  don_t_save: Don't save
+  switch_to: Switch to {choice_name}?
+  what_will_change: 'What will change:'
+  nothing_else_changes: Nothing else changes.
+  keep_my_preamble_edited_by: Keep my preamble edited by hand (the PDF then keeps its old layout)
+  switch: Switch
+  the_paper_changed_since_so: The paper changed since, so the switch can't be undone.
+  undo: Undo
+  guessed_from_check_them_changing: '✦ Guessed from {file}: {names}. Check them. When you change one, you confirm it.'
+  confirm_all: Confirm all
+  change_template: Change template
+  save_as_template: Save as template
+  use_for_new_papers: Use for new papers
+  highlighted_values_differ_from_what: Highlighted values differ from what {required_by} requires. {required_by} can reject the paper.
+  required_by: '{upper}{listed} {verb} required by {required_by}.'
+  guessed_from_the_file_confirm: 'Guessed from the file: confirm or change it'
+  page: Page
+  paper_size: Paper size
+  columns: Columns
+  text: Text
+  font: Font
+  size: Size
+  body_alignment: Body alignment
+  citations: Citations
+  limits: Limits
+  from_the_call_for_papers: From the call for papers. If empty, Sciribe uses the template's.
+  more_options: More options
+  in_the_word_view_you: In the Word view, you write in {font} at a comfortable size. The preview shows the real {size_pt} pt.
+  reset_all: Reset all
+  back_to_everything_the_template: Back to everything the template sets
+  back_to_the_template_s: Back to the template's
+  order: Order
+  title_authors_abstract_keywords_as: Title, authors, abstract, keywords, as the class prints them
+  off_removes_the_field_from: 'Off removes the field from the paper. Labels: Run-in starts the text (“Abstract—”). Heading puts it on a line of its own. Sciribe checks required fields at export.'
+  numbering: Numbering
+  level_alignment: Level {level} alignment
+  as_in_see_section_iii: As in “see Section III”.
+  figures: Figures
+  figure_name: Figure name
+  separator: Separator
+  position: Position
+  tables: Tables
+  small_capitals: Small capitals
+  lines_of_tables: Lines of tables
+  in_cross_references: In cross-references
+  theorems_lemmas_and_other_statements: Theorems, lemmas and other statements
+  lines_of_tables_every_table: 'Lines of tables: for all tables in the paper and new ones. Equations empty: Sciribe refers to equations by their number alone, “(1)”. Statements are the blocks of Insert → Theorem/proof. Figures and tables have their own numbers.'
+  margins: Margins
+  as_sets_them: As {class_name} sets them
+  line_spacing: Line spacing
+  the_word_view_is_one: The Word view is one long page. Margins and the gap show in the preview and the PDF. Line spacing is a share of the class's own spacing.
+  coloured_text: Coloured text
+  about_how_long_literature_review: About how long Literature review writes the section. The heading is the one of the section marked as the literature review in the paper.
+  about_how_long_literature_review_2: About how long Literature review writes the section, and the heading of a section that it adds. When a section is the literature review, this shows its heading.
+  class: Class
+  preamble: Preamble
+  edited_by_hand_the_pdf: 'Edited by hand: the PDF follows the preamble, not these values'
+  written_by_sciribe_from_these: Written by Sciribe from these values
+  edit_in_the_latex_view: Edit in the LaTeX view
+  back_to_sciribe_s: Back to Sciribe's
+  class_files: Class files
+  those_a_tex_installation_has: Fonts in a TeX installation. Use LaTeX uploads for your own fonts.
+  compiler: Compiler
+  tectonic: Tectonic
+  class_options_go_after_those: Class options go after those Paper size, Size and Columns set, e.g. “draftcls”. Changing the class itself is changing the template.
+  page_numbers: Page numbers
+  first_page_footer: First-page footer
+  running_header: Running header
+  the_preamble_was_edited_by_2: You edited the preamble by hand. The PDF follows the preamble.
+  remove_the: Remove the {listed}?
+  switching_it_off_removes_the: When you switch it off, Sciribe removes the {listed} and its text from the paper. Undo in the editor doesn't bring it back. When you switch it on again, the field is empty.
+  use_sciribe_s_preamble: Use Sciribe's preamble?
+  your_edits_to_the_preamble: Sciribe drops your edits to the preamble and writes it again from the template's values. Packages that you added go too.
+  use_sciribe_s: Use Sciribe's
+  use_one_word_starting_with: Use one word starting with a capital letter, such as “Sec.” or “Table”.
+  this_paper_s_preamble_was: You edited this paper's preamble by hand in the LaTeX view, so the PDF follows the preamble.
+  up_to: Up to
+  body_text: Body text {body_align}; {headings}
+  headings_quotations_and_the_opening: Headings, quotations and the opening fields follow the template's alignment.
+  the_block_has_changed_since: The block changed after the preview. Sciribe didn't run Fix with AI.
+  the_block_changed_while_the: The block changed while the AI worked. Sciribe made no changes.
+  no_text_of_the_paper: No text of the paper there.
+  that_place_is_in_the: That place is in the template's part of the page.
+  there_is_no_preview_yet: There is no preview yet.
+  this_place_isn_t_printed: The preview doesn't print this place.
+  sciribe_the_scientific_scribe: 'Sciribe: The Scientific Scribe'
+  a_responsible_ai_editor: A responsible AI editor.
+  your_voice_steadied_by_ai: Your voice. Steadied by AI. Shaped by you.
+  write_scientific_papers_with_an: Write scientific papers with an AI assistant, in Word or LaTeX.
+  version_line: Version {version} (alpha) · {system}
+  made_by: Made by Quantile AS. © 2026
+  licence_line: 'Licence: PolyForm Shield 1.0.0. See Help → Licence.'
+  third_party_notices: Third-party notices
+  no_tracking: No tracking
+  no_usage_data_unless_you: No usage data unless you turn on anonymous statistics.
+  what_leaves_your_computer_ai: 'What leaves your computer: AI requests (only to the provider that you chose), literature searches, citation lookups, and model downloads through Ollama.'
+  latex_block: LaTeX block
+  allows_up_to: '{name} allows up to {max_items} {lower}.'
+  col: '{short_name} · {columns} col'
+  needs_a_free_openalex_key: needs a free OpenAlex key (opens the setup)
+  needs_openalex_switched_off_in: needs OpenAlex, switched off in Settings (opens it)
+  on_this_computer: on this computer ({name})
+  in_the_cloud: in the cloud ({name})
+  models_on_this_computer: MODELS ON THIS COMPUTER ({name})
+  models_from_cloud: MODELS FROM {name} (CLOUD)
+  tested: '{summary}
+  
+    Tested {date}: {result}'
+  insert_image: Insert image
+  your_paper_will_be_laid: Sciribe lays out your paper with {name} ({columns_text}). You write in a single column. The preview and the exported PDF show the final layout.
+  your_paper_will_be_laid_2: Sciribe lays out your paper with {name} ({font} {size_pt} pt). The Word view is set for easy writing. The preview and the exported PDF show the final layout.
+  is_working: '{name}: {model} is working'
+  of: '{name}: {done} of {total}'
+  is_reading: '{name}: {model} is reading'
+  the_text_changed_meanwhile_so: The text changed meanwhile, so Sciribe can't place the results. Try again.
+  is_writing: '{name}: {model} is writing'
+  no_papers_were_found_to: Sciribe found no papers to cite, so it didn't change the text. {run}.
+  no_papers_were_found_for: Sciribe found no papers for its claims, so it changed nothing.
+  paper_to_cite:
+    one: '{papers} paper to cite'
+    other: '{papers} papers to cite'
+  no_papers: no papers
+  review_the_tracked_change_and: Review the tracked change and the comment.
+  see_the_comment: See the comment.
+  stopped: Stopped.
+  this_field_has_no_ai: This field has no AI action.
+  each_suggested_chip: each suggested chip
+  the_tracked_change: the tracked change
+  the_field_changed_while_the: The field changed while the AI was working.
+  literature_review_is_proposing_themes: 'Literature review: {model} is proposing themes'
+  literature_review_2: Literature review
+  also_search_new_paper:
+    one: 'Also search: {added} new paper'
+    other: 'Also search: {added} new papers'
+  ticked: ', {fresh} ticked.'
+  literature_review_is_judging_papers: 'Literature review: {model} is judging papers'
+  getting_ready: Getting ready
+  the_section_can_t_be: The AI can't write the section now.
+  literature_review_is_writing: 'Literature review: {model} is writing'
+  literature_review_step: 'Literature review: {step}'
+  reading_full_texts_of: Reading full texts {d} of {t}
+  open_access_papers_and_your: Open-access papers and your Zotero PDFs. The abstract for the other papers.
+  noting_of_papers: Noting {d} of {t} papers
+  reading_each_paper_s_abstract: Reading each paper's abstract.
+  writing_of_paragraphs: Writing {d} of {t} paragraphs
+  the_closing_paragraph: The closing paragraph.
+  the_ai_wrote_nothing_usable: The AI wrote nothing usable, so Sciribe didn't change the section.
+  literature_review_is_checking_citations: 'Literature review: {model} is checking citations'
+  checking_of_paragraphs: Checking {d} of {t} paragraphs
+  does_each_paper_support_the: Does each paper support the sentence citing it?
+  fixing_citations_of: 'Fixing citations: {d} of {t}'
+  rewording_what_a_paper_doesn: Rewording what a paper doesn't support, then checking again.
+  sentence_reworded_to_fit_sources:
+    one: ' {repaired} sentence reworded to fit its sources.'
+    other: ' {repaired} sentences reworded to fit their sources.'
+  citation_may_not_fit_see:
+    one: ' {n_value} citation possibly doesn''t fit. See the comment.'
+    other: ' {n_value} citations possibly don''t fit. See the comment.'
+  picked_paper_weren_t_cited:
+    one: ' The text doesn''t cite {n_value} picked paper.'
+    other: ' The text doesn''t cite {n_value} picked papers.'
+  the_ai_couldn_t_do: ' The AI couldn''t do all of it. Some notes, paragraphs or checks are missing.'
+  ask: Ask
+  context: 'Context: {note}'
+  ask_is_working: 'Ask: {model} is working'
+  ask_cancelled: Ask cancelled.
+  handed_to: Handed to {name}.
+  the_text_changed_meanwhile_try: The text changed meanwhile. Try again.
+  ask_no_changes_suggested: 'Ask: no changes suggested.'
+  the_place_for_the_text: You deleted the place for the text while the AI worked.
+  the_ai_added_what_sciribe: the AI added what Sciribe can't show yet.
+  the_ai_used_keys_the: the AI used keys the paper doesn't have.
+  the_ai_changed_the_latex: the AI changed the LaTeX commands.
+  the_ai_s_latex_doesn: the AI's LaTeX doesn't compile.
+  your_name_for_tracked_changes: Your name for tracked changes
+  co_authors_see_it_on: Co-authors see it on your changes.
+  turn_on_tracking: Turn on tracking
+  from_your_registration: From your registration
+  track_changes_needs_your_name: Track changes is off. It needs your name.
+  this_paper_tracks_changes: This paper tracks changes
+  co_authors_see_it_or_off: Co-authors see it on your changes. Cancel turns off Track changes for this paper.
+  track_my_changes: Track my changes
+  open_references: Open references
+  reference_and_its_citations_removed: Reference and its citations removed.
+  reference_removed: Reference removed.
+  your_name_for_comments: Your name for comments
+  co_authors_see_it_on_2: Co-authors see it on your comments.
+  continue: Continue
+  pages: Pages
+  author_date: AUTHOR–DATE
+  numbered: NUMBERED
+  footnotes: FOOTNOTES
+  template_suggests: Template suggests {suggested}
+  changed: ; changed
+  the_pdf_uses_bst_from: The PDF uses {own}.bst from the template. The Word view shows citations in {suggested}, the nearest style. The two can differ a little.
+  coming_in_phase_7: Coming in Phase 7
+  template_from_a_paper: Template from a paper
+  template_from_a_file: Template from a file
+  a_paper_tex_zip_docx: A paper (*.tex;*.zip;*.docx;*.pdf)
+  a_template_zip_cls_tex: A template (*.zip;*.cls;*.tex;*.docx;*.dotx;*.pdf)
+  compiling_the_template_to_measure: Compiling the template to measure its layout
+  it_didn_t_compile: it didn't compile
+  the_template_didn_t_compile: 'The template didn''t compile: {first}'
+  latexmk_for_classes_tectonic_can: ' (latexmk, for classes Tectonic can''t compile, isn''t installed)'
+  trying_the_template_with_a: Trying the template with a sample paper
+  a_sample_paper_didn_t: 'A sample paper didn''t come out right with the template: {rstrip}. You can still save the template and see it in the preview.'
+  sciribe_s_own_may_suit: ' Sciribe''s own {name} can be a better choice.'
+  use_ai_to_read_the: Use AI to read the {template}?
+  highly_recommended_the_ai_reads: Highly recommended. The AI reads the rules in the template's text (the page limit, the abstract's words, the keywords, colour) and finds the closest built-in template. Sciribe marks what it finds ✦ for you to confirm. The text goes to {model}
+  on_this_computer_2: ' on this computer.'
+  in_the_cloud_2: ', in the cloud.'
+  yes_is_remembered_settings_ai: ' Sciribe remembers Yes. To turn it off, use Settings ▸ AI.'
+  read_it_without_ai: Read it without AI?
+  without_ai_only_what_the: Without AI, Sciribe reads only what the file states exactly (the paper, margins, columns, fonts). You fill in the page limit, the abstract's words, the keywords and the colour rule. Sciribe asks again at the next upload.
+  use_ai: Use AI
+  without_ai: Without AI
+  a_template_from: 'A template from '
+  on_a_line_of_its: on a line of its own
+  guessed: ✦ guessed
+  by_the_ai: ' by the AI'
+  from_the_file: ' from the file'
+  confirm_or_change_them_in: ': confirm or change them in the template dialog.'
+  delete: Delete “{name}”?
+  it_goes_from_the_template: It goes from the template list. Papers on it keep their copy and open as before.
+  with_this_paper_s_changes: '{name} with this paper''s changes'
+  under_for_other_papers: '{what}, under {category}, for other papers.'
+  the_paper_then_switches: ' The paper then switches.'
+  replace: Replace “{name}”?
+  a_template_of_yours_has: One of your templates has this name. If you replace it, new papers get the new one. Papers that use it keep their copy.
+  switched_to: Switched to {choice_name}.
+  yours_2: Yours
+  built_in: Built-in
+  no_changes_to_save: No changes to save
+  t_1_column: 1 column
+  t_2_columns: 2 columns
+  the_same_as_in_the: The same as in the template bar
+  abstract: Abstract
+  authors: Authors
+  'off': 'Off'
+  required: Required
+  optional: Optional
+  label: 'Label: {style}'
+  label_2: 'Label: {text}'
+  keywords_name: Keywords' name
+  details_printed: Details printed
+  a_new_author_starts_with: A new author starts with
+  the_name_is_always_printed: The name is always printed. A detail not printed stays in the author's form.
+  has_no_place_for: ' {name} has no place for {missing}{why}.'
+  equations: Equations
+  t_1_alone: (1) alone
+  heading: Heading
+  et_al_after: et al. after
+  more_authors_than_this_are: 'Above this number, Sciribe shows the first author and “et al.”. Empty uses the '
+  citation_style_s: citation style's.
+  gap_between_columns: Gap between columns
+  the_template_s_rule: 'The template''s rule: {rule} ({source}).'
+  related_work_heading: Related work heading
+  no_options: no options
+  class_options: Class options
+  none: None
+  opening_fields: Opening fields
+  headings: Headings
+  captions_and_numbering: Captions and numbering
+  references: References
+  margins_and_spacing: Margins and spacing
+  colour: Colour
+  latex_advanced: LaTeX (advanced)
+  on_2: On, {n_value}
+  on_3: On, {place}
+  undo_the_last_change: Undo the last change
+  the_paper_s_preamble_stops: The paper's preamble stops the preview.
+  use_the_template_s_preamble: Use the template's preamble again
+  the_template_can_t_print: The template "{template}" can't print this paper.
+  a_recent_change_stops_the: A recent change stops the preview.
+  the_preview_stopped_after_90: The preview stopped after 90 s. Something in the paper or the template doesn't finish.
+  the_preview_needs_the_internet: The preview needs the internet once, to download LaTeX's packages.
+  the_preview_couldn_t_be: Sciribe can't update the preview.
+  after: after "{heading}"
+  near_the_start: near the start
+  show: Show
+  sciribe_can_t_print_the: Sciribe can't print the {kind} {where} yet.
+  fix_with_ai: Fix with AI
+  fixing: Fixing
+  the_can_t_be_printed: Sciribe can't print the {kind} {where}.
+  fix_with_ai_is_working: 'Fix with AI: {model} is working'
+  the_ai_says_this_block: The AI says this block needs the package {package}. To use it, add \usepackage{{{package}}} to the preamble in the LaTeX view.
+  the_ai_couldn_t_fix: The AI couldn't fix it. Sciribe changed nothing.
+  the_ai_couldn_t_fix_2: The AI couldn't fix it. Its version doesn't compile either. Sciribe changed nothing.
+  fixed_with_ai_review_the: 'Fixed with AI: review the tracked change.'
+  fix_with_ai_cancelled: Fix with AI cancelled.
+  sciribe: 'Sciribe: {name}'
+  edited: ' - Edited'
+  untitled: Untitled
+  is_open_in_another_tab: “{name}” is open in another tab.
+  preview: '{name} - Preview'
+  cancelled: '{name} cancelled.'
+  tectonic_couldn_t_compile_it: Tectonic couldn't compile it. Sciribe uses latexmk for its PDF.
+  written_with_as_the_class: Written with {form}, as the class takes them.
+  its_files_kept: ' (its files kept)'
+  measured: Measured
+  measured_layout:
+    one: '{paper} · {n} column · {size_pt} pt · {font}'
+    other: '{paper} · {n} columns · {size_pt} pt · {font}'
+  paper_mm: 'paper {mm}'
+  the_class_font: the class font
+  made_from: Made from
+  its_other_values: ' (its other values)'
+  journal_or_conference: Journal or conference
+  and: ' and {names}'
+  shown: '{name} shown'
+  required_2: '{name} required'
+  label_3: '{name} label'
+  headings_2: headings {levels}
+
+ai_panel:
+  small_model_check_the_explanation: 'Small model: check the explanation.'
+  close_this_answer: Close this answer
+  is_writing: '{model} is writing'
+  stop: Stop
+  copy: Copy
+  copy_the_answer_as_text: Copy the answer as text
+  add_as_comment: Add as comment
+  added_as_comment: Added as comment
+  keep_the_answer_as_a: Keep the answer as a comment on the text it is about
+  comments_are_added_in_the: Add comments in the Word view
+  the_answer_is_a_comment: The answer is a comment on its text
+  the_text_this_answer_is: The text this answer is about is gone
+  select_text_and_choose_explain: Select text and choose Explain or Ask. Answers show here. Your text doesn't change.
+
+history:
+  every_ai_action_on_this: Every AI action on this paper appears here, with what became of it.
+  save_the_ai_history_with: Save the AI history with this paper
+  asked: 'Asked: {request}'
+  show: Show
+  find_it_in_the_text: Find it in the text
+  reject: Reject
+  reject_its_changes_still_waiting: Reject its changes still waiting for a decision
+  no_changes: No changes
+  the_model_suggested_no_changes: The model suggested no changes
+  text_gone: Text gone
+  the_text_was_deleted_while: You deleted the text while the AI worked
+  added_as_comment: Added as comment
+  removed: Removed
+  its_change_was_deleted_or: Its change was deleted or replaced before you decided
+
+review_panel:
+  dots_rank_papers_by_citations: Dots rank papers by citations, venue and year.
+  the_ai_rated_each_paper: 'The AI rated each paper and ticked about the number that you asked for. Change any tick. Dots: its rating first, then citations, venue and year.'
+  by_theme: By theme
+  by_rank: By rank
+  find_papers_for_your_paper: Find papers for your paper's literature review. Use ✦ Literature review on its section's heading, or AI → Literature review.
+  paper_cited:
+    one: '{count} paper cited'
+    other: '{count} papers cited'
+  search_to_find_more_papers: Search to find more papers around these.
+  search: Search
+  cited_in_this_section: Cited in this section ({count})
+  searching_of_themes: Searching {done} of {total} themes
+  judging_of_papers: Judging {done} of {total} papers
+  the_ai_is_rating_how: The AI is rating how relevant each paper is.
+  stop_and_close_ai_literature: Stop and close. AI → Literature review brings the last search back
+  themes_papers: '{themes} themes · {found} papers'
+  also_search: Also search
+  more_themes_or_other_filters: More themes or other filters. Adds papers and keeps these and your ticks
+  search_again: Search again
+  the_dialog_with_this_search: Opens the dialog with this search's choices and themes. Replaces these papers
+  selected_only: Selected only
+  off_topic_paper_left_out:
+    one: ' {left_out} off-topic paper left out.'
+    other: ' {left_out} off-topic papers left out.'
+  cited_in_this_section_2: Cited in this section
+  the_review_is_in_the: The review is in the section as a tracked change. Reject it to write again with other papers.
+  written_into_the_section_search: Written into the section. Search again for a new review.
+  more_than_you_asked_for: More than you asked for. The review can become long.
+  of_about_selected: '{count} of about {target} selected'
+  write_from_selected: Write from {count} selected
+  tick_the_papers_to_write: Tick the papers to write from.
+  of_about: '{picked} of about {share}'
+  nothing_found_for_this_theme: Nothing found for this theme.
+  open_in_your_web_browser: Open in your web browser
+  new: New
+  review_note_from_the: ✦ Review note · from the {source}
+  kept_as_written_by_the: kept as the import wrote it. Check it in the References tab
+  cited: cited {cited}×
+  fits: Fits “{theme}”
+  rated_from_the_title_only: Rated from the title only
+  cited_in_another_section: Cited in another section
+  cited_in: Cited in “{elsewhere}”
+  selected: '{count} selected'
+  selected_2: '{picked} selected'
+
+outline:
+  outline: Outline
+  expand_outline: Expand outline
+  normal_size: Normal size
+  minimize_outline: Minimize outline
+  open_outline: Open outline
+
+preview:
+  needs_latexmk: 'This template needs a TeX installation with latexmk: MacTeX on Mac, or TeX Live on Windows and Linux. Sciribe did not find it.'
+  tectonic_no_message: 'Tectonic stopped without a message.'
+  lit_review: Lit review
+  preview: Preview
+  ai: AI
+  references: References
+  assets: Assets
+  history: History
+  nothing_to_export_yet_write: 'Nothing to export yet: write something first.'
+  nothing_to_show_yet: nothing to show yet
+  could_not_update: could not update
+  up_to_date: up to date
+  block_left_out:
+    one: ' · {left} block left out'
+    other: ' · {left} blocks left out'
+  minimize_preview: Minimize preview
+  normal_size: Normal size
+  expand_preview: Expand preview
+  open_in_its_own_window: Open in its own window
+  literature_review: Literature review
+  export_pdf: Export PDF
+  show_pending_changes: Show pending changes
+  start_writing_the_preview_appears: Start writing. The preview appears here, laid out with the template.
+  compile_log: Compile log
+  taller: Taller
+  fold: Fold
+  the_preview_is_open_in: The preview is open in its own window.
+  open_preview: Open preview
+  strip: Preview · {strip_label}
+  don_t_show_again: Don't show again
+  show_me: Show me
+  got_it: Got it
+  own_window: ' · own window'
+  strip_at: Preview · {strip_label}{where}
+  not_in_the_references: 'Not in the references: {key}'
+  no_figure_table_section_or: No figure, table, section or equation has the key {key}
+  the_preview_couldn_t_be: Sciribe can't update the preview.
+  the_last_good_preview_is: The last good preview is still shown.
+  details: Details
+  no_log: No log.
+  normal: Normal
+  the_pdf_was_made_but: 'Sciribe made the PDF but can''t show it: {message}'
+  preview_4: 'Preview · '
+  the_compiler_stopped: the compiler stopped
+
+references:
+  authors_hint: 'One author on each line: Family, Given'
+  references_or_a_paper_bib: References or a paper (*.bib;*.ris;*.enw;*.json;*.txt;*.pdf)
+  filled_in_reference:
+    one: 'Filled in {filled} reference.'
+    other: 'Filled in {filled} references.'
+  added_reference:
+    one: 'Added {added} reference'
+    other: 'Added {added} references'
+  filled_in: '{text}; filled in {filled}.'
+  pubmed: PubMed {pmid}
+  et_al: '{names} et al.'
+  cited_once: Cited once
+  cited_times: Cited {count} times
+  add_reference: Add reference
+  by_doi_isbn_title_or: By DOI, ISBN, title or a written reference. Or paste BibTeX, RIS or EndNote
+  open_file: Open file
+  references_in_a_bib_ris: References in a .bib, .ris, .enw or .json file, or a paper as a PDF
+  tidy_up: Tidy up
+  retracted_or_not_found_published: Retracted or not found, published versions, duplicates, missing details, uncited references, names in capitals
+  no_references_yet: No references yet.
+  plugins: 'Plugins:'
+  additional_plugins: 'Additional plugins:'
+  find_citations_and_refine_cite: Find citations, Refine & cite and Literature review need it. Set it up in Settings.
+  openalex_free_key_needed: 'OpenAlex: free key needed'
+  sources_off: 'Sources off:'
+  not_searched_change_in_settings: 'Not searched: {names}. Change in Settings → Reference search.'
+  was_retracted_since_it_was: '{who} is retracted. This changed after the last check.'
+  was_withdrawn_on_arxiv_since: '{who} was withdrawn on arXiv since it was last checked.'
+  is_no_longer_found_at: '{who} is no longer found at its source.'
+  references_were_retracted_withdrawn_or: '{found} references are retracted, withdrawn or gone. This changed after the last check.'
+  details_differ: Details differ
+  the_title_or_first_author: The title or first author differs from {source}'s
+  yours: Yours
+  keep_mine: Keep mine
+  keep_your_details_not_asked: Keep your details. Sciribe doesn't ask again until you change them
+  use_s: Use {source}'s
+  no_author: No author
+  its_key_for_cite: Its key, for \cite
+  verified_at_title_and_first: Verified at {source}, {when}. The title and first author match
+  open_in_your_web_browser: Open in your web browser
+  go_to_the_next_citation: Go to the next citation
+  not_cited: Not cited
+  edit: Edit
+  edit_its_details: Edit its details
+  remove_it_from_the_paper: Remove it from the paper
+  edit_reference: Edit reference
+  type: Type
+  key: Key
+  authors: Authors
+  title: Title
+  year: Year
+  volume: Volume
+  issue: Issue
+  pages: Pages
+  doi: DOI
+  url: URL
+  retracted_withdrawn_or_not_found: Retracted, withdrawn or not found
+  not_cited_2: not cited
+  go_to: Go to
+  closes_tidy_up_and_selects: Closes Tidy up and selects the citation
+  remove_it_and_its_citations: Remove it (and its citations, after asking)
+  published_version_available: Published version available
+  published_as: '{key} · published as {doi}'
+  use_it: Use it
+  its_published_version_s_details: The details of its published version. The key stays
+  possibly_the_same_paper_twice: Possibly the same paper twice
+  and: '{other} and {keep} · {title}'
+  merge_into: Merge into {keep}
+  missing_details: Missing details
+  'no': '{key} · no {what}'
+  look_up: Look up
+  and_more: ' and {uncited} more'
+  remove: Remove {uncited}
+  cited_not_in_the_references: Cited, not in the references
+  names_in_capitals: Names in capitals
+  fix: Fix {shouting}
+  nothing_to_tidy_up: Nothing to tidy up.
+  looking_up: Looking up
+  the_published_version_could_not: Sciribe can't find the published version.
+  it_has_no_doi_or: It has no DOI or title to look up.
+  nothing_was_found: Sciribe found nothing.
+  fill_in: Fill in {key}
+  nothing_to_add_the_match: Nothing to add. The match has no details that this reference lacks.
+  adds: 'Adds: '
+  fill_in_2: Fill in
+  remove_this_reference: Remove this reference?
+  remove_reference_and_its_citations: Remove reference and its citations
+  already_in_the_references_unchanged: Already in the references, unchanged.
+  imported_with_notes: Imported, with notes
+  nothing_was_added: Sciribe added nothing.
+  could_not_be_read: Can't read it
+  key_used_by_another_paper: Key used by another paper, so given a new one
+  and_more_2: and {lines} more
+  a_doi_an_isbn_a: 'A DOI, an ISBN, a PubMed ID, a title (with an author), or a reference as written in a paper.
+
+    Or paste BibTeX, RIS or EndNote.'
+  open_the_openalex_setting: Open the OpenAlex setting
+  best_matches: Best matches
+  found: Found
+  add_a_free_openalex_key: Add a free OpenAlex key for abstracts and citation counts.
+  can_fill_in: 'Can fill in: {names}'
+  already_in_your_references: Already in your references
+  show: Show
+  show_it_in_the_references: Show it in the references list
+  in: In {library}
+  found_in: 'Found in '
+  no_doi_or_title_could: Sciribe can't read a DOI or title from this PDF.
+  could_not_be_read_2: 'Sciribe can''t read {name}: {exc}'
+  could_not_be_started: Sciribe can't start {name}.
+  not_found: '{id} not found'
+  no_longer_found: no longer found
+  retracted_in: retracted in {retracted}
+  withdrawn_on_arxiv: withdrawn on arXiv
+  not_found_2: '{name} not found'
+  doesn_t_know_this_check: '{source} doesn''t know this {name}: check it'
+  no_longer_found_2: No longer found
+  no_longer_has_it_last: '{source} no longer has it. Last verified {when}'
+  retracted: Retracted
+  retracted_in_retraction_watch_through: Retracted in {retracted} (Retraction Watch, through Crossref)
+  withdrawn: Withdrawn
+  withdrawn_on_arxiv_2: 'Withdrawn on arXiv: {withdrawn}'
+  error_error_message: error error-message
+  cited_once_2: cited once
+  this_paper_was_retracted: This paper was retracted
+  preprint: Preprint
+  not_peer_reviewed_yet: Not peer reviewed (yet)
+  open_access: Open access
+  a_free_copy_is_available: A free copy is available
+  all: all {uncited}
+  all_2: all {shouting}
+  and_2: '{new} and {old}'
+
+import:
+  reading_file: 'Reading {name}…'
+  no_latex_document: 'There is no LaTeX document (\documentclass) in it.'
+  no_begin_document: 'The LaTeX document has no \begin{document}.'
+  authors_by_their_look: 'Sciribe read the authors from the paper''s \author lines by their look. Check the names, affiliations and e-mails.'
+  found:
+    title: the title
+    authors:
+      one: '{n} author'
+      other: '{n} authors'
+    abstract: the abstract
+    keywords:
+      one: '{n} keyword'
+      other: '{n} keywords'
+    heading:
+      one: '{n} heading'
+      other: '{n} headings'
+    paragraph:
+      one: '{n} paragraph'
+      other: '{n} paragraphs'
+    list:
+      one: '{n} list'
+      other: '{n} lists'
+    figures:
+      one: '{n} figure'
+      other: '{n} figures'
+    tables:
+      one: '{n} table'
+      other: '{n} tables'
+    tables_as_pictures:
+      one: '{n} table as a picture'
+      other: '{n} tables as pictures'
+    equations:
+      one: '{n} equation'
+      other: '{n} equations'
+    equations_as_pictures:
+      one: '{n} equation as a picture'
+      other: '{n} equations as pictures'
+    latex:
+      one: '{n} LaTeX block'
+      other: '{n} LaTeX blocks'
+    statements:
+      one: '{n} theorem or proof'
+      other: '{n} theorems and proofs'
+    footnotes:
+      one: '{n} footnote'
+      other: '{n} footnotes'
+    references:
+      one: '{n} reference'
+      other: '{n} references'
+    citations:
+      one: '{n} citation'
+      other: '{n} citations'
+    citations_linked:
+      one: '{n} citation linked to its reference'
+      other: '{n} citations linked to their references'
+    citations_linked_by_the_ai:
+      one: '{n} citation linked by the AI'
+      other: '{n} citations linked by the AI'
+    references_looked_up:
+      one: '{n} reference found on Crossref'
+      other: '{n} references found on Crossref'
+    references_read_by_the_ai:
+      one: '{n} reference read by the AI'
+      other: '{n} references read by the AI'
+    references_kept_as_written:
+      one: '{n} reference kept as written'
+      other: '{n} references kept as written'
+    comments:
+      one: '{n} comment'
+      other: '{n} comments'
+    tracked_changes:
+      one: '{n} tracked change'
+      other: '{n} tracked changes'
+  tables_as_pictures: tables as pictures
+  equations_as_pictures: equations as pictures
+  citations_linked: citations linked
+  citations_linked_by_the_ai: citations linked by the AI
+  references_looked_up: references looked up
+  references_read_by_the_ai: references read by the AI
+  references_kept_as_written: references kept as written
+  tracked_changes: tracked changes
+  import_a_paper: Import a paper
+  skip_the_ai: Skip the AI
+  going_on_without_the_ai: Going on without the AI
+  reading: Reading {name}
+  wasn_t_imported: Sciribe didn't import {name}. {exc}
+  wasn_t_imported_2: 'Sciribe didn''t import {name}: {exc}'
+  imported: Imported {source}
+  found_line: 'Found: {found}.'
+  made_with_sciribe_its_template: Made with Sciribe. Its template came back unchanged.
+  template_kept_in_this_paper: 'Template: {name}, kept in this paper.'
+  left_out: 'Left out: '
+  thing_to_check_comments_by:
+    one: '{checks} thing to check. See the comments by Import in the paper. The changes that the import made to the text are tracked changes.'
+    other: '{checks} things to check. See the comments by Import in the paper. The changes that the import made to the text are tracked changes.'
+  nothing_to_check: Nothing to check.
+  save_as_one_of_your: Save as one of your templates
+  convert_equation_with_ai:
+    one: 'Convert {equations} equation with AI'
+    other: 'Convert {equations} equations with AI'
+  imported_template: Imported template
+  saved_as_under: Saved as “{name}” under {category}.
+  can_t_see_pictures_choose: '{model} can''t see pictures. Choose a model that can (AI → Change model), or retype the equations.'
+  converting_the_equations: Converting the equations
+  the_equation_s_text_as: 'The equation''s text as the PDF had it: {text}'
+  the_equation: The equation.
+  converting_the_equations_of: 'Converting the equations: {n_value} of {total}'
+  the_ai_stopped: 'The AI stopped: {exc}'
+  equation_converted_each_has_a:
+    one: The AI converted {done} equation. It has a comment by AI. Check it.
+    other: The AI converted {done} equations. Each has a comment by AI. Check them.
+  this_looks_like_a_citation: This looks like a citation, but it matches no reference.
+  part_of_the_paper_s: Part of the paper's opening. Sciribe didn't put it in a field. Check it.
+  the_authors_were_read_by: The AI read the authors from the file. Check them.
+  the_file_could_not_be: 'Sciribe can''t read the file: {exc}.'
+  the_project_is_larger_than: The project is larger than 300 MB.
+  the_archive_is_damaged: The archive is damaged.
+  the_paper_s_text_is: The paper's text is in {arg}, a PDF that the LaTeX only includes. Import that PDF instead.
+  the_paper_s_bib_file: the paper's .bib file isn't in the project
+  the_picture_not_in_the: the picture {name} (not in the project)
+  the_picture_can_t_be: Sciribe can't use the picture {name} (convert EPS to PDF)
+  the_title_had_latex_sciribe: The title had LaTeX that Sciribe can't show. Check it.
+  the_authors_are_kept_as: Sciribe's authors form couldn't read the authors, so they stay as LaTeX. Check them in the LaTeX view.
+  the_abstract_had_latex_sciribe: The abstract had LaTeX that Sciribe can't show. Check it.
+  the_pdf_can_t_be: Sciribe can't read the PDF. It is possibly damaged or protected.
+  the_pdf_has_no_text: The PDF has no text that Sciribe can read. It is possibly a scan. Sciribe can't read scanned pages yet.
+  the_pdf_is_a_scan: The PDF is a scan with recognised text
+  about_of_the_pdf_s: About {share}% of the PDF's text came out as unreadable characters. Its fonts don't say which letters they draw. This is common in older PDFs. Check the text, or import the paper's LaTeX or Word file if you have it.
+  a_footnote_of_the_pdf: A footnote of the PDF's first page. Move it to its correct place, or delete it.
+  a_picture_without_a_caption: Sciribe found no caption for this picture. Add its caption, or delete it if it isn't a figure.
+  a_footnote_on_page_of: A footnote on page {page} of the PDF. Move it to its correct place (Insert ▸ Footnote).
+  this_table_is_a_picture: This table is a picture from the PDF. Retype it as a table, or keep the picture.
+  the_picture_for_this_caption: The picture for this caption couldn't be cut from the PDF.
+  this_looks_like_a_table: This looks like a table without a caption. Sciribe kept it as a picture from the PDF. Retype it as a table, or keep the picture.
+  the_equation_just_after_this: Sciribe kept the next equation as a picture from the PDF. Retype it as an equation, or let the AI convert it (see the import's report).
+  a_note_by_on_page: 'Sciribe couldn''t place a note by {author} on page {page}: “{text}”'
+  the_word_file_can_t: Sciribe can't read the Word file. It is possibly damaged.
+  the_picture_can_t_be_2: Sciribe can't use the picture {name} (its format)
+  read_as_a_heading_in: Sciribe made this a heading. In the file, it was an item of a numbered list. If it isn't a heading, make it a paragraph again.
+  the_equation_after_this_was: The AI converted the next equation from the PDF's picture. Check it.
+  the_ai_is_reading_the: The AI is reading the citations it couldn't match
+  the_ai_is_reading_the_2: The AI is reading the title, the authors and the abstract
+  the_title_the_authors_and: Sciribe found the title, the authors and the abstract from how they look. Check them.
+  the_ai_stopped_what_it: the AI stopped ({rstrip}). Sciribe marked the parts that it didn't read yet, for you to check
+  imported_as_written: imported as written
+  looking_up_the_references_of: 'Looking up the references: {done} of {entries}'
+  the_ai_is_reading_reference:
+    one: 'The AI is reading {left} reference'
+    other: 'The AI is reading {left} references'
+  reference_couldn_t_be_looked:
+    one: Sciribe couldn't look up or read {unread} reference. It stays as written. Check it in the References tab
+    other: Sciribe couldn't look up or read {unread} references. They stay as written. Check them in the References tab
+  sciribe_imports_word_docx_and: Sciribe imports Word (.docx) and LaTeX files. PDF import comes in a later version. Import the paper's Word or LaTeX file instead.
+  a_paper_tex_zip_tar: A paper (*.tex;*.zip;*.tar.gz;*.tgz;*.docx)
+  latex_tex_zip_tar_gz: LaTeX (*.tex;*.zip;*.tar.gz;*.tgz)
+  sciribe_imports_word_docx_and_2: Sciribe imports Word (.docx) and LaTeX files. Save it as .docx first (.odt and .doc come in a later version).
+  reading_the_paper_s_template: Reading the paper's template
+  it_didn_t_compile: it didn't compile
+  the_paper_s_class_didn: the paper's class {class_value} didn't compile ({first}). Sciribe uses its own {name}
+  the_paper_s_class_didn_2: the paper's class didn't print Sciribe's sample paper ({rstrip}). Sciribe uses its own {name}
+
+export:
+  stopped_after: 'The export stopped after {seconds} s. Something in the paper or the template does not finish.'
+  exporting: Exporting {name}
+  wasn_t_exported: Sciribe didn't export {name}. {exc}
+  could_not_write: 'Sciribe can''t write {path}: {exc}'
+  exported: Exported {name}.
+  simplified:
+    one: "Exported {name}. Sciribe simplified {n} thing:\n{lines}"
+    other: "Exported {name}. Sciribe simplified {n} things:\n{lines}"
+  save_the_paper_first: Save the paper first?
+  an_export_is_made_from: Sciribe exports the saved paper.
+  you_have_unsaved_changes_save: You have unsaved changes. Save and export?
+  save_and_export: Save and export
+  include_the_comments_as_pdf: Include the comments as PDF notes?
+  each_comment_becomes_a_note: Each comment becomes a note beside its text in the PDF.
+  include_them: Include them
+  citations_as_zotero_fields: Citations as Zotero fields?
+  zotero_s_word_plugin_can: Zotero's Word plugin can then restyle and refresh them.
+  zotero_fields: Zotero fields
+  export: Export
+  file: File
+  format: Format
+  include_comments_as_pdf_notes: Include comments as PDF notes
+  citations_as_zotero_fields_2: Citations as Zotero fields
+  there_is_no_such_folder: There is no such folder.
+  click_export_again_to_replace: Click Export again to replace {name}.
+  export_2: Export {name}
+  by_ai: ' ({by_ai} by AI)'
+  as_accepted: as accepted
+  left_out: left out
+  pending_change_exported_as_shown:
+    one: '{pending} pending change{ai}. Exported as shown: {shown}.'
+    other: '{pending} pending changes{ai}. Exported as shown: {shown}.'
+  review_them_first: Review them first
+  block_can_t_be_printed:
+    one: Sciribe can't print {n_value} block and leaves it out.
+    other: Sciribe can't print {n_value} blocks and leaves them out.
+  fix_it_first: Fix it first
+  the_paper_uses_coloured_text: '{summary} The paper uses coloured text or highlights.'
+  remove_colours_in_the_export: Remove colours in the export
+  keep_them: Keep them
+  format_2: 'Format:'
+  piece_of_latex_kept_as:
+    one: '{n_value} piece of LaTeX kept as text'
+    other: '{n_value} pieces of LaTeX kept as text'
+  an_equation_word_s_maths: an equation Word's maths can't show went in as a picture
+  algorithms_and_latex_blocks_are: algorithms and LaTeX blocks are pictures of how they print
+  a_picture_couldn_t_be: Sciribe couldn't put in a picture
+  block_left_out_can_t:
+    one: '{n_value} block left out. Sciribe can''t print it'
+    other: '{n_value} blocks left out. Sciribe can''t print them'
+  some_comments_are_on_text: some comments are on text that the PDF doesn't print. Sciribe left them out
+  citations_are_written_out_in: Sciribe writes out citations in the paper's citation style, because BibTeX has no such style. So main.tex has no \cite
+  the_pdf_figure_couldn_t: Sciribe couldn't draw the PDF figure {name}
+  the_paper_s_latex_doesn: the paper's LaTeX doesn't compile. LaTeX blocks went in as LaTeX, and cross-references as ??
+  word_lays_out_the_pages: Word lays out the pages itself. Page breaks can differ slightly from the PDF
+  the_export_needs_the_internet: The export needs the internet once, to download LaTeX's packages.
+  the_paper_s_preamble_or: The paper's preamble or its template stops the PDF. The preview says more.
+  the_paper_s_latex_doesn_2: The paper's LaTeX doesn't compile. The preview says more.
+  a_block_can_t_be: Sciribe can't print a block. Leaving it out didn't help.
+
+files:
+  version_has_words: 'The version from {when} has {words} words. Others are in File → Version history.'
+  version_words: '{words} words · {said}'
+  sciribe_documents_sciribe: Sciribe documents (*.sciribe)
+  today: Today {clock}
+  yesterday: Yesterday {clock}
+  could_not_save_to: 'Sciribe can''t save to {path}: {exc}'
+  could_not_open: 'Sciribe can''t open {name}: {exc}.'
+  this_document_is_empty: This document is empty
+  not_now: Not now
+  restore_it: Restore it
+  could_not_restore: 'Sciribe can''t restore: {exc}.'
+  could_not_keep_the_text: 'Sciribe can''t keep the current text as a version now: {exc}. It restored nothing.'
+  restored_the_version_from: Restored the version from {time}.
+  could_not_open_it: 'Sciribe can''t open it: {exc}.'
+  version_history: Version history
+  no_version_history_for_this: No version history for this paper yet.
+  kept_on_this_computer_only: Kept on this computer only.
+  open_as_copy: Open as copy
+  restore: Restore
+  your_text_now_is_kept: Sciribe first keeps your current text as a version
+  can_t_be_read: 'Sciribe can''t read it: {exc}.'
+  restore_unsaved_changes: Restore unsaved changes?
+  sciribe_closed_before_these_changes: Sciribe closed before you saved these changes. Restore one to continue work on it, then save it.
+  untitled: Untitled
+  never_saved: Never saved
+  discard_all: Discard all
+  later: Later
+  keep_them_and_ask_again: Keep them and ask again next time
+  save_as: Save as
+  file: File
+  there_is_no_such_file: There is no such file.
+  click_again_to_replace: Click {action} again to replace {name}.
+  save_changes_to: Save changes to “{name}”?
+  your_changes_are_lost_if: If you don't save your changes, you lose them.
+  don_t_save: Don't save
+
+assets:
+  the_file_is_larger_than: The file is larger than {import_max_bytes} MB.
+  choose_the_start_and_end: Choose the Start and End columns.
+  no_task_has_a_start: No task has a start or end time yet.
+  choose_at_least_one_column: Choose at least one column to draw.
+  the_columns_drawn_have_no: The columns drawn have no numbers yet.
+  the_image_is_larger_than: The image is larger than {max_bytes} MB.
+
+template_facts:
+  fields_in_order: Fields, in order
+  none: None
+  labels: Labels
+  you_can_retype_or_delete: '{starts}. You can retype or delete them in the paper.'
+  abstract_length: Abstract length
+  most_authors: Most authors
+  none_stated: None stated
+  author_details_printed: Author details printed
+  a_new_author_starts_with: A new author starts with
+  not_printed: Not printed
+  limit: '{name} limit'
+
+# The editor's own text (the Word and LaTeX views, src/*.js).
+# Key names, as Windows and Linux show them (macOS uses ⌘ ⌥ ⇧ and arrows).
+# Dates: month names (space-separated, January first) and the order of the parts.
+# locale is the language tag the editor's dates are written in.
+dates:
+  months_short: Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec
+  months: January February March April May June July August September October November December
+  day_month: '{day} {month}'
+  day_month_year: '{day} {month} {year}'
+  month_year: '{month} {year}'
+  with_clock: '{date} {clock}'
+  locale: en-GB
+
+keys:
+  ctrl: Ctrl
+  alt: Alt
+  shift: Shift
+  enter: Enter
+  tab: Tab
+  space: Space
+  backspace: Backspace
+  delete: Delete
+  escape: Escape
+  up: Up
+  down: Down
+  left: Left
+  right: Right
+
+editor:
+  styles:
+    table_caption: Type the table's caption
+    caption: Type a caption
+    equation: Type an equation
+  ai_blocks:
+    footnote: Footnote {number}
+  algorithm_steps:
+    it_has_latex_comment_lines: it has LaTeX comment lines
+    it_has_a_procedure_or: it has a procedure or function
+    it_mixes_two_styles_of: it mixes two styles of steps
+    a_comment_isn_t_at: a comment isn't at the end of its line
+    a_line_holds_two_steps: a line holds two steps
+    its_blocks_don_t_close: its blocks don't close as they open
+    a_block_isn_t_closed: a block has no end
+  algorithms:
+    enter_to_edit: Enter to edit · Delete removes it
+    if_then_with_its_end: If … then, with its end
+    else_inside_an_if: Else, inside an If
+    a_for_loop_with_its: A for loop, with its end
+    a_while_loop_with_its: A while loop, with its end
+    return_a_value: Return a value
+    a_comment_at_the_end: A comment at the end of the line
+    caption: Caption
+    its_caption_algorithm_1_caption: 'Its caption: Algorithm 1 Caption'
+    algorithm_caption: Algorithm caption
+    key_for_cross_references_renaming: 'Key for cross-references: renaming it renames every reference'
+    algorithm_key: Algorithm key
+    enter_adds_a_step_tab: Enter adds a step · Tab, Shift+Tab move it in, out · Esc to close
+    tab_indents_esc_to_close: Tab indents · Esc to close
+    edit_as: Edit as
+    visual: Visual
+    edit_the_steps_as_you: Edit the steps as you see them
+    edit_the_steps_latex: Edit the steps' LaTeX
+    steps: Steps
+    the_algorithm_s_steps_in: The algorithm's steps, in LaTeX
+    step: Step
+    comment: Comment
+    written_for_algorithm2e: written for algorithm2e
+    its_steps_open_in_latex: 'Its steps open in LaTeX: {why}'
+    line_numbers: Line numbers
+    no_line_numbers: No line numbers
+    click_to_leave_the_lines: Click to leave the lines unnumbered
+    click_to_number_the_lines: Click to number the lines
+    its_caption_isn_t_closed: Its caption has no end. A } is missing
+  ask_box:
+    ask_the_ai: Ask the AI
+    ask: Ask
+    your_request: Your request
+    send: Send
+    place_the_cursor_in_the: Place the cursor in the text first.
+  assets_tab:
+    files_not_in_paper_title: Images of removed figures. Sciribe keeps them so that Undo can bring them back
+    figures: Figures
+    tables: Tables
+    equations: Equations
+    algorithms: Algorithms
+    theorems: Theorems
+    click_to_go_there: Click to go there
+    remove_the_equation_from_the: Remove the equation from the paper
+    remove_from_paper_its_image: Remove from paper (Sciribe keeps its image below)
+    remove_from_paper: Remove from paper
+    it_has_citations_maths_or: It has citations, maths or formatting. Edit it in the paper
+    name_optional: Name (optional)
+    caption: Caption
+    name: Name
+    chart: Chart
+    figure: Figure
+    table: Table
+    equation: Equation
+    algorithm: Algorithm
+    no_key_yet: no key yet
+    key_for_cross_references_renaming: 'Key for cross-references: renaming it renames every reference'
+    key: Key
+    no_key: no key
+    a_line_of_a_longer: A line of a longer equation. Set its key in the paper
+    used: Used {n}×
+    not_referenced: Not referenced
+    reference_to_it: '{refs} reference{value} to it'
+    cross_reference_still_use_its: ' {refs} cross-reference{value} still use{value_2} its key.'
+    delete_for_good: Delete {name} for good?{warn}
+    no_figures_tables_equations_algorithms: No figures, tables, equations, algorithms or theorems yet. Insert them from the Insert menu.
+    files_not_in_the_paper: Files not in the paper · {length}
+  chart_dialog:
+    bar: Bar
+    line: Line
+    scatter: Scatter
+    gantt: Gantt
+    comma: Comma
+    semicolon: Semicolon
+    tab: Tab
+    vertical_bar: Vertical bar
+    point_1_5: Point (1.5)
+    comma_1_5: Comma (1,5)
+    type_the_data_paste_it: Type the data, paste it from Excel, Sheets or a CSV file, or import a file. The first row names the columns.
+    not_a_time_sciribe_reads: Sciribe can't read this time. The chart leaves it out until you edit it
+    not_a_number_left_out: Not a number. The chart leaves it out until you edit it
+    not_drawn_on_a_log: Zero or below. A log scale can't show it
+    day_and_month_could_be: Day and month can be in either order. Check Read as
+    read_as_a_number_check: 'Read as a number: check it'
+    ends_before_it_starts_not: 'Ends before it starts: not drawn'
+    update: Update
+    edit_chart: Edit chart
+    chart_from_data: Chart from data
+    import_file: Import file
+    delete_row: Delete row
+    delete_column: Delete column
+    go_to_the_next_cell: Go to the next cell to check
+    legend: ' Legend'
+    log_y: Log Y
+    log_x: Log X
+    grouped: Grouped
+    stacked: Stacked
+    colour: Colour
+    greyscale: Greyscale
+    colour_colours_colour_blind_readers: 'Colour: colours that colour-blind readers can tell apart. Greyscale: for print, with hatching, dashes and marker shapes'
+    bars: Bars
+    error_bars: Error bars
+    axes: Axes
+    colours: Colours
+    none: None
+    days: Days
+    weeks: Weeks
+    months: Months
+    quarters: Quarters
+    numbers: Numbers
+    day_month: Day/month
+    month_day: Month/day
+    read_as: Read as
+    colours_and_legend: Colours and legend
+    work_package_rows: Work-package rows
+    groups: Groups
+    page: Page
+    column: Column
+    width: Width
+    chart_preview: Chart preview
+    drawn: Drawn
+    updating: Updating
+    inserting: Inserting
+    the_chart_couldn_t_be: The chart couldn't be {value}. Try again.
+    one_task_per_row_its: 'One task per row: its name, start and end (dates, M6, W12 or numbers). A group and the share done are optional. Type, paste or import.'
+    more_options: '{value} More options'
+    time_label: Time label
+    name_of_column: Name of column {value}
+    row_column: Row {value}, column {value_2}
+    importing: Importing
+    the_file_couldn_t_be: Sciribe can't read the file. Try again.
+    sheet: Sheet
+    separator: Separator
+    decimal: Decimal
+    first_row: First row
+    names: Names
+    data: Data
+    cell_can_t_be_read: Sciribe can't read {text} cell{value} as {what}
+    read_as_to_check: '{read} read as {value}, to check'
+    end_before_the_start: '{order} end{value} before the start'
+    not_drawn_on_a_log_2: '{log} not drawn on a log scale'
+    drawing: Drawing
+    choose_the_start_and_end: Choose the Start and End columns.
+    no_task_has_a_start: No task has a start or end time yet.
+    choose_a_column_to_draw: Choose a column to draw.
+    the_columns_drawn_have_no: The columns drawn have no numbers yet.
+    the_preview_couldn_t_be: Sciribe can't draw the preview.
+  cite_picker:
+    no_reference_matches: No reference matches.
+    no_references_yet: No references yet.
+    no_author: No author
+    search_by_author_title_or: Search by author, title or year
+    add_reference: Add reference
+  cite_uses:
+    title: Title
+    abstract: Abstract
+  comments:
+    also_contradicts: 'Also contradicts: {titles}'
+    also_fits: 'Also fits: {titles}'
+    inserted: Inserted
+    accepted: Accepted
+    rejected: Rejected
+    dismissed: Dismissed
+    removed: Removed
+    replaced: Replaced
+    select_text_or_place_the: Select text or place the cursor in a word.
+    a_comment_stays_in_one: 'A comment stays in one part of the paper: the title, the abstract, the keywords or the body.'
+    the_authors_can_t_be: You can't comment on the authors.
+    comments: Comments
+    written_by_the_ai: Written by the AI
+    add_a_comment: Add a comment
+    post: Post
+    asked: 'Asked: {question}'
+    resolved: Resolved
+    reopen: Reopen
+    reply: Reply
+    reply_2: Reply
+    resolve: Resolve
+    edit: Edit
+    already_cited: Already cited
+    suggested: Suggested
+    no_match: No match
+    contradicts: Contradicts
+    uncertain: Uncertain
+    open_in_your_web_browser: Open in your web browser
+    accept_the_citation: Accept the citation
+    reject_the_citation: Reject the citation
+    dismiss: Dismiss
+    insert_all: Insert all
+    dismiss_all: Dismiss all
+    doesn_t_support_this: Doesn't support this
+    contradicts_this: Contradicts this
+    retracted: Retracted
+    supports_it: ✓ {who} - supports it
+    cited_as_a_contrast_left: '{who} - cited as a contrast. Sciribe left it as it is'
+    not_in_the_references: '{key} - not in the references'
+    judged_from_the_abstract: judged from the abstract
+    replaced_by: Replaced by {value}
+    replace_with: Replace with {value}
+    cite_here_instead_of_the: Cite {value} here instead of {key} (the suggestion below)
+    take_out_of_this_sentence: Take {key} out of this sentence's citation (and from the references when nothing else cites it)
+    comment_by: Comment by {author}
+  context_menu:
+    edit_menu: Edit menu
+    no_suggestions: No suggestions
+    add_to_dictionary: Add to dictionary
+    select_text_first: Select text first
+    cut: Cut
+    copy: Copy
+    paste: Paste
+    paste_as_plain_text: Paste as plain text
+    accept_change: Accept change
+    reject_change: Reject change
+    ask: Ask
+    new_comment: New comment
+    show_in_pdf: Show in PDF
+  field_ai:
+    fills_empty: '{label} fills an empty {key}. To improve its text, select it and choose Refine.'
+    field_removed: The paper no longer has the {key} field.
+    abstract_has_text: The abstract has text now. Suggest abstract fills only an empty abstract.
+    keywords_removed: The paper no longer has the keywords field.
+    suggest_title: Suggest title
+    suggest_another_title: Suggest another title
+    suggest_abstract: Suggest abstract
+    suggest_another_abstract: Suggest another abstract
+    suggest_keywords: Suggest keywords
+    suggest_other_keywords: Suggest other keywords
+    write_the_introduction_and_at: Write the introduction and at least one more section first.
+    write_the_introduction_first: Write the introduction first.
+    this_paper_has_the_most: This paper has the most {value} it allows ({max_items}).
+    the_paper_has_no_field: The paper has no {key} field. Put it back with its + button first.
+    the_model_gave_no_suggestion: The model gave no suggestion. Try again.
+    the_model_suggested_no_new: The model suggested no new keywords. Try again.
+  fields:
+    remove: Remove “{text}”
+    remove_2: Remove {value}
+    authors: Authors
+    authors_written_by_hand_in: Authors written by hand in LaTeX
+    edit_in_latex: Edit in LaTeX
+    show_them_in_the_latex: Show them in the LaTeX view
+    use_the_form_again: Use the form again
+    replace_the_latex_with_the: Replace the LaTeX with the authors from the form
+    click_to_edit_drag_to: Click to edit. Drag to change the order
+    add_author: + Add author
+    add_an_author: Add an author
+    add: Add {value}
+    required_by_add: 'Required by {value}: add {value_2}'
+    undo: Undo
+  figure:
+    the_image_could_not_be: Sciribe can't insert the image.
+    width_of_the_column: 'Width: {w}% of the column'
+    key_for_cross_references_renaming: 'Key for cross-references: renaming it renames every reference'
+    figure_key: Figure key
+    edit_chart: Edit chart
+    edit_the_chart_s_data: Edit the chart's data and settings
+    image_not_found_in_the: 'Image not found in the paper: {value}'
+    spans_both_columns: Spans both columns
+    single_column: Single column
+    click_to_keep_it_in: Click to keep it in one column
+    click_to_span_both_columns: Click to span both columns
+  find:
+    find_and_replace: Find and replace
+    show_replace: Show replace
+    find: Find
+    previous_match: Previous match (⇧↵)
+    next_match: Next match (↵)
+    match_case: Match case
+    whole_words_only: Whole words only
+    regular_expression_latex_view: Regular expression (LaTeX view)
+    close_esc: Close (Esc)
+    replace_with: Replace with
+    replace_this_match: Replace this match (↵)
+    replace_all: Replace all
+    replace_every_match: Replace every match
+    hide_replace: Hide replace
+    not_a_valid_pattern: Not a valid pattern
+    no_results: No results
+    replaced_1: Replaced 1
+    replaced: Replaced {n}
+  footnote:
+    footnote_click_to_edit: Footnote · click to edit
+    footnote: Footnote
+    footnotes: Footnotes
+    go_to_this_footnote: Go to this footnote
+  latex_ai:
+    this_works_on_the_paper: This works on the paper's text and abstract, not the {value}.
+    select_text_in_one_part: Select text in one part of the paper at a time.
+    ask_at_the_cursor_works: Ask at the cursor works in the paper's text, not the {value}.
+    select_some_text_or_place: Select some text, or place the cursor, first.
+  latex_assets:
+    an_equation: an equation
+    an_algorithm: an algorithm
+    an_equation_2: An equation
+    an_algorithm_2: An algorithm
+    keeps_its_key_references_use: '{what} keeps its key: references use it.'
+    a_key_has_letters_digits: 'A key can have only letters, digits and : - _ .'
+    the_section: the section “{value}”
+    is_already_the_key_of: '{key} is already the key of {name}.'
+    give_it_a_caption_first: Give it a caption first. Its key goes after the caption.
+  latex_changes:
+    pending_deletion: Pending deletion - {who}
+    pending_acceptance: Pending acceptance - {who}
+    accept_the_change_by: Accept the change by {who}
+    reject_the_change_by: Reject the change by {who}
+  latex_charts:
+    edit_chart: Edit chart
+    edit_the_chart_s_data: Edit the chart's data and settings
+  latex_cite_links:
+    nclick_to_show_in_references: '{value}\nClick to show in References'
+    ignored_the_citation_style_is: Ignored. Choose the citation style in the template bar.
+  latex_comments:
+    select_text_or_place_the: Select text or place the cursor in a word.
+    comments_go_on_the_paper: Comments go on the paper's text, not the preamble.
+  latex_fields:
+    add_the_section: Add the {value} section
+    cite_a_paper_from_the: Cite a paper from the paper's references first
+    add_the: Add the {value}
+    required_by_add_the: 'Required by {value}: add the {value_2}'
+    use_the_form_again: Use the form again
+    replace_this_latex_with_the: Replace this LaTeX with the authors from the form
+    edit_authors: Edit authors ▾
+    edit_an_author_with_the: Edit an author with the form, or add one
+    add_author: + Add author
+  latex_fold:
+    show_the_preamble: Show the preamble
+    unfold: Unfold
+  latex_format:
+    paragraphs_only: '{what} works on paragraphs of text. Headings, lists and other LaTeX can''t go in one here.'
+    one_paragraph: '{what} can''t cover more than one paragraph in LaTeX. Select within one.'
+    matching_braces: '{what} needs a selection with matching braces { }. Select whole commands.'
+    highlight_around_strike: Highlight can't go around struck-through text in LaTeX. Use the Word view.
+    strike_inside_highlight: Strikethrough can't go inside a highlight in LaTeX. Use the Word view.
+    headings_in_text: Headings go in the paper's text, after \begin{document}.
+    only_paragraph_heading: Only a paragraph of text can become a heading. Put the cursor in one.
+    numbered_list: Numbered list
+    bulleted_list: Bulleted list
+    list_inside: '{what}: this list has another list or environment inside. Change it in the LaTeX.'
+    alignment_in_text: Alignment works in the paper's text, after \begin{document}.
+    bold: Bold
+    italic: Italic
+    underline: Underline
+    strikethrough: Strikethrough
+    subscript: Subscript
+    superscript: Superscript
+    text_colour: Text colour
+    highlight: Highlight
+    headings_quotations_and_the_opening: Headings, quotations and the opening fields follow the template's alignment.
+    can_t_start_or_end: '{what} can''t start or end inside a LaTeX command. Select whole words.'
+    can_t_change_part_of: '{what} can''t change part of a command here. Select the whole of it.'
+  latex_keyboard:
+    maths_keyboard: Maths keyboard
+  link:
+    shown_as_address: Shown as the address if empty
+    edit_link: Edit link
+    insert_link: Insert link
+    address: Address
+    text: Text
+    the_selected_text: The selected text
+    update: Update
+    link: Link
+    open_the_link_in_your: Open the link in your browser
+    edit: Edit
+    change_the_address_or_the: Change the address or the text
+    remove_the_link_keeping_the: Remove the link, keeping the text
+  outline:
+    detected: '{role} (detected)'
+    introduction: Introduction
+    literature_review: Literature review
+    methods: Methods
+    results: Results
+    discussion: Discussion
+    conclusion: Conclusion
+    title: Title
+    abstract: Abstract
+    keywords: Keywords
+    authors: Authors ({n})
+    authors_2: Authors
+    references: References
+    no_role: No role
+    section_role_chosen: Section role, chosen
+    section_role_detected_from_the: Section role, detected from the heading
+    custom: Custom
+    role_name: Role name
+    custom_section_role: Custom section role
+    at_least_3_letters: At least 3 letters
+    at_least_2_characters: At least 2 characters
+    headings_appear_here: Headings appear here.
+    show_subsections: Show subsections
+    hide_subsections: Hide subsections
+    words_subsections_included: '{n} words, subsections included'
+  page_breaks:
+    page_of: Page {page} of {total}
+  pdf_view:
+    over_the_limit_of_pages: Over the limit of {limit} pages
+    last_page_allowed: Last page allowed ({limit})
+    the_template_allows_pages_this: The template allows {limit} pages. This page is over the limit.
+    the_template_allows_pages_this_2: The template allows {limit} pages. This is the last one.
+    zoom_out: Zoom out
+    real_size_100: Real size (100%)
+    zoom_in: Zoom in
+    fit_width: Fit width
+    pages_as_wide_as_the: Pages as wide as the panel
+    whole_page: Whole page
+    a_whole_page_in_the: A whole page in the panel's height
+  pending:
+    select_text_in_one_part: Select text in one part of the paper at a time.
+    this_works_on_the_paper: This works on the paper's text and abstract, not the {part}.
+    ask_at_the_cursor_works: Ask at the cursor works in the paper's text, not the {part}.
+    select_some_text_or_place: Select some text, or place the cursor, first.
+    this_changes_text_select_text: This changes text. Select text, not only a figure, table or equation.
+  references_section:
+    removed: '{name} removed. The references stay in the paper.'
+    remove_the_section_the_references: Remove the {value} section (the references stay in the paper)
+    add_the_section: Add the {value} section
+    cite_a_paper_from_the: Cite a paper from the paper's references first
+    undo: Undo
+  review_entry:
+    literature_review_cited: ✦ Literature review · {cited} cited
+    literature_review: ✦ Literature review
+    your_paper_s_literature_review: Your paper's literature review. Search the state of the art and write it from the papers that you pick
+    search_the_state_of_the: Search the state of the art and write this section as your paper's literature review from the papers you pick
+    reset_role: Reset role
+    this_section_stops_being_your: This section stops being your paper's literature review. Its text stays
+    the_paper_has_no_literature: The paper has no literature review section any more.
+    the_text_to_build_on: The text to build on is no longer in “{heading}”. Select it again and start the review from its heading.
+    the_text_to_build_on_2: The text to build on has changed.
+  selection_toolbar:
+    keeps_text: Keeps text
+    explain: Explain
+    explain_the_text_in_the: Explain the text in the side panel. The text doesn't change
+    find_citations: Find citations
+    papers_for_the_claims_as: Papers for the claims, as comments. Insert them from there
+    changes_text: Changes text
+    elaborate: Elaborate
+    expand_the_text_the_result: Expand the text. The result is a tracked change
+    refine: Refine
+    improve_clarity_flow_and_grammar: Improve clarity, flow and grammar. The result is a tracked change
+    refine_cite: Refine & cite
+    refine_with_papers_found_for: Refine, with papers found for its claims to cite in a comment
+    ask: Ask
+    a_question_or_a_change: A question or a change, in your own words
+    ai_actions_for_the_selection: AI actions for the selection
+  statements:
+    the_kind_of_statement: The kind of statement
+    kind_of_statement: Kind of statement
+    key_for_cross_references_renaming: 'Key for cross-references: renaming it renames every reference'
+    statement_key: Statement key
+    name_optional: Name (optional)
+    its_name_shown_in_brackets: 'Its name, shown in brackets: Theorem 1 (Name)'
+    statement_name: Statement name
+  step_field:
+    maths: Maths
+  tables:
+    align_the_column_left: Align the column left
+    centre_the_column: Centre the column
+    align_the_column_right: Align the column right
+    select_the_cells_to_merge: First select the cells to merge. Drag across them, or Shift+click.
+    these_cells_can_t_be: Sciribe can't merge these cells. They must make a rectangle.
+    only_a_merged_cell_can: Only a merged cell can be split.
+    key_for_cross_references_renaming: 'Key for cross-references: renaming it renames every reference'
+    table_key: Table key
+    add_a_row_above: Add a row above
+    add_a_row_below: Add a row below
+    add_a_column_to_the: Add a column to the left
+    add_a_column_to_the_2: Add a column to the right
+    remove_this_row: Remove this row
+    remove_this_column: Remove this column
+    merge_the_selected_cells_drag: Merge the selected cells (drag across them, or Shift+click)
+    split_the_merged_cell: Split the merged cell
+    spans_both_columns: Spans both columns
+    single_column: Single column
+    click_to_keep_it_in: Click to keep it in one column
+    click_to_span_both_columns: Click to span both columns
+    rows_columns: '{r} × {c} (rows × columns)'
+  tracked_changes:
+    pending_acceptance: Pending acceptance - {author}
+    pending_deletion: Pending deletion - {author}
+    changed_by_the_ai: Changed by the AI
+    changed_by: Changed by {author}
+    click_for: ' · click for ✓ / ✕'
+    accept_the_change_by: Accept the change by {author}
+    reject_the_change_by: Reject the change by {author}
+  word_editor:
+    the_paper_s_text: The paper's text
+    key_not_in_paper: '{key} is not in the paper. Its figure or section is gone, or its key changed.'
+    open_in_references: Open in the References tab
+    page_break: Page break
+    column_break: Column break
+    double_click_to_edit_in: '{source} · double-click to edit in LaTeX'
+    equation_click_then_enter_to: Equation · click, then Enter to edit
+    algorithm_click_then_enter_to: Algorithm · click, then Enter to edit
+    double_click_to_edit_in_2: '{what} · double-click to edit in LaTeX'
+    latex_block_double_click_to: LaTeX block · double-click to edit in LaTeX
+    accept_the_change_by: Accept the change by {author}
+    reject_the_change_by: Reject the change by {author}
+    pending_deletion: Pending deletion - {author}
+    pending_acceptance: Pending acceptance - {author}
+    is_not_in_the_paper: '{k} is not in the paper''s references. Add it under References → Add reference.'
+    nclick_to_show_in_references: '{value}\nClick to show in References · double-click to edit in LaTeX'
+    click_to_go_there_double: '{value} · click to go there · double-click to edit in LaTeX'
+    this_template_has_no_field: This template has no {key} field.
+    not_ready_yet: Not ready yet
+    this_chart_s_data_isn: This chart's data isn't in the paper, so you can't edit the chart.
+  xref:
+    table_keeps_key: 'A table keeps its key: references use it.'
+    statement_keeps_key: 'A statement keeps its key: references use it.'
+    figure_keeps_key: 'A figure keeps its key: references use it.'
+    equation_keeps_key: 'An equation keeps its key: references use it.'
+    algorithm_keeps_key: 'An algorithm keeps its key: references use it.'
+    nothing_matches: Nothing matches.
+    the_paper_has_no_figures: The paper has no figures, tables, equations, theorems or sections yet.
+    no_heading_text: (no heading text)
+    empty_equation: (empty equation)
+    no_caption_yet: (no caption yet)
+    search_figures_tables_equations_theorems: Search figures, tables, equations, theorems, algorithms and sections
+    an_algorithm: an algorithm
+    an_equation: an equation
+    the_section: the section “{value}”
+    is_already_the_key_of: '{key} is already the key of {what}.'
+  equations:
+    type_latex_maths: 'Type LaTeX maths, for example E = mc^2'
+    cant_typeset: 'Can''t typeset this yet: {why}'
+    edit_as: Edit as
+    visual: Visual
+    edit_visually: Edit the equation as you see it
+    edit_latex: Edit the equation's LaTeX
+    key_title: 'Key for cross-references: renaming it renames every reference'
+    key_label: Equation key
+    hint_open: Shift+Enter for a new line · Esc to close
+    hint_closed: Enter to edit · Delete removes it
+    each_line: Each line
+    each_line_title: A number on each line (align). Click a line's number to leave it out
+    one_number: One number
+    one_number_title: One number for all the lines (aligned in an equation)
+    none: None
+    none_title: No numbers (align*)
+    latex_label: The equation's LaTeX
+    numbered: Numbered (1)
+    not_numbered: Not numbered
+    click_unnumber: Click to leave it without a number
+    click_number: Click to number it
+    edited_in_latex: Edit this equation in LaTeX. Its lines line up at a point other than their first =
+
+citing:
+  in_your_references: in your references
+  in_your: in your {library}
+  top_1_cited_in_its: top 1% cited in its field
+  top_10_cited_in_its: top 10% cited in its field
+  named_by_the_ai_its: named by the AI, its record checked
+  judged_from_the_abstract: judged from the abstract
+  judged_from_the_title_only: judged from the title only
+  select_some_text_first: Select some text first.
+  the_model_s_answer_couldn: Sciribe can't use the model's answer. Try again, or use a larger model.
+  the_model_s_answer_couldn_2: Sciribe can't use the model's answer.
+  only_related_to_the_topic: Only related to the topic.
+  it_passed_the_check_before: It passed the check before.
+  no_abstract_to_judge_it: No abstract to judge it by.
+  suggested_for_fits_this_too: '{name}, suggested for “{first}”, fits this too.'
+  the_model_s_answer_couldn_3: Sciribe can't use the model's answer for this claim.
+  no_supporting_paper_found: No supporting paper found.
+  t_1_citation_doesn_t_support: 1 citation doesn't support its sentence
+  citations_don_t_support_their: '{bad} citations don''t support their sentences'
+  t_1_cited_paper_was_retracted: 1 cited paper is retracted
+  cited_papers_were_retracted: '{gone} cited papers are retracted'
+  no_claims_needing_a_citation: Sciribe found no claims that need a citation.
+  papers_found_for_of_claim:
+    one: 'Papers found for {found} of {total} claim'
+    other: 'Papers found for {found} of {total} claims'
+  the_citations_already_there_were: Sciribe checked the citations already there
+  this_model_s_answers_were: ' This model''s answers were often unusable. A larger model can do better.'
+  its_paper_wasn_t_cited: The rewrite doesn't cite its paper.
+
+sources:
+  no_paper_for_dois:
+    one: Sciribe found no paper for the DOI {which}.
+    other: Sciribe found no paper for the DOIs {which}.
+  not_found_in_crossref_or: Not found in Crossref or Open Library for ISBN {isbns}.
+  not_found_in_crossref_for: Crossref has nothing for ISBN {isbns}. Open Library (off) has more books.
+  looking_it_up_needs_the: Looking it up needs the internet.
+  crossref_could_not_search_just: Crossref can't search now. Try again in a moment.
+  nothing_was_found_for_it: Crossref has nothing for it.
+  no_paper_was_found_in: PubMed has no paper for {which}.
+  write_a_doi_a_title: Write a DOI, a title or a reference.
+  title: Title
+  first_author: First author
+  openalex_s_searches_for_today: You used all of today's OpenAlex searches. They come back at {limit_reset_text}.
+  wait_until_then_or_add: '{openalex_limit_text} Wait until then, or add a key with a larger allowance in Settings. To go on without OpenAlex, turn off “{stop_setting}” there.'
+  stop_when_today_s_searches: Stop when today's searches are all used
+  crossref_could_not_search_just_2: Crossref can't search now.
+  nothing_was_found_for_it_2: Sciribe found nothing for it.
+  that_isbn_isn_t_valid: That ISBN isn't valid. Its last digit doesn't agree. Check it.
+  doi: DOI
+  pubmed_id: PubMed ID
+  journal_article: Journal article
+  conference_paper: Conference paper
+  book: Book
+  book_chapter: Book chapter
+  thesis: Thesis
+  report: Report
+  web_page: Web page
+  other: Other
+  journal: Journal
+  proceedings: Proceedings
+  a_key_is_needed: You need a key.
+  letters_digits_and_only: 'Letters, digits and - _ : . only.'
+  another_reference_has_this_key: Another reference has this key.
+  a_year_like_2021: A year like 2021.
+  the_bibtex_could_not_be: 'Sciribe can''t read the BibTeX at line {lineno}: {line}'
+  the_bibtex_could_not_be_2: 'Sciribe can''t read the BibTeX: {exc}'
+  no_references_were_found_in: Sciribe found no references in it.
+  the_csl_json_could_not: 'Sciribe can''t read the CSL-JSON: {msg} (line {lineno}).'
+  bibtex_ris_endnote_or_csl: BibTeX, RIS, EndNote or CSL-JSON
+  no_references_were_found_in_2: Sciribe found no references in it. Paste {formats}.
+
+zotero:
+  description: 'Add references from your Zotero library. The library stays on this computer.'
+  get_zotero: 'Get Zotero'
+  open_zotero: 'Open Zotero'
+  not_installed: Not installed
+  not_installed_2: not installed
+  zotero_isn_t_installed: Zotero isn't on this computer
+  installed_not_running: Installed, not running
+  not_running: not running
+  zotero_isn_t_running: Zotero isn't running
+  allow_other_apps_to_connect: Allow other apps to connect in Zotero's Settings → Advanced
+  connection_not_allowed: connection not allowed
+  in_zotero_allow_other_apps: 'In Zotero, let other apps connect: Settings → Advanced'
+  zotero_6_update_to_zotero: 'Zotero 6: update to Zotero 7'
+  needs_zotero_7: needs Zotero 7
+  update_to_zotero_7: Update to Zotero 7
+  connected: Connected
+  your_zotero_library_is_searched: Sciribe searches your Zotero library too
+
+actions:
+  it_also_changes_check: 'It also changes {notes}: check {them}.'
+  up_to_words: Up to {most} words
+  none_stated_up_to_words: None stated. Sciribe uses up to {default_words} words
+  up_to: Up to {most}
+  none_stated_up_to_used: None stated. Sciribe uses up to {default_limit}
+
+ai:
+  needs_the_internet_to_search: Needs the internet to search for sources. You are offline.
+  needs_the_internet_to_reach: Needs the internet to reach {provider}. You are offline.
+  the_selection_is_too_long: The selection is too long for this model's context window. Select less, or raise *Text the model reads at once* in Settings → AI.
+  the_ai_left_out_footnote: The AI left out footnote {numbers}. Sciribe put it back at the end of its sentence.
+  the_ai_left_out_footnotes: The AI left out footnotes {listed}. Sciribe put them back at the end of their sentences.
+  explain_elaborate_refine: Explain · Elaborate · Refine
+  find_citations: Find citations
+  slow_on_this_computer: ', slow on this computer'
+  unknown_citation_keys: 'unknown citation keys: {cites}'
+  unknown_reference_keys: 'unknown reference keys: {refs}'
+  sciribe_has_no_api_key: Sciribe has no API key for {name} yet.
+  ollama_is_not_installed_on: Ollama is not installed on this computer.
+  no_model_is_installed_in: Ollama has no model yet.
+  the_model_is_not_installed: The model {model} is not installed.
+
+hardware:
+  local_ai_needs_memory: 'Local AI needs at least {need} GB of memory. This computer has {have} GB. Use a cloud model.'
+  local_ai_needs_disk: 'Local AI needs at least {need} GB of free disk space. This computer has {have} GB free. Free up space, or use a cloud model.'
+  local_models_are_less_capable: Local models are less capable than cloud models. On a laptop they can be slow, use a lot of battery and make the computer warm.
+  unknown: Unknown
+  shared_with_the_graphics: ' ({chip}, shared with the graphics)'
+  graphics: Graphics
+  no_nvidia_gpu_detected: No NVIDIA GPU detected
+  free_disk: Free disk
+  where_ollama_keeps_models: '{disk} where Ollama keeps models'
+  large_models_up_to_about: Large models (up to about 30B) run here. They come close to cloud quality on many tasks.
+  medium_models_8_14b_run: Medium models (8-14B) run here. They are good for most actions.
+  runs_fully_on_the_graphics: Runs fully on the graphics chip.
+  runs_on_the_processor_only: Runs on the processor only, so it is slower.
+
+ranking:
+  tested_score: 'Tested by Sciribe: score {score} of 1'
+  usd_per_1000: 'about {usd} USD per 1,000 tasks'
+  seconds_an_answer: 'about {seconds} s an answer on the test computer'
+  good: Good
+  fair: Fair
+  weak: Weak
+  not_rated: Not rated
+  fast: Fast
+  medium: Medium
+  slow: Slow
+  recommended: Recommended · {marks}
+  not_verified: Not verified
+  can_be_expensive: Can be expensive
+  the_recommended_model: the recommended model
+  not_rated_test_it: 'Not rated: test it'
+  not_verified_by_sciribe_results: Sciribe didn't verify this. Results can be poorer. {text}
+  speed_on_the_test_computer: speed on the test computer
+  cost_per_task: $ cost per task
+  quality_sciribe_s_tests_of: '● quality, {second}: Sciribe''s tests of {tested}'
+  ratings_as_of: Ratings as of {rated}
+  a_small_model_expect_weak: 'A small model: expect weak citations'
+  too_large_for_this_computer: Too large for this computer's memory
+  price_unknown_see_the_provider: 'Price unknown: see the provider''s pricing'
+
+chart_import:
+  comma: Comma
+  semicolon: Semicolon
+  tab: Tab
+  vertical_bar: Vertical bar
+  point_1_5: Point (1.5)
+  comma_1_5: Comma (1,5)
+  excel_files_can_t_be: This computer can't read Excel files.
+  the_file_couldn_t_be: Sciribe can't read the file as an Excel workbook.
+  the_file_is_larger_than: The file is larger than {max_bytes} MB.
+  old_xls_files_can_t: Sciribe can't read old .xls files. In Excel, save it as .xlsx or CSV.
+  the_workbook_has_no_data: The workbook has no data.
+  the_workbook_has_several_sheets: The workbook has more than one sheet with data. Which one?
+  two_separators_fit_this_file: Two separators fit this file. Which splits it into the right columns?
+  the_rows_don_t_split: The rows don't split evenly. Which separator is right?
+  is_the_comma_in_numbers: Is the comma in numbers such as {sample} a decimal mark?
+  no_is: 'No: {sample} is {replace}'
+  does_the_first_row_name: Does the first row name the columns?
+  yes_names: Yes, names
+  no_it_is_data: No, it is data
+  the_first_of_rows_were: Sciribe read the first {max_rows} of {body} rows.
+  the_file_has_no_rows: The file has no rows of data.
+
+images:
+  the_image_is_larger_than: The image is larger than {max_bytes} MB.
+  the_pdf_is_locked_with: The PDF has a password. Save it without one.
+  the_pdf_can_t_be: Sciribe can't read the PDF. It is possibly damaged.
+  the_pdf_has_no_pages: The PDF has no pages.
+  has_pages_the_first_is: '{name} has {pages} pages. Sciribe uses the first.'
+
+switching:
+  on_or_off: on or off
+  class: Class
+  paper: Paper
+  columns: Columns
+  font: Font
+  citation_style: Citation style
+  figures: Figures
+  sections_in_cross_references: Sections in cross-references
+  kept_with_its_text_has: '{name} stays, with its text. {name_2} has it off. Switch it off in Opening fields'
+  removed_with_its_text: '{name} removed, with its text'
+  off_it_was_empty: '{name} off (it was empty)'
+
+file:
+  it_has_a_kind_of: it has a kind of content this version cannot show ({kind})
+  it_is_not_a_sciribe: it is not a Sciribe document
+  the_file_was_not_found: the file was not found
+  it_is_damaged_or_not: it is damaged or not a Sciribe document
+  it_was_made_with_sciribe: it comes from Sciribe {made}. Update Sciribe to open it
+  it_is_damaged: it is damaged
+
+latex:
+  needs_begin_and_end: 'The source needs \begin{document} and \end{document}.'
+  formatted_author_text: formatted author text
+  no_author_name: no author name
+  text_after_the_author_s: text after the author's name
+  text_after_the_author_s_2: text after the author's details
+  text_after_an_italic_line: text after an italic line
+  more_than_two_italic_lines: more than two italic lines in one affiliation
+  a_membership_without_a_name: a membership without a name
+  text_after_a_membership: text after a membership
+  a_detail_before_the_first: a detail before the first author
+  a_part_of_an_affiliation: a part of an affiliation twice
+  other_text_in_an_affiliation: other text in an affiliation
+  other_text_among_the_authors: other text among the authors
+  other_commands_among_the_authors: other commands among the authors
+  an_email_without_its_author: an email without its author
+  an_institute_number_with_no: an institute number with no institute
+  an_affiliation_number_with_no: an affiliation number with no affiliation
+  an_affiliation_the_form_can: an affiliation the form can't hold
+  braces_that_don_t_match: braces that don't match
+  environments_left_open: environments left open ({after_wrong})
+  maths_left_open: maths left open
+  a_pending_change_inside_a: a pending change inside a LaTeX piece
+  a_pending_change_inside_maths: a pending change inside maths
+  text_after_an_aligned_block: text after an aligned block
+  only_paragraphs_and_lists_can: you can align only paragraphs and lists
+  text_after_the_keywords: text after the keywords
+  text_after_the_authors: text after the authors
+  text_after_the_title: text after the title
+  text_after_a_heading: text after a heading
+  line_break_in_a_heading: line break in a heading
+  an_environment_ends_that_didn: an environment ends that didn't begin
+  an_environment_that_doesn_t: an environment that doesn't end
+  an_environment_inside_a_quotation: an environment inside a quotation or the abstract
+  text_outside_an_item: text outside an item
+  list_nested_too_deeply: list nested too deeply
+  text_after_the_list: text after the list
+  item_outside_a_list: item outside a list
+  item_with_its_own_label: item with its own label
+  line_break_with_options: line break with options
+  display_maths_inside_text: display maths inside text
+  citation_not_found:
+    one: '{n_value} citation not found'
+    other: '{n_value} citations not found'
+  cross_reference_without_a_target:
+    one: '{n_value} cross-reference without a target'
+    other: '{n_value} cross-references without a target'
+
+review:
+  the_ai_couldn_t_judge: The AI couldn't judge these papers. Sciribe ranks them by data and ticks none. Tick the papers to write from.
+  only_relevant_paper_found_try:
+    one: Only {found} relevant paper found. Try more themes or wider filters.
+    other: Only {found} relevant papers found. Try more themes or wider filters.
+  no_relevant_papers_found_try: No relevant papers found. Try other themes or wider filters.
+  the_ai_couldn_t_judge_2:
+    one: The AI couldn't judge {unjudged} paper. Sciribe ranks it by data.
+    other: The AI couldn't judge {unjudged} papers. Sciribe ranks them by data.
+  the_ai_couldn_t_judge_3:
+    one: The AI couldn't judge {unjudged} new paper. Sciribe ranks it by data and doesn't tick it.
+    other: The AI couldn't judge {unjudged} new papers. Sciribe ranks them by data and doesn't tick them.
+  in_your_references: In your references
+  literature_review_citation_may_not:
+    one: 'Literature review: {n} citation possibly doesn''t support its sentence. Remove or dismiss it.'
+    other: 'Literature review: {n} citations possibly don''t support their sentences. Remove or dismiss each.'
+
+shortcuts:
+  quits_the_app: quits the app
+  hides_the_app_on_macos: hides the app on macOS
+  minimizes_the_window_on_macos: minimizes the window on macOS
+  opens_spotlight_on_macos: opens Spotlight on macOS
+  switches_windows_on_macos: switches windows on macOS
+  closes_the_window_on_windows: closes the window on Windows
+  switches_apps_on_windows_and: switches apps on Windows and Linux
+  is_redo_on_windows: is Redo on Windows
+  that_isn_t_a_key: That isn't a key Sciribe can use.
+  shortcuts_need_ctrl_on_windows: Shortcuts need ⌘ (Ctrl on Windows and Linux), except the function keys.
+  with_a_letter_is_ctrl: ⌘⌥ with a letter is Ctrl+Alt on Windows, which types characters on many keyboards (AltGr).
+  the_system_keeps_these_keys: 'The system keeps these keys: it {name}.'
+  these_are_the_system_s: These are the system's keys for {label}.
+
+template_import:
+  no_documentclass: 'The LaTeX document has no \documentclass.'
+  not_a_word_document: 'It is not a Word document.'
+  sciribe_reads_files_not: Sciribe reads {allowed} files, not {this}.
+  the_file_could_not_be: Sciribe can't read the file.
+  the_file_is_larger_than: The file is larger than 40 MB. That is too large for a template.
+  there_is_no_latex_class: There is no LaTeX class (.cls) or document (.tex) in it.
+  the_class_s_picture_isn: The class's picture {name} isn't in the upload. Sciribe leaves it out.
+  isn_t_in_the_file: '{cls_file} isn''t in the file. Tectonic looks for it among the classes it knows.'
+  the_class_s_files_are: The class's files are larger than 8 MB.
+  the_zip_file_is_damaged: The .zip file is damaged.
+  the_pdf_could_not_be: Sciribe can't read the PDF.
+  the_pdf_has_no_pages: The PDF has no pages.
+  the_pdf_is_protected: The PDF is protected.
+  the_pdf_has_no_text: The PDF has no text Sciribe can read (a scan?).
+  the_word_file_is_damaged: The Word file is damaged.
+
+document:
+  no_file_to_save_to: no file to save to
+  the_saved_file_did_not: the saved file didn't read back correctly. Sciribe put back the file as it was
+  the_saved_file_did_not_2: the saved file did not read back right
+  allows_up_to: '{name} allows up to {max_items} {name_2}.'
+  up_to_for_this_paper: Up to {max_keywords} {name} for this paper. Change this in the template dialog.
+  this_reference_is_no_longer: This reference is no longer in the paper.
+
+ollama:
+  not_enough_disk: 'There is not enough free disk space. The model needs about {need} GB, and {free} GB is free.'
+  not_reachable: 'Ollama does not answer at {host}.'
+  answered_error: 'Ollama at {host} answered with error {status}.'
+  answered_error_text: 'Ollama answered with error {status}: {text}'
+  no_model: 'Ollama has no model called {name}. Check the name at ollama.com/library.'
+  could_not_download: 'Ollama could not download {name}: {error}'
+  not_running: 'Ollama is not running at {host}. Start it and try again.'
+  sciribe_is_starting_ollama_it: Sciribe is starting Ollama. It stops it again when you quit.
+
+secrets:
+  sciribe_could_not_use_this: Sciribe can't use this computer's keychain, so it didn't save the key. On Linux, you need a Secret Service such as GNOME Keyring or KWallet.
+  the_key_is_empty: The key is empty.
+
+template_library:
+  type_a_name: Type a name.
+  at_most_80_characters: At most 80 characters.
+  is_a_built_in_template: '“{taken}” is a built-in template: choose another.'
+  you_have_a_template_named: You have a template named “{name}”.
+
+template_trial:
+  it_didn_t_compile: it didn't compile
+  it_made_no_pdf: it made no PDF
+  the_pdf_doesn_t_show: the PDF doesn't show the paper's {part}
+  the_pdf_shows_the_template: the PDF shows the template's sample title
+  the_abstract_and_keywords_before: the abstract and keywords before the title
+  the_authors_as_elsevier_s: the authors as Elsevier's classes take them
+  the_authors_names_only_the: the authors' names only (the class takes the rest its own way)
+
+versions:
+  opened: Opened
+  while_writing: While writing
+  before_text_was_removed: Before you removed text
+  before_a_version_was_restored: Before you restored a version
+
+# The tour (PLAN.md §2.5.3): nine steps on the sample paper.
+tour:
+  take_a_short_tour: Take a short tour?
+  offer: See the main parts of Sciribe on a sample paper. The tour has 9 short steps.
+  later: You can take the tour any time from Help → Take the tour.
+  not_now: Not now
+  skip: Skip
+  step_of: "{n} of {total}"
+  text: This is your paper. Type and edit it here, as in a word processor.
+  toolbar: The toolbar has the most-used commands. The menus have all the commands.
+  ai_toolbar: Select text to get AI help. The AI toolbar shows above the selection.
+  tracked_change: AI changes show as tracked changes. Click the AI tag, then ✓ to accept or ✕ to reject.
+  preview: The preview shows the paper as a PDF in the {name} template.
+  template: Click Change to choose another template or to change its settings.
+  references: The References tab lists the paper's references. Sciribe checks each one.
+  word_or_latex: Switch between the Word view and the LaTeX source here.
+  help: The Help menu has the user guide, the FAQ and this tour.
+  again: You can take the tour again any time from Help → Take the tour. For more, see the user guide.
+  open_the_user_guide: Open the user guide
+
+
+# The AI providers' errors and notes (core/ai/providers).
+providers:
+  too_slow: '{model} took longer than {seconds} s.'
+  unreachable: 'Sciribe can''t reach {name}. Check the internet connection and try again.'
+  no_key: 'There is no API key for {name}. Add one in Settings → AI.'
+  empty_answer: 'The answer was empty.'
+  gemini_no_answer: 'Gemini gave no answer.'
+  gemini_no_answer_reason: 'Gemini gave no answer ({reason}).'
+  on_this_computer: 'On this computer'
+  openai_note: 'A ChatGPT subscription does not include the API. The API is billed separately.'
+  anthropic_note: 'A Claude Pro or Max subscription does not include the API. The API is billed separately. No free tier.'
+  gemini_note: 'Has a free tier.'
+  mistral_note: 'Based in the EU.'
+  mistral_later: 'In the next version of Sciribe.'
+  xai_note: 'Billed separately from X Premium.'

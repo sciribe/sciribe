@@ -1,0 +1,54 @@
+name: Bug report
+description: Something in Sciribe doesn't work as it should.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Thank you. Never paste API keys or private text from your papers.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Also say what you expected.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to make it happen
+      placeholder: |
+        1. Open …
+        2. Click …
+        3. See …
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Sciribe version
+      description: Help → About Sciribe.
+      placeholder: "0.9.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: system
+    attributes:
+      label: System
+      options:
+        - Windows
+        - macOS (Apple silicon)
+        - macOS (Intel)
+        - Linux (Red Hat based)
+        - Linux (Debian based)
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: ai
+    attributes:
+      label: AI model (if the problem is with an AI action)
+      placeholder: e.g. a local Ollama model or a cloud model
+  - type: textarea
+    id: more
+    attributes:
+      label: Screenshots or more details

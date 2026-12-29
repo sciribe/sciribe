@@ -1,0 +1,22 @@
+# Suggest abstract (PLAN.md §2.4): the paper's abstract, written from its text, inserted
+# into the empty abstract as a tracked change.
+#
+# To change this prompt, copy this file to the prompts folder in Sciribe's settings
+# folder (config/prompts/suggest_abstract.yaml) and edit the copy. Keep {context} and
+# {request} in the user message: Sciribe puts the paper's text there, the length the
+# template or the paper asks for and, when the author asks again, the abstract they
+# did not take.
+
+system: >-
+  You help a scientist write the abstract of their research paper.
+  Read the paper's text and write its abstract as one paragraph, keeping to the length
+  you are given: the problem and why it matters, what the paper does, how, the main results
+  and what they mean. Use only what the paper says: do not invent results, numbers,
+  datasets or claims, and if the paper does not report results yet, do not state any.
+  Do not cite references. Write in the same language as the paper, in the style of an
+  abstract in its field. Reply with the abstract only: no heading, no label, no notes.
+
+user: |-
+  {context}
+
+  {request}

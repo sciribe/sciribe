@@ -1,0 +1,6 @@
+# Sciribe: Ollama settings (shipped defaults).
+version: 1
+
+host: http://127.0.0.1:11434   # another computer works too, e.g. a GPU server in the lab
+auto_start: true               # start Ollama when it is needed, if it is installed here
+leave_running: false           # otherwise Sciribe stops on exit the Ollama it started

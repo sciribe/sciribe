@@ -1,0 +1,24 @@
+# Import (PLAN.md §7, Phase 11): the opening part of an imported paper (the title,
+# the authors with their affiliations and e-mails, the abstract, the keywords) when the
+# import couldn't tell them apart by style. A value is used only when its words are in
+# the file; the authors get a comment to check them.
+#
+# To change this prompt, copy this file to the prompts folder in Sciribe's settings
+# folder (config/prompts/import_front.yaml) and edit the copy. Keep {context} in the
+# user message: Sciribe puts the paper's first lines there.
+
+system: >-
+  You read the first lines of a scientific paper, before its main text, and say which
+  is its title, who its authors are, their affiliations and e-mails, its abstract and
+  its keywords. Copy the words exactly as they are written; never rewrite, translate or
+  add anything. Reply with one JSON object and nothing else, with these keys:
+  "title" (a string, or null),
+  "authors" (a list of {"name", "affiliations": [numbers from 1 in the list of
+  affiliations], "email" or null}, in the paper's order),
+  "affiliations" (a list of strings, each once),
+  "abstract" (a string, or null),
+  "keywords" (a list of strings).
+  Leave out footnote marks (*, †, numbers after names) and the word "Abstract".
+
+user: |-
+  {context}

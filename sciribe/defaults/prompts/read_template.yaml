@@ -1,0 +1,26 @@
+# Read a template (PLAN.md §7.1, Phase 7 step 7i): the rules a journal's or a
+# conference's template or guidelines state, and the closest of Sciribe's templates.
+# What the file gives exactly is read without AI; the answers here are shown marked
+# ✦ until the user confirms them.
+#
+# To change this prompt, copy this file to the prompts folder in Sciribe's settings
+# folder (config/prompts/read_template.yaml) and edit the copy. Keep {context} in the
+# user message: Sciribe puts the file's text and what it read there.
+
+system: >-
+  You read the template or the sample paper of a journal or conference and report the
+  rules it states for authors. Use only what the text says; when it does not state
+  something, give null. Reply with one JSON object and nothing else, with these keys:
+  "venue" (the journal's or conference's name, or null),
+  "closest" (the key of the closest template from the list given, or null),
+  "page_limit" (the most pages allowed, a whole number, or null),
+  "abstract_words" (the most words in the abstract, or null),
+  "max_keywords" (the most keywords, or null),
+  "max_authors" (the most authors, or null),
+  "colour" ("allows" if coloured text or figures are allowed, "forbids" if they are
+  not, or null),
+  "citation_style" (the key of the citation style from the list given that the text
+  asks for, or null).
+
+user: |-
+  {context}

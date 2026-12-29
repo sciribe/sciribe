@@ -1,0 +1,45 @@
+# Sciribe: general settings (shipped defaults).
+# Your own changes go in the config folder, in a file of the same name.
+version: 1
+
+# Settings for new documents. Each document keeps its own once created.
+new_documents:
+  template: document-a4   # the template a new document starts with (the user, 2026-12-22)
+  language: system    # "system" follows the computer; or a code such as en-GB, de-DE, nb-NO
+  spellcheck: true
+  view: word          # word or latex: the view a new document opens in
+
+# Reviewing (PLAN.md §2.4).
+review:
+  your_name: ""   # written into your tracked changes; asked for when you first turn tracking on
+
+# Saving (PLAN.md §2.6).
+saving:
+  autosave: true                 # save half a minute after you stop typing, once a document has a name
+  autosave_delay_seconds: 30
+  recovery_interval_seconds: 30  # how often a recovery copy is kept while there are unsaved changes
+  folder: ""                     # suggested on the first save; empty: Sciribe in your Documents folder
+
+# Plugins (PLAN.md §3, Settings → Plugins). Off until you turn them on.
+plugins:
+  zotero: false   # Add reference searches your Zotero library too, on this computer only
+
+# Literature sources (PLAN.md §3, step 7a): searched besides Crossref when adding a
+# reference. doi.org, Crossref and NCBI are always used (adding by DOI, title or PubMed ID).
+literature:
+  openalex: true          # the broadest open catalogue; with the user's free key (keychain)
+  arxiv: true             # preprints
+  pubmed: true            # biomedical and life sciences
+  semantic_scholar: true  # a backup, skipped while busy
+  openlibrary: true       # books by ISBN, when Crossref doesn't have them
+  stop_when_used_up: true # refuse work needing OpenAlex once today's searches are used up (on again by itself)
+
+# Templates from a file (PLAN.md §7.1): the AI reads an uploaded template's rules (page
+# limit, abstract words, keywords), shown marked ✦ until you confirm them.
+templates:
+  ai_read: true
+  ai_agreed: false # said Yes when asked: not asked again
+
+# Privacy (PLAN.md P5c).
+privacy:
+  statistics: false # send anonymous usage statistics (which features are used); off unless turned on

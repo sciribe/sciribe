@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#1f4e5f"/>
+  <!-- the pen nib: the author writes -->
+  <g transform="translate(0,492) scale(1,-1)">
+    <path d="M256 92 L352 236 Q360 250 352 264 L284 380 H228 L160 264 Q152 250 160 236 Z" fill="#f7f0e3"/>
+    <path d="M256 118 V280" stroke="#1f4e5f" stroke-width="16" stroke-linecap="round"/>
+    <circle cx="256" cy="280" r="24" fill="#1f4e5f"/>
+    <rect x="222" y="388" width="68" height="34" rx="10" fill="#f7f0e3"/>
+  </g>
+  <!-- the AI's sparkle, beside it -->
+  <path d="M396 70 C399 98 408 107 436 110 C408 113 399 122 396 150 C393 122 384 113 356 110 C384 107 393 98 396 70 Z" fill="#e3a33b"/>
+</svg>

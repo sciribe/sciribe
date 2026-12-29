@@ -1,0 +1,161 @@
+# What Sciribe supports in a paper (PLAN.md §12, step 10b-6), in one place, so the AI,
+# the reading of its replies, the LaTeX writer and the Word view agree.
+#
+# Each structure:
+#   purpose:   what it is for, as the model reads it
+#   word:      how the AI writes it in the Word view (Markdown), or absent when the
+#              Word view has no Markdown for it (the AI writes it only in LaTeX)
+#   latex:     how the AI writes it in the LaTeX view
+#   shown:     how Sciribe shows it in the Word view: native (as text, seamless),
+#              drawn (rendered as in the paper) or card (LaTeX source)
+#   packages:  preamble lines it needs, added only when the paper uses it
+#   available: false for what Sciribe can't show yet; the AI is told not to write it,
+#              and a reply that adds it is refused with `refusal`
+#   find:      for what isn't available, how to spot it in a reply, per view
+#
+# Prompts are built from the entries in this order. Shipped only: the writer depends on
+# this file, so it is not overridden from the settings folder.
+version: 1
+
+structures:
+  heading:
+    purpose: section headings, three levels
+    word: "# for a heading, ## for a subheading, ### for a sub-subheading"
+    latex: "\\section{…}, \\subsection{…} and \\subsubsection{…}"
+    shown: native
+  paragraph:
+    purpose: paragraphs of text
+    word: paragraphs separated by a blank line
+    latex: paragraphs separated by a blank line
+    shown: native
+  list:
+    purpose: bulleted and numbered lists, nested up to four levels
+    word: "- for a bullet and 1. for a number, two spaces of indent a level"
+    latex: "itemize or enumerate with \\item"
+    shown: native
+  quote:
+    purpose: block quotations
+    word: "> at the start of each line"
+    latex: quote
+    shown: native
+  bold:
+    purpose: bold text
+    word: "**bold**"
+    latex: "\\textbf{…}"
+    shown: native
+  italic:
+    purpose: italics
+    word: "*italic*"
+    latex: "\\emph{…}"
+    shown: native
+  strike:
+    purpose: struck-through text
+    word: "~~struck~~"
+    latex: "\\sout{…}"
+    shown: native
+  underline:
+    purpose: underlined text
+    latex: "\\uline{…}"
+    shown: native
+  script:
+    purpose: subscript and superscript
+    latex: "\\textsubscript{…} and \\textsuperscript{…}"
+    shown: native
+  inline_maths:
+    purpose: mathematics within a sentence
+    word: "$…$"
+    latex: "$…$"
+    shown: drawn
+  display_maths:
+    purpose: displayed equations
+    word: "$$…$$ on lines of their own"
+    latex: "amsmath's equation, align or gather"
+    shown: drawn
+    packages: ["\\usepackage{amsmath}"]  # always loaded
+  code:
+    purpose: program code
+    latex: "lstlisting"
+    shown: drawn
+    packages: ["\\usepackage{listings}"]  # always loaded
+  theorem:
+    purpose: theorems, lemmas, definitions, proofs and the like
+    latex: "environments named {theorems} and proof"
+    shown: drawn
+  algorithm:
+    purpose: algorithms in pseudocode
+    latex: "{algorithm}"
+    shown: drawn
+
+  image:
+    purpose: images and figures
+    available: false
+    refusal: "images: insert them yourself with Insert → Image"
+    find:
+      word: '!\[[^\]]*\]\([^)]*\)'
+      latex: '\\includegraphics|\\begin\{figure\*?\}'
+  table:
+    purpose: tables
+    available: false
+    refusal: "tables: insert them yourself with Insert → Table"
+    find:
+      word: '^\s*\|.*\|\s*$\n^\s*\|?\s*:?-{3,}'
+      latex: '\\begin\{(tabular\*?|tabularx|longtable|table\*?)\}'
+  chart:
+    purpose: charts
+    available: false
+    refusal: charts come with Phase 5
+    find:
+      latex: '\\begin\{(tikzpicture|axis)\}'
+
+# Theorem-like environments: the name and the heading LaTeX prints. Defined in the
+# preamble only when used and when the template hasn't defined them; the short forms
+# are read but the AI is asked for the full names.
+theorems:
+  theorem: Theorem
+  lemma: Lemma
+  proposition: Proposition
+  corollary: Corollary
+  claim: Claim
+  conjecture: Conjecture
+  definition: Definition
+  assumption: Assumption
+  example: Example
+  remark: Remark
+  observation: Observation
+  problem: Problem
+  note: Note
+short_theorems:
+  thm: Theorem
+  lem: Lemma
+  prop: Proposition
+  cor: Corollary
+  conj: Conjecture
+  defn: Definition
+  dfn: Definition
+  rem: Remark
+  ex: Example
+
+# Algorithm styles: the packages each needs (they can't be loaded together) and how
+# the AI is to write one. The paper's own style is used; algpseudocode when it has none.
+algorithms:
+  algpseudocode:
+    packages: ["\\usepackage{algorithm}", "\\usepackage{algpseudocode}"]
+    prompt: >-
+      \begin{algorithm} with \caption and \label, holding \begin{algorithmic}[1]
+      written with algpseudocode's commands: \State, \If{…} … \ElsIf{…} … \Else …
+      \EndIf, \For{…} … \EndFor, \While{…} … \EndWhile, \Function{name}{args} …
+      \EndFunction, \Require, \Ensure, \Return, \Call{name}{args} and \Comment{…}
+  algorithmic:
+    packages: ["\\usepackage{algorithm}", "\\usepackage{algorithmic}"]
+    prompt: >-
+      \begin{algorithm} with \caption and \label, holding \begin{algorithmic}[1]
+      written with the algorithmic package's uppercase commands: \STATE, \IF{…} …
+      \ELSIF{…} … \ELSE … \ENDIF, \FOR{…} … \ENDFOR, \WHILE{…} … \ENDWHILE,
+      \REQUIRE, \ENSURE, \RETURN and \COMMENT{…}
+  algorithm2e:
+    packages: ["\\usepackage[ruled]{algorithm2e}"]
+    prompt: >-
+      \begin{algorithm} written with algorithm2e's commands: statements ending in \;,
+      \KwIn{…}, \KwOut{…}, \If{cond}{…}, \eIf{cond}{…}{…}, \For{…}{…},
+      \ForEach{…}{…}, \While{…}{…}, \KwRet{…} and \tcp{…} for comments, with
+      \caption and \label inside

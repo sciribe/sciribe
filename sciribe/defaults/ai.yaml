@@ -1,0 +1,9 @@
+# Sciribe: AI settings (shipped defaults).
+version: 1
+
+provider: ollama      # ollama, openai, anthropic, gemini, mistral or xai
+model: recommended    # the chosen provider's model; recommended: the one Sciribe's tests recommend
+timeout_seconds: 300  # how long to wait for an answer
+context_tokens: 8192  # how much text a local model reads at once (Ollama's num_ctx)
+thinking: auto        # auto, off or on (auto: Sciribe chooses per task from its model tests)
+apply_edits_directly: false  # AI edits without tracked changes (still tracked while Track changes is on)

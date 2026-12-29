@@ -1,0 +1,161 @@
+# Sciribe: which models suit its AI actions (PLAN.md §8.4).
+#
+# Our own ranking, shipped with the app and updated with each release. Size alone
+# says little (a newer 8B model can beat an older 14B), so models are rated by family
+# and size. A rule matches a model's name (a glob, lower case); the first rule that
+# matches, and whose size range holds the model's size, wins.
+#
+#   tier:  good, fair or weak; hide: never offered (does not write text)
+#   min_b / max_b: the size range, in billions of parameters (local models)
+#   note:  shown with the tier
+#
+# These first ratings come from public reports and leaderboards; our own tests of
+# each action (Test this model) refine them.
+
+rated: 2026-12
+tested: 2026-12-21
+
+# The tested local models (Phase 6, tools/model_eval/RESULTS.md) with what Ollama
+# downloads and the memory they need: those that fit this computer are in the model
+# list even when not installed, and choosing one downloads it (step 6e-3).
+recommended:
+  - {name: "gemma4:12b", size_gb: 7.7, memory_gb: 16}
+  - {name: "qwen3.5:9b", size_gb: 7.6, memory_gb: 16}
+  - {name: "qwen3.5:4b", size_gb: 4.0, memory_gb: 8}
+  - {name: "gemma4:e4b", size_gb: 9.5, memory_gb: 16}
+  - {name: "ministral-3:14b", size_gb: 9.1, memory_gb: 16}
+  - {name: "ministral-3:3b", size_gb: 3.0, memory_gb: 8}
+
+# The model selected when a provider is chosen, and marked *Recommended* (agreed with the
+# user 2026-12-21): the most stars for the money. For Ollama, the first that fits this
+# computer's memory.
+recommended_model:
+  anthropic: "claude-haiku-5-5"
+  gemini: "gemini-3.8-flash"
+  openai: "gpt-6.2-sol"
+  xai: "grok-4.3"
+  ollama:
+    - {name: "gemma4:12b", memory_gb: 16}
+    - {name: "qwen3.5:4b", memory_gb: 8}
+
+# Untested cloud models known to cost much: marked *Can be expensive* under Advanced
+# (step 6e-3); other untested cloud models *Price unknown*.
+expensive:
+  anthropic: ["*opus*", "*fable*", "*mythos*"]
+  gemini: ["*-pro*", "*ultra*"]
+  openai: ["*-pro*", "o1*", "o3*", "*deep-research*"]
+  xai: ["*heavy*", "*multi-agent*"]
+
+# Models tested by Sciribe (Phase 6, tools/model_eval; printed by marks.py): the score at
+# the settings Thinking Auto uses, stars (3 from 0.94, 2 from 0.85, else 1), cost per
+# 1,000 tasks at the providers' prices of 2026-12-21 (1: under 1.5 USD, 2: to 5, 3: more)
+# or, for local models, seconds an answer on an Apple M3 with 18 GB and a speed mark.
+verified:
+  anthropic:
+    "claude-haiku-5-5": {score: 0.94, stars: 3, usd_per_1000: 0.22, cost: 1}
+    "claude-opus-5-5": {score: 1.0, stars: 3, usd_per_1000: 9.3, cost: 3}
+    "claude-sonnet-5-5": {score: 0.97, stars: 3, usd_per_1000: 3.42, cost: 2}
+  gemini:
+    "gemini-3.1-pro-preview": {score: 0.99, stars: 3, usd_per_1000: 11.84, cost: 3}
+    "gemini-3.5-flash": {score: 0.92, stars: 2}
+    "gemini-3.8-flash": {score: 0.92, stars: 2, usd_per_1000: 5.76, cost: 3}
+  ollama:
+    "gemma4:12b": {score: 0.75, stars: 1, seconds: 5.0, speed: fast}
+    "gemma4:e4b": {score: 0.68, stars: 1, seconds: 2.0, speed: fast}
+    "ministral-3:14b": {score: 0.69, stars: 1, seconds: 14.2, speed: slow}
+    "ministral-3:3b": {score: 0.49, stars: 1, seconds: 4.0, speed: fast}
+    "qwen3.5:4b": {score: 0.7, stars: 1, seconds: 4.2, speed: fast}
+    "qwen3.5:9b": {score: 0.71, stars: 1, seconds: 4.1, speed: fast}
+  openai:
+    "gpt-5.4-mini": {score: 0.81, stars: 1, usd_per_1000: 0.86, cost: 1}
+    "gpt-6.2-sol": {score: 0.95, stars: 3, usd_per_1000: 2.21, cost: 2}
+  xai:
+    "grok-4.3": {score: 0.9, stars: 2, usd_per_1000: 1.62, cost: 2}
+    "grok-4.6": {score: 0.94, stars: 3, usd_per_1000: 12.43, cost: 3}
+
+ollama:
+  # Not text models
+  - {match: "*embed*", hide: true}
+  - {match: "*bge-*", hide: true}
+  - {match: "*minilm*", hide: true}
+  # Made for code
+  - {match: "*coder*", tier: weak, note: "Made for code, so poor at prose and citations"}
+  - {match: "*codellama*", tier: weak, note: "Made for code, so poor at prose and citations"}
+  - {match: "*devstral*", tier: weak, note: "Made for code, so poor at prose and citations"}
+  - {match: "*codestral*", tier: weak, note: "Made for code, so poor at prose and citations"}
+  # Current families
+  - {match: "qwen3.5*", min_b: 8, tier: good}
+  - {match: "qwen3.5*", min_b: 3, tier: fair, note: "Good for Explain and Refine; less sure with citations"}
+  - {match: "qwen3.5*", tier: weak, note: "Fine for Explain, poor for citations"}
+  - {match: "gemma4*", min_b: 12, tier: good}
+  - {match: "gemma4*", min_b: 3, tier: fair, note: "Good for Explain and Refine; less sure with citations"}
+  - {match: "gemma4*", tier: weak, note: "Fine for Explain, poor for citations"}
+  - {match: "gpt-oss*", tier: good, note: "Thinks before answering, so slower"}
+  - {match: "qwen3*", min_b: 8, tier: good}
+  - {match: "qwen3*", min_b: 3, tier: fair, note: "Good for Explain and Refine; less sure with citations"}
+  - {match: "qwen3*", tier: weak, note: "Fine for Explain, poor for citations"}
+  - {match: "gemma3*", min_b: 12, tier: good}
+  - {match: "gemma3*", min_b: 3, tier: fair, note: "Good for Explain and Refine; less sure with citations"}
+  - {match: "gemma3*", tier: weak, note: "Fine for Explain, poor for citations"}
+  - {match: "mistral-small*", tier: good}
+  - {match: "magistral*", tier: fair, note: "Thinks before answering, so slower"}
+  - {match: "phi4-mini*", tier: weak, note: "Fine for Explain, poor for citations"}
+  - {match: "phi4*", tier: fair, note: "Careful but stiff prose"}
+  # Older families: still usable, newer ones are better
+  - {match: "*qwen2.5*", min_b: 30, tier: good}
+  - {match: "*qwen2.5*", min_b: 7, tier: fair, note: "An older model; a newer one of the same size writes better"}
+  - {match: "*qwen2.5*", tier: weak, note: "Fine for Explain, poor for citations"}
+  - {match: "llama3.3*", tier: good}
+  - {match: "llama3.1*", min_b: 8, tier: fair, note: "An older model; a newer one of the same size writes better"}
+  - {match: "llama3*", tier: weak, note: "Fine for Explain, poor for citations"}
+  - {match: "deepseek-r1*", min_b: 14, tier: fair, note: "Thinks before answering, so slower"}
+  - {match: "deepseek-r1*", tier: weak, note: "Thinks at length; small sizes wander"}
+  - {match: "mistral*", tier: weak, note: "An older model; a newer one of the same size writes better"}
+
+# Cloud models: the names each provider lists. Within a tier the newest name comes first.
+openai:
+  - {match: "*codex*", tier: weak, note: "Made for code"}
+  - {match: "*-nano*", tier: fair, note: "Fast and cheap; less careful"}
+  - {match: "*-mini*", tier: fair, note: "Fast and cheap; less careful"}
+  - {match: "gpt-6*", tier: good}
+  - {match: "gpt-5*", tier: good}
+  - {match: "gpt-4.1*", tier: fair, note: "An older model"}
+  - {match: "gpt-4o*", tier: fair, note: "An older model"}
+  - {match: "o[0-9]*", tier: fair, note: "Thinks before answering, so slower"}
+  - {match: "gpt-3.5*", tier: weak, note: "An old model"}
+anthropic:
+  - {match: "claude-opus-*", tier: good, note: "The most capable; slower and dearer"}
+  - {match: "claude-sonnet-*", tier: good}
+  - {match: "claude-haiku-*", tier: fair, note: "Fast and cheap; less careful"}
+  - {match: "claude-3-*", tier: weak, note: "An old model"}
+gemini:
+  - {match: "*embedding*", hide: true}
+  - {match: "imagen*", hide: true}
+  - {match: "veo*", hide: true}
+  - {match: "*-tts*", hide: true}
+  - {match: "*image*", hide: true}
+  - {match: "*-live*", hide: true}
+  - {match: "*native-audio*", hide: true}
+  - {match: "aqa", hide: true}
+  - {match: "gemma-*", tier: weak, note: "A small open model"}
+  - {match: "*flash-lite*", tier: fair, note: "Fast and cheap; less careful"}
+  - {match: "gemini-*pro*", tier: good, note: "The most capable; slower and dearer"}
+  - {match: "gemini-*flash*", tier: good}
+mistral:
+  - {match: "*codestral*", tier: weak, note: "Made for code"}
+  - {match: "*devstral*", tier: weak, note: "Made for code"}
+  - {match: "pixtral*", tier: fair, note: "Made for images"}
+  - {match: "*moderation*", hide: true}
+  - {match: "mistral-large*", tier: good}
+  - {match: "mistral-medium*", tier: good}
+  - {match: "magistral*", tier: fair, note: "Thinks before answering, so slower"}
+  - {match: "mistral-small*", tier: fair, note: "Fast and cheap; less careful"}
+  - {match: "ministral*", tier: weak, note: "A small model"}
+  - {match: "open-mistral*", tier: weak, note: "An old model"}
+xai:
+  - {match: "*image*", hide: true}
+  - {match: "grok-code*", tier: weak, note: "Made for code"}
+  - {match: "*-mini*", tier: fair, note: "Fast and cheap; less careful"}
+  - {match: "grok-4*", tier: good}
+  - {match: "grok-3*", tier: fair, note: "An older model"}
+  - {match: "grok-2*", tier: weak, note: "An old model"}

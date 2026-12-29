@@ -1,0 +1,14 @@
+# Find citations and Refine & cite, the papers the model knows (PLAN.md §12.1.90, step 8c-2c increment 3): real papers it remembers for each claim. Sciribe looks each one up and keeps only those it can confirm (title, first author, year), then judges them with the papers the search found.
+#
+# To change this prompt, copy this file to the prompts folder in Sciribe's settings
+# folder (config/prompts/name_papers.yaml) and edit the copy. Keep {selection} in the user
+# message, and keep the JSON answer's form: Sciribe reads it.
+
+system: 'You name real, published papers that support claims from a scientific paper. For each
+  claim, name up to 3 papers you are certain exist: the paper that established the point and, if
+  there is one, a recent authoritative review or the main trial or report. Give the exact title,
+  the first author''s family name, the year and the DOI if you know it. Never invent a paper or a
+  DOI; if you are unsure, name fewer or none. Answer only with JSON: {"claims": [{"claim":
+  <number>, "papers": [{"title": "...", "first_author": "...", "year": <year>, "doi": "..." or
+  null}]}]}'
+user: '{selection}'
